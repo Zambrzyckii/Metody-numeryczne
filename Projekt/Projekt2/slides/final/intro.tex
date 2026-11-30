@@ -2,89 +2,40 @@
 \newcommand{\eqtop}{\vspace{-\baselineskip}}
 \newcommand{\src}[1]{\par\vfill{\color{mnMuted}\footnotesize #1\par}}
 
-\begin{frame}{Rozwiązanie układu z~modelu ciepła oceniamy normą residuum}
+\begin{frame}{Rozwiązujemy układ z~modelu ciepła, a~dokładność mierzymy względnym residuum}
   \tightdisplays\eqtop
-  \begin{equation}
-    \mathbf{A}\mathbf{x} = \mathbf{b}, \qquad \mathbf{A} \in \mathbb{R}^{N \times N}, \quad \mathbf{x}, \mathbf{b} \in \mathbb{R}^{N}
-  \end{equation}
-  \begin{equation}
-    \mathbf{r}^{(j)} = \mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}, \qquad \eta_j = \frac{\|\mathbf{r}^{(j)}\|_2}{\|\mathbf{b}\|_2}, \qquad \eta_j \le \varepsilon, \quad \varepsilon = 10^{-8} \ \text{(wartość zalecana)}
-  \end{equation}
-  \begin{equation*}
-    \|\mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}\|_2 \le \max\bigl(\mathrm{atol}, \ \mathrm{rtol}\,\|\mathbf{b}\|_2\bigr), \qquad \mathrm{rtol} = \text{\resRtol}, \quad \mathrm{atol} = \text{\resAtol}
-  \end{equation*}
-  \par\vspace{1mm}
+  \[ \mathbf{A}\mathbf{x} = \mathbf{b}, \qquad \eta_j = \frac{\|\mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}\|_2}{\|\mathbf{b}\|_2} \le \varepsilon = 10^{-8} \]
   {\footnotesize
-  $\mathbf{A}$ - znana rzadka macierz układu, $\mathbf{b}$ - znany wektor prawej strony\\
-  $\mathbf{x}$ - szukany wektor, $N$ - liczba niewiadomych, nie liczba trójkątów siatki\\
-  $\mathbf{r}^{(j)}$, $\eta_j$ - residuum i jego względna norma dla przybliżenia $\mathbf{x}^{(j)}$\\
-  $j$ - numer iteracji (k u Saada), $\mathbf{x}^{(0)}$ - przybliżenie początkowe\par}
-  \begin{itemize}
-    \item Przy założeniach z~dodatku A macierz $\mathbf{A}$ jest rzadka, symetryczna i~dodatnio określona (SPD) po eliminacji zadanych temperatur.
-    \item Przy $\mathrm{rtol} = \varepsilon$ to warunek $\eta_j \le \varepsilon$ z~(2), dopóki $\mathrm{rtol}\,\|\mathbf{b}\|_2 \ge \mathrm{atol}$. Rozstrzyga większy z~progów, a~dla $\mathbf{b} = \mathbf{0}$ tylko atol.
-  \end{itemize}
-  \src{Źródło: Projekt\_2.pdf, wzory (1) i~(2), s.~1 i~3, dodatek A.2. README kodu startowego.}
+  $\mathbf{A}$ - rzadka macierz SPD z~MES, $N$ - liczba niewiadomych, $\mathbf{x}^{(j)}$ - przybliżenie po $j$ iteracjach\par}
+  \src{Źródło: Projekt\_2.pdf, wzory (1) i~(2), dodatek A.2.}
 \end{frame}
 
-\begin{frame}{Rozkład LU rozwiązuje układ dwoma szybkimi podstawieniami po jednej faktoryzacji}
-  \tightdisplays
-  \begin{columns}[c]
-    \begin{column}{0.43\textwidth}
-      \begin{align*}
-        \mathbf{A} &= \mathbf{L}\mathbf{U} \\
-        \mathbf{L}\mathbf{y} &= \mathbf{b} \quad \text{(podstawienie w przód)} \\
-        \mathbf{U}\mathbf{x} &= \mathbf{y} \quad \text{(podstawienie wstecz)}
-      \end{align*}
-    \end{column}
-    \begin{column}{0.57\textwidth}
-      \vspace{1mm}
-      {\footnotesize
-      $\mathbf{L}$ - macierz dolna trójkątna z~jedynkami na przekątnej\\
-      $\mathbf{U}$ - macierz górna trójkątna, $\mathbf{y}$ - wektor pomocniczy\\
-      $\mathbf{P}$ - macierz permutacji wierszy, z~wyborem elementu głównego $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$\par}
-    \end{column}
-  \end{columns}
-  \begin{itemize}
-    \item Dla macierzy nieosobliwej rozkład bez wyboru elementu głównego (wzory obok) istnieje wtedy i~tylko wtedy, gdy wszystkie minory główne wiodące są niezerowe, a~z~wyborem zawsze.
-    \item Dla macierzy gęstej faktoryzacja kosztuje około $2N^3/3$ operacji, a~para podstawień $O(N^2)$. Jedna faktoryzacja obsługuje więc wiele prawych stron.
-    \item W~macierzy rzadkiej eliminacja tworzy niezerowe elementy w~miejscu zer (fill-in). Odpowiednie przestawienie wierszy i~kolumn może go zmniejszyć. SuperLU w~SciPy przestawia kolumny metodą COLAMD.
-  \end{itemize}
-  \src{Źródło: Vandenberghe, EE133A, wykład 7. Saad, p.~3.6 i~przykład 3.3.}
+\begin{frame}{Rozkład LU liczy się raz, a~potem układ rozwiązują dwa tanie podstawienia}
+  \tightdisplays\eqtop
+  \[ \mathbf{A} = \mathbf{L}\mathbf{U}, \qquad \mathbf{L}\mathbf{y} = \mathbf{b}, \qquad \mathbf{U}\mathbf{x} = \mathbf{y} \]
+  {\footnotesize
+  $\mathbf{L}$, $\mathbf{U}$ - macierze trójkątne dolna i~górna, $\mathbf{y}$ - wektor pomocniczy\par}
+  \vspace{2mm}
+  SuperLU w~SciPy przestawia kolumny, żeby ograniczyć wypełnienie rzadkiej macierzy.
+  \src{Źródło: Vandenberghe, EE133A, wykład 7. Saad, p.~3.6.}
 \end{frame}
 
-\begin{frame}{Metoda Jacobiego liczy nowe przybliżenie wyłącznie z~wartości poprzedniej iteracji}
+\begin{frame}{Jacobi liczy nowe przybliżenie tylko z~wartości poprzedniej iteracji}
   \tightdisplays\eqtop
-  \[ \mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F} \]
-  \[ x_i^{(j+1)} = \frac{1}{a_{ii}} \Bigl( b_i - \sum_{l \ne i} a_{il} \, x_l^{(j)} \Bigr), \qquad i = 1, \dots, N \]
-  \[ \mathbf{x}^{(j+1)} = \mathbf{D}^{-1} (\mathbf{E} + \mathbf{F}) \, \mathbf{x}^{(j)} + \mathbf{D}^{-1} \mathbf{b}, \qquad \mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1} \mathbf{A} \]
-  \par\vspace{1mm}
+  \[ \mathbf{x}^{(j+1)} = \mathbf{D}^{-1}\bigl(\mathbf{b} + (\mathbf{E} + \mathbf{F})\,\mathbf{x}^{(j)}\bigr) \]
   {\footnotesize
-  $\mathbf{D}$ - przekątna $\mathbf{A}$, zakładamy $a_{ii} \ne 0$\\
-  $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~ściśle górna część $\mathbf{A}$\\
-  $x_i$, $b_i$, $a_{il}$ - składowe $\mathbf{x}$ i~$\mathbf{b}$, elementy $\mathbf{A}$, $l$ - wskaźnik sumowania\\
-  $\mathbf{G}_{JA}$ - macierz iteracji, $\mathbf{I}$ - macierz jednostkowa\par}
-  \begin{itemize}
-    \item Iteracja zbiega dla każdego $\mathbf{x}^{(0)}$ i~$\mathbf{b}$ wtedy i~tylko wtedy, gdy promień spektralny $\rho(\mathbf{G}_{JA}) < 1$.
-    \item Wystarcza ścisła dominacja przekątniowa wierszowa $|a_{ii}| > \sum_{l \ne i} |a_{il}|$.
-    \item Sama SPD nie gwarantuje zbieżności. Wystarcza, by $\mathbf{A}$ i~$2\mathbf{D} - \mathbf{A}$ były SPD.
-  \end{itemize}
-  \src{Źródło: Saad, rozdz.~4, wzory (4.2), (4.4), (4.5), (4.19), tw.~4.1 i~4.9. Fawzi, Cor.~4.13. Projekt\_2.pdf, s.~5.}
+  $\mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F}$, $\mathbf{D}$ - przekątna, $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~górna część $\mathbf{A}$\par}
+  \vspace{2mm}
+  Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{JA}) < 1$ dla $\mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1}\mathbf{A}$, a~błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G}_{JA})$ na iterację.
+  \src{Źródło: Saad, rozdz.~4, wzory (4.5), (4.19), tw.~4.1, p.~4.2.1.}
 \end{frame}
 
-\begin{frame}{Metoda Gaussa-Seidla od razu używa świeżo obliczonych składowych}
+\begin{frame}{Gauss-Seidel od razu używa nowo obliczonych składowych}
   \tightdisplays\eqtop
-  \[ x_i^{(j+1)} = \frac{1}{a_{ii}} \Bigl( b_i - \sum_{l < i} a_{il} \, x_l^{(j+1)} - \sum_{l > i} a_{il} \, x_l^{(j)} \Bigr), \qquad i = 1, \dots, N \]
-  \[ (\mathbf{D} - \mathbf{E}) \, \mathbf{x}^{(j+1)} = \mathbf{F} \, \mathbf{x}^{(j)} + \mathbf{b}, \qquad \mathbf{G}_{GS} = \mathbf{I} - (\mathbf{D} - \mathbf{E})^{-1} \mathbf{A} \]
-  \par\vspace{1mm}
+  \[ (\mathbf{D} - \mathbf{E})\,\mathbf{x}^{(j+1)} = \mathbf{b} + \mathbf{F}\,\mathbf{x}^{(j)} \]
   {\footnotesize
-  $l < i$ - składowe już obliczone w~iteracji $j+1$\\
-  $l > i$ - składowe z~poprzedniej iteracji $j$\\
-  $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak w~metodzie Jacobiego, $\mathbf{G}_{GS}$ - macierz iteracji\\
-  SOR - metoda kolejnych nadrelaksacji, $\omega$ - parametr relaksacji\par}
-  \begin{itemize}
-    \item W~klasycznym algorytmie nowe składowe nadpisują stare w~miejscu, co oszczędza pamięć. Metoda zwykle zbiega szybciej niż metoda Jacobiego.
-    \item Iteracja zbiega dla każdego $\mathbf{x}^{(0)}$ i~$\mathbf{b}$ wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$. Wystarcza ścisła dominacja przekątniowa, jak u~Jacobiego.
-    \item Dla $\mathbf{A}$ SPD metoda zbiega w~arytmetyce dokładnej, bo jest metodą SOR z~$\omega = 1$, a~SOR zbiega dla $0 < \omega < 2$.
-  \end{itemize}
-  \src{Źródło: Saad, rozdz.~4, wzory (4.7), (4.8), (4.20), tw.~4.1, 4.9 i~4.10. Fawzi, Cor.~4.13. Projekt\_2.pdf, s.~5.}
+  $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak u~Jacobiego, lewa strona to podstawienie w~przód, $\mathbf{G}_{GS}$ - macierz iteracji\par}
+  \vspace{2mm}
+  Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$, a~dla $\mathbf{A}$ SPD zbiega zawsze (w~arytmetyce dokładnej).
+  \src{Źródło: Saad, rozdz.~4, wzór (4.8), tw.~4.1 i~4.10. Projekt\_2.pdf, s.~5.}
 \end{frame}

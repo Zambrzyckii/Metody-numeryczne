@@ -5,15 +5,12 @@
       \toprule
       wielkość & start & własny & zmiana \\
       \midrule
-      grubość izolacji przed wieńcem [m] & \resAParamStart & \resAParamOwn & \\
       strata ciepła na metr ściany $q'$ [W/m] & \resAHeatLossStart & \resAHeatLossOwn & \textminus\resAGainHeatLoss{} (\textminus\resAGainHeatLossPct\,\%) \\
-      minimalna temperatura powierzchni wewnętrznej [°C] & \resAMinTempStart & \resAMinTempOwn & +\resAGainMinTemp{} K \\
+      najniższa temperatura powierzchni wewnętrznej [°C] & \resAMinTempStart & \resAMinTempOwn & +\resAGainMinTemp{} K \\
       \bottomrule
     \end{tabular}
   \end{center}
-  Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), w~której zmieniono tylko grubość izolacji przed wieńcem, by osłabić mostek cieplny.
-
-  Miary liczy program startowy (objective\_metrics), a~zmiany liczono z~wartości przed zaokrągleniem.
+  Struktura bridge\_1 (ściana z~wieńcem), zmieniona tylko izolacja przed wieńcem, warunki cieplne bez zmian.
 \end{frame}
 
 \begin{frame}{Grubsza izolacja zmniejsza zimną strefę przy wieńcu po stronie wnętrza}
@@ -22,7 +19,7 @@
       \includegraphics{A1_A2.pdf}
     \end{column}
     \begin{column}{38mm}
-      Wnętrze jest po lewej, zewnątrz po prawej, a~białe wcięcie w~A1 to brakująca część izolacji przed wieńcem. Najniższa temperatura powierzchni wewnętrznej wzrosła o~\resAGainMinTemp{} K (wspólna skala kolorów, $N = \resANMapStart$ i~$N = \resANMapOwn$, LU).
+      Białe wcięcie w~A1 to brakująca izolacja przed wieńcem. Wspólna skala kolorów.
     \end{column}
   \end{columns}
 \end{frame}
@@ -32,30 +29,23 @@
   Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.
 \end{frame}
 
-\begin{frame}{Przyspieszenie względem LU było mniejsze od 1 i~spadło do \resSpeedupJacD{} (Jacobi) i~\resSpeedupGsD{} (Gauss-Seidel)}
-  \begin{center}
-    \input{../../code/out/results/table_b1.tex}
-  \end{center}
-  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po rozgrzewce, bez zapisu historii. $\varepsilon = \text{\resRtol}$, atol $= \text{\resAtol}$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy.\par}
-\end{frame}
-
-\begin{frame}{Wszystkie metody spełniły kryterium, a~LU skończyło z~residuum o~kilka rzędów mniejszym}
+\begin{frame}{Metody iteracyjne były na każdej siatce wielokrotnie wolniejsze od LU}
   \begin{center}
     \footnotesize
-    \begin{tabular}{@{}rccc@{}}
+    \begin{tabular}{@{}rrrrrrrr@{}}
       \toprule
-      & \multicolumn{3}{c}{końcowe $\eta$} \\
-      \cmidrule(lr){2-4}
-      $N$ & LU & Jacobi & Gauss-Seidel \\
+      & \multicolumn{3}{c}{LU} & \multicolumn{2}{c}{Jacobi} & \multicolumn{2}{c}{Gauss-Seidel} \\
+      \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+      $N$ & $t_{\mathrm{setup}}$ & $t_{\mathrm{solve}}$ & $t_{\mathrm{total}}$ & $t_{\mathrm{total}}$ & $s$ & $t_{\mathrm{total}}$ & $s$ \\
       \midrule
-      \resNMeshA & \resFinalEtaLuA & \resFinalEtaJacA & \resFinalEtaGsA \\
-      \resNMeshB & \resFinalEtaLuB & \resFinalEtaJacB & \resFinalEtaGsB \\
-      \resNMeshC & \resFinalEtaLuC & \resFinalEtaJacC & \resFinalEtaGsC \\
-      \resNMeshD & \resFinalEtaLuD & \resFinalEtaJacD & \resFinalEtaGsD \\
+      \resNMeshA & \resSetupLuA & \resSolveLuA & \resTimeTotalLuA & \resTimeTotalJacA & \resSpeedupJacA & \resTimeTotalGsA & \resSpeedupGsA \\
+      \resNMeshB & \resSetupLuB & \resSolveLuB & \resTimeTotalLuB & \resTimeTotalJacB & \resSpeedupJacB & \resTimeTotalGsB & \resSpeedupGsB \\
+      \resNMeshC & \resSetupLuC & \resSolveLuC & \resTimeTotalLuC & \resTimeTotalJacC & \resSpeedupJacC & \resTimeTotalGsC & \resSpeedupGsC \\
+      \resNMeshD & \resSetupLuD & \resSolveLuD & \resTimeTotalLuD & \resTimeTotalJacD & \resSpeedupJacD & \resTimeTotalGsD & \resSpeedupGsD \\
       \bottomrule
     \end{tabular}
   \end{center}
-  Program liczy $\eta$ z~oryginalnych $\mathbf{A}$, $\mathbf{b}$ i~$\mathbf{x}$ dla każdej metody, także LU. Metody iteracyjne kończą tuż poniżej progu $\varepsilon$, bo zatrzymują się przy pierwszym jego spełnieniu, a~status converged w~tabelach oznacza spełnione kryterium.
+  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$), $s = t_{\mathrm{total,LU}} / t_{\mathrm{total}}$, wszystkie przebiegi spełniły kryterium.\par}
 \end{frame}
 
 \begin{frame}{Na każdej siatce Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
@@ -68,12 +58,12 @@
   Po krótkim spadku początkowym obie krzywe są prostymi. Gauss-Seidel od razu używa nowych składowych i~dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji.
 \end{frame}
 
-\begin{frame}{W~badanych warunkach najkorzystniejszy był rozkład LU, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
+\begin{frame}{LU wygrało na każdej siatce, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
   \begin{itemize}
-    \item LU było najszybsze na każdej siatce. Przy $N = \resNMeshD$ trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
-    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, a~trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), więc jego iteracja była droższa (krok przez splu trójkąta dolnego).
-    \item Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy. Błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G})$ na iterację, co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ było bliższe 1.
-    \item Ograniczenia. LU kończy z~$\eta$ o~kilka rzędów mniejszym (slajd 10). Czasy LU rzędu milisekund są wrażliwe na kolejność pomiaru (slajd 20), a~wyniki pochodzą z~jednej maszyny, z~mediany \resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń i~dla $N \le \resNMeshD$.
+    \item Przy $N = \resNMeshD$ LU trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
+    \item Gauss-Seidel robi \resRatioItersJacGsD{} razy mniej iteracji, ale jego krok jest droższy, więc trwa dłużej.
+    \item Iteracje rosną prawie tak jak $N$ (slajd 10), co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ zbliża się do 1.
+    \item LU kończy z~residuum \resFinalEtaLuD, metody iteracyjne tuż pod progiem $\varepsilon$. Wyniki z~jednej maszyny i~dla $N \le \resNMeshD$.
   \end{itemize}
   \src{Źródło: Saad, p.~4.2.1, s.~116.}
 \end{frame}
