@@ -22,7 +22,7 @@
       \includegraphics{A1_A2.pdf}
     \end{column}
     \begin{column}{38mm}
-      Wnętrze jest po lewej, zewnątrz po prawej, a~białe wcięcie w~A1 to brakująca część izolacji przed wieńcem. Wspólna skala kolorów, $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
+      Wnętrze jest po lewej, zewnątrz po prawej, a~białe wcięcie w~A1 to brakująca część izolacji przed wieńcem. Najniższa temperatura powierzchni wewnętrznej wzrosła o~\resAGainMinTemp{} K (wspólna skala kolorów, $N = \resANMapStart$ i~$N = \resANMapOwn$, LU).
     \end{column}
   \end{columns}
 \end{frame}
@@ -58,9 +58,9 @@
   Program liczy $\eta$ z~oryginalnych $\mathbf{A}$, $\mathbf{b}$ i~$\mathbf{x}$ dla każdej metody, także LU. Metody iteracyjne kończą tuż poniżej progu $\varepsilon$, bo zatrzymują się przy pierwszym jego spełnieniu, a~status converged w~tabelach oznacza spełnione kryterium.
 \end{frame}
 
-\begin{frame}{Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
+\begin{frame}{Na każdej siatce Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
   \includegraphics{C1.pdf}\par
-  Przy $N$ większym \resRatioNDA{} razy liczba iteracji wzrosła \resRatioItersJacDA{} razy (Jacobi) i~\resRatioItersGsDA{} razy (Gauss-Seidel), poniżej limitu \resMaxIter.
+  Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, poniżej limitu \resMaxIter.
 \end{frame}
 
 \begin{frame}{Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD}
@@ -71,8 +71,9 @@
 \begin{frame}{W~badanych warunkach najkorzystniejszy był rozkład LU, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
   \begin{itemize}
     \item LU było najszybsze na każdej siatce. Przy $N = \resNMeshD$ trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
-    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, a~trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), więc jego iteracja była droższa. Jego krok to podstawienie trójkątne przez splu trójkąta dolnego, co dotyczy tej implementacji.
-    \item Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, a~czasy jeszcze bardziej (slajd 8). Błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G})$ na iterację (Saad, s.~116), więc na gęstszej siatce $\rho(\mathbf{G})$ było bliższe 1.
+    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, a~trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), więc jego iteracja była droższa (krok przez splu trójkąta dolnego).
+    \item Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy. Błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G})$ na iterację, co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ było bliższe 1.
     \item Ograniczenia. LU kończy z~$\eta$ o~kilka rzędów mniejszym (slajd 10). Czasy LU rzędu milisekund są wrażliwe na kolejność pomiaru (slajd 20), a~wyniki pochodzą z~jednej maszyny, z~mediany \resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń i~dla $N \le \resNMeshD$.
   \end{itemize}
+  \src{Źródło: Saad, p.~4.2.1, s.~116.}
 \end{frame}

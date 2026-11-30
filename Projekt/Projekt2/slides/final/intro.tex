@@ -82,7 +82,7 @@
   $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak w~metodzie Jacobiego, $\mathbf{G}_{GS}$ - macierz iteracji\\
   SOR - metoda kolejnych nadrelaksacji, $\omega$ - parametr relaksacji\par}
   \begin{itemize}
-    \item Nowe składowe nadpisują stare w~miejscu, co oszczędza pamięć. Metoda zwykle zbiega szybciej niż metoda Jacobiego.
+    \item W~klasycznym algorytmie nowe składowe nadpisują stare w~miejscu, co oszczędza pamięć. Metoda zwykle zbiega szybciej niż metoda Jacobiego.
     \item Iteracja zbiega dla każdego $\mathbf{x}^{(0)}$ i~$\mathbf{b}$ wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$. Wystarcza ścisła dominacja przekątniowa, jak u~Jacobiego.
     \item Dla $\mathbf{A}$ SPD metoda zbiega w~arytmetyce dokładnej, bo jest metodą SOR z~$\omega = 1$, a~SOR zbiega dla $0 < \omega < 2$.
   \end{itemize}
