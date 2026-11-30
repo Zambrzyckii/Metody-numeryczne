@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etapy 5 i 6 zakończone (struktura `bridge_1`, izolacja przed wieńcem 0,02 → 0,12 m, commit `e5ef97e`). Etap 7 w toku, karta C dla `coder` (CG, sterownik badania, wykresy, eksport makr).
+Status: etapy 5 do 7 zakończone (wyniki zamrożone w commicie `c16ac72`). Etap 8 w toku, talia końcowa przez `latex-assistant`.
 
 Dziennik ma dwie warstwy.
 
@@ -243,7 +243,7 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 
 **Status**
 
-- Zaakceptowano. Kryteria wyjścia etapu 5 spełnione (4.8 dla trzech solverów, APPROVE recenzenta, różnice tylko w dozwolonych plikach). Etap zakończony 2026-11-30 około 14:20, przed kamieniem milowym T0 + 3 h.
+- Zaakceptowano. Kryteria wyjścia etapu 5 spełnione (4.8 dla trzech solverów, APPROVE recenzenta, różnice tylko w dozwolonych plikach). Etap zakończony 2026-11-30 o 13:22 (czas commita `89eeadb`), przed kamieniem milowym T0 + 3 h. Pierwotny wpis podawał „około 14:20”, poprawione, patrz błąd AI orkiestratora w warstwie 2.
 
 ### Etap 6 · Wybór struktury, wariant własny, A1 i A2 (2026-11-30)
 
@@ -310,7 +310,58 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 
 **Status**
 
-- Zaakceptowano. Kryteria wyjścia etapu 6 spełnione, decyzje zapisane. Etap zakończony 2026-11-30 około 15:00, przed kamieniem milowym T0 + 5 h.
+- Zaakceptowano. Kryteria wyjścia etapu 6 spełnione, decyzje zapisane. Etap zakończony 2026-11-30 o 13:30 (czas commita `e5ef97e`), przed kamieniem milowym T0 + 5 h. Pierwotny wpis podawał „około 15:00”, poprawione, patrz błąd AI orkiestratora w warstwie 2.
+
+### Etap 7 · Pomiary, CG, wykresy, wyniki (2026-11-30)
+
+**Polecenie**
+
+- Brief 6.2, etap 7. Karta C (CG i sterownik badania), próbny bieg i budżet, jeden pełny przebieg, kontrola wykresów, `uruchomienie.md` i `zrodla.md`.
+
+**Zmiana briefu przed kartą C**
+
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: jak formatować przyspieszenia w tabelach B1 i CG. Brief 2.1 kazał podawać je z dwoma miejscami po przecinku.
+  Opcje: dwa miejsca po przecinku, trzy cyfry znaczące jak czasy.
+  Wybór i powód: trzy cyfry znaczące. Bramka etapu 6 zmierzyła LU około 100 razy szybsze od Jacobiego i Gaussa-Seidla, więc każde przyspieszenie jest mniejsze od 0,1 i dwa miejsca dałyby 0,00 albo 0,01. Brief podniesiony do wersji 2.2 (wiersz w changelogu), potem `docs/requirements-charts.md`, commit `d8df3dd`.
+  Źródło: brief 3.6 (układ tabel) i 5.2.
+
+**Karta C i recenzje (krok 1)**
+
+- Karta C dla `coder` (sonnet / high) i karty poprawek C2 do C5 dla tego samego agenta. `code-reviewer` (opus / high) przeszedł kod pięć razy (recenzja kodu, druga runda, przegląd `charts.py` i `export.py` z pierwszymi wynikami, końcowe potwierdzenie). Szczegóły i ustalenia w warstwie 2.
+- `python study/verify_solvers.py` z CG kończy się kodem 0 z `code/` i z innego katalogu, 45 linii PASS. `--quick` kończy się kodem 0, pisze pięć wykresów i sześć plików wyników do wskazanego katalogu i nie tworzy `out/`.
+- CG z commitem `0a352bc` („Add CG solver”).
+
+**Budżet (krok 2)**
+
+- Z czasów bramki etapu 6 siatki A do C z rozgrzewką i pięcioma powtórzeniami to około 7 s, siatka D z rozgrzewką i trzema powtórzeniami około 12 s, przebiegi z historią około 4 s. Całość poniżej minuty, więc limit 50 000 iteracji i liczby powtórzeń 5, 3 i 1 zostają jak w briefie 4.4.
+
+**Pełny przebieg (krok 3)**
+
+- Przebieg 1 (13:53:05 do 13:53:33, 27,5 s, kod 0). Przegląd wyników przez `code-reviewer` wykazał, że formatter residuów zapisywał mantysę 1,00 jako gołe „10⁻⁸”, więc trzy udane biegi wyglądały jak równe progowi. Stosunek dwóch pomiarów LU na siatce A wynosił 1,43, poza zakresem 0,75 do 1,25 z briefu 4.3. Przebieg odrzucony w całości, poprawki w kartach C3 i C4.
+- Badanie stosunku LU. 30 naprzemiennych prób na siatce A dało medianę 0,957 (zakres 0,775 do 1,254). Przebieg 2 (13:58:22 do 13:58:52, 29,4 s, kod 0) znów dał 1,380 na siatce A. Test kolejności w świeżych procesach pokazał, że pierwsza mierzona ścieżka LU trwa około 1,7 ms, a późniejsza około 1,2 ms, niezależnie od kolejności (kolejność badania 1,39, 1,33, 0,94, odwrócona 0,71, 1,17, 0,66, z rozgrzewką 1,02, 0,99, 1,60). Wniosek. To zimny start pierwszego pomiaru w procesie, który zawyżał t_total,LU i przyspieszenia na siatce A o około 40%.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: co zrobić z zawyżonym czasem LU na najmniejszej siatce.
+  Opcje: zostawić przebieg i opisać ograniczenie, powtarzać przebieg do wyniku w zakresie, dodać jedną nie mierzoną rozgrzewkę wszystkich ścieżek przed pierwszą siatką i powtórzyć badanie raz.
+  Wybór i powód: rozgrzewka (karta C5) i jeden nowy przebieg, przyjęty bez względu na wynik. Przyczyna była systematyczna i wykryta pomiarem, a powtarzanie bez zmiany kodu byłoby wybieraniem danych.
+  Źródło: brief 4.3 (kontrola 25%), 6.2 (etap 7, krok 3, przebiegi się nie mieszają).
+- Przebieg 2 odrzucony w całości. Przebieg 3 jest ostateczny (14:00:21 do 14:00:51, 29,2 s według `\resStudySeconds`, kod 0, przed startem `free -g` 5 GiB dostępnych, obciążenie około 4 na 12 rdzeniach). Stosunek LU 0,940, 0,985, 0,978 i 1,011 na siatkach A do D. Kopie przebiegów 1 i 2 leżą poza repo w katalogu roboczym.
+- Wyniki przebiegu 3. N = 529, 971, 2056, 3997. Wszystkie biegi wszystkich metod `converged` z `residual_passed`. Na N = 3997 LU 0,0130 s, Jacobi 1,09 s (28 010 iteracji, s = 0,0119), Gauss-Seidel 1,94 s (14 096 iteracji, s = 0,00669), CG 0,0421 s (665 iteracji, s = 0,308). Przebiegi z historią mają te same liczby iteracji co pomiary czasu.
+- Żadna metoda nie wymagała dróg (a) do (d) z etapu 7, krok 4. Limit, ε i statusy są takie jak w briefie.
+
+**Wykresy (krok 5)**
+
+- `pdfinfo` daje 144,0 × 58,0 mm dla B1, C1, D1 i D1_CG oraz 100,0 × 64,0 mm dla A1_A2. `pdfimages -list` nie pokazuje obrazów, `pdffonts` pokazuje wszystkie czcionki osadzone (TeX Gyre Heros jako Type 3 i DejaVu w notacji matematycznej). Orkiestrator obejrzał wszystkie pięć renderów 110 dpi.
+- B1 i C1 w skali log-log, D1 z liniową osią iteracji (stosunek liczby iteracji 1,99, więc bez panelu powiększenia), D1_CG z logarytmiczną osią iteracji opisaną w tytule.
+
+**Opis uruchomienia i źródła (krok 6)**
+
+- `code/uruchomienie.md` i `code/zrodla.md` napisał orkiestrator (polecenia, pliki wykresów, czas 29,2 s, tabela plików, uwaga o danych EM). Autorzy kodu startowego nie są wymienieni z nazwiska, bo README startera ich nie podaje.
+- Commit `c16ac72` („Add Projekt 2 study driver and results”) z kodem i zamrożonym `out/`. Względem commita bazowego zmienione są tylko `simulate.py` i `solvers/__init__.py`, `lu.py`, `jacobi.py`, `gauss_seidel.py`.
+
+**Status**
+
+- Zaakceptowano. Kryteria wyjścia etapu 7 spełnione (4.8, 3.8 dla wykresów, APPROVE recenzenta, wyniki w commicie). Etap zakończony 2026-11-30 o 14:02 (czas commita `c16ac72`), przed kamieniem milowym 2026-12-01 14:00.
 
 ---
 
@@ -1722,4 +1773,301 @@ Venv interpreter: /home/bob/Metody-numeryczne/Projekt/pro2_env/bin/python (insta
 Verdict: APPROVE. All card acceptance criteria and the 3.6 map rules are met, and the remaining items are one minor data gap and two nits that do not affect the A1_A2 figure or the measures.
 
 - Rozstrzygnięcie: ustalenie minor i pierwszy nit przeniesione do karty C. Drugi nit rozstrzygnięty decyzją orkiestratora (kontrola krzyżowa skryptem roboczym, rejestr etapu 6).
+- Slide candidate: -
+
+### 2026-11-30 · orkiestrator · Godziny zakończenia etapów 5 i 6 w logu
+
+- Goal: wpisy rejestru decyzji dla etapów 5 i 6.
+- Launch: główna sesja, bez delegacji.
+- Result: wpisy etapów 5 i 6 podawały godziny zakończenia „około 14:20” i „około 15:00”. Orkiestrator nie odczytał zegara, tylko oszacował upływ czasu z liczby kroków.
+- AI errors detected:
+
+- Finding: The orchestrator wrote the end times of stages 5 and 6 into the decision register as "około 14:20" and "około 15:00". They were estimates presented as facts. The real times are 13:22 and 13:30.
+  Severity: minor
+  Requirement: brief 2.3 ("No invented facts", "Honest reports"), brief 0.3 (milestones measured from T0)
+  Detected by: `uptime` before the full study run showed 13:52, and `git log --date=format:%H:%M` gave 13:22 for `89eeadb` and 13:30 for `e5ef97e`.
+  Fix: both register lines now give the commit times and say that they were corrected. Every later time in the log comes from `date` or a commit time.
+
+- Slide candidate: błąd AI (odpowiedź z błędną informacją), droga wykrycia to polecenie weryfikacyjne, czyli zegar systemu i czasy commitów.
+
+### 2026-11-30 · coder · CG solver, study driver, charts and results export
+
+- Goal: CG, pomiary czasu, sterownik badania, wykresy i eksport makr, tak żeby jedno polecenie wytwarzało wszystko, czego potrzebują slajdy.
+- Launch: rola załadowana, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C, dosłownie (z dwoma punktami przeniesionymi z recenzji karty B)</summary>
+
+```text
+## Task card: CG solver, study driver, charts and results export
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high
+Goal: python study/run_study.py measures LU, Jacobi, Gauss-Seidel and CG on the four meshes of the own variant and writes every chart, macro and table the slides need into out/, and --quick does the same for the smallest mesh into another folder.
+Requirements slice (with refs):
+  - Contracts: docs/requirements-code.md Part 2 (4.2 to 4.5, 4.8) and docs/requirements-charts.md (3.6 and the PDF requirements). Read both in full first.
+  - CG (4.3, 1.8.2): solvers/cg.py solve_cg, same signature as the other solvers, a thin wrapper over scipy.sparse.linalg.cg with rtol, atol, maxiter and x0 passed explicitly, never the SciPy defaults. Iterations from a callback counter. With record_history, entry (0, ||b - A x0||_2) first, then (j, ||b - A x_j||_2) in the callback. info == 0 converged, info > 0 max_iter, non-finite x breakdown. Verified on the installed SciPy 1.18.1: the stop test uses the recursively updated residual with a strict <, info is only 0 or maxiter, x stays float64. Export solve_cg in solvers/__init__.py. Extend verify_solvers.py with CG (converged, residual_passed, within 1e-6 of dense, history run equals timing run).
+  - Timing (4.3, 4.4, Projekt_2.pdf p. 4 sec. 5.3): study/timing.py. One discarded warm-up call, then R repeats, median. R = 5, R = 3 on the largest mesh, R = 1 when the warm-up run is not successful. Iterative methods through solve_system with record_history=False. LU split per repeat with time.perf_counter: t_setup = CSC conversion plus splu (library defaults, as in solvers/lu.py), t_solve = lu.solve(b), factorization repeated in every repeat, t_total,LU = median(t_setup) + median(t_solve), median of the sums stored too. Recompute the relative residual of the split LU from the original A, b, x. Cross-check t_total,LU against the solve_system LU median and store the ratio (the orchestrator investigates if it is outside 0,75 to 1,25).
+  - Study (4.4): own variant on MESH_TARGETS A to D, all four methods on the same A, b. History runs with record_history=True on the largest mesh for Jacobi, Gauss-Seidel and CG. Store whether the history iteration count equals the timing iteration count and whether the last history norm equals the checked residual norm within 1e-12 relative. Speed-up s = t_total,LU / t_method only for successful runs, s_LU = 1, otherwise "nie dotyczy". The maps of study/maps.py run inside the study too (A1_A2.pdf and group A numbers).
+  - Charts (3.6, exact sizes): B1 log-log, total time against real N, LU, Jacobi, Gauss-Seidel and "CG (eksperyment)", 144 x 58 mm. C1 iterations of Jacobi and Gauss-Seidel against N, text box with rtol, atol and the limit, dotted limit line, log-log if the values span more than a decade, 144 x 58 mm. D1 eta_j against j on the largest mesh, linear j axis, log eta axis, dotted line at eps with its value in the legend, marker and label "j = ..." where each curve first meets the threshold, stacked pair (144 x 64 mm) only if the iteration counts differ more than ten times, else 144 x 58 mm. D1_CG with CG, Jacobi and Gauss-Seidel on the largest mesh, log eta axis, log j axis allowed when CG needs orders of magnitude fewer iterations (then plot from j = 1 and say "oś iteracji logarytmiczna" in the title). Failed runs everywhere with one shared cross marker and status label from style.py. Polish labels with units, decimal comma in tick labels, no raster artists, fonts embedded.
+  - Export (4.5): out/results/basic.json and cg.json with every number unrounded plus the run context (machine, Python, numpy, scipy, matplotlib and gmsh versions, repeats, MAXITER, rtol, atol, divergence and stagnation constants). basic.tex and cg.tex with \res macros, letters only, \res<Quantity><Method><Mesh>, Method Lu Jac Gs Cg, Mesh A to D. Decimal comma, times and speed-ups to three significant digits, residuals as $1{,}23\cdot10^{-9}$, statuses as text. table_b1.tex and table_cg.tex as complete booktabs tabular environments in the column order of 3.6 (table layout).
+  - Macros the slides need, beyond the per-mesh values (N, nnz, times, setup and solve of LU, iterations, statuses, speed-ups, final eta, effective threshold per mesh): context (versions, repeats, limit, rtol, atol), group A (parameter start and own value, both measures of both variants, gains in units and percent, N of both map meshes, shared temperature limits), D1 (iteration where each method first meets the threshold), and derived ratios for the conclusions: N_D / N_A, iterations D / A per iterative method, time D / A per method, Jacobi / Gauss-Seidel iterations and times per mesh, CG against Jacobi, Gauss-Seidel and LU in iterations and time on mesh D. List every macro with its meaning in basic.json / cg.json under "macros".
+  - Carried over from the code review of card B. maps.py adds checked.relative_residual and checked.residual_passed of both LU solves to its result dict (minor). style.py gets FAILED_MARKER_SIZE larger than MARKER_SIZE and every chart takes the failed-run cross from it (nit).
+  - CLI: python study/run_study.py writes into out/ (CODE_ROOT based). python study/run_study.py --quick --out DIR runs only mesh A with R = 1, the history runs on mesh A, the maps and all charts, into DIR, and never touches out/.
+Files to touch: solvers/cg.py (new), solvers/__init__.py (import and __all__ only), study/config.py, study/style.py, study/timing.py, study/run_study.py, study/charts.py, study/export.py (new), study/verify_solvers.py, study/maps.py (the review item above and a hook for run_study).
+Files NOT to touch: solvers/lu.py, jacobi.py, gauss_seidel.py, common.py, fem/, postprocessing/, EM/, structures/, simulate.py, every README, out/ of the repo.
+Acceptance checklist:
+  - [ ] verify_solvers.py exits 0 with CG included, from code/ and from another directory.
+  - [ ] run_study.py --quick --out <tmp> exits 0 and writes all six charts and six results files.
+  - [ ] Every chart has the size of 3.6 within 0,5 mm (pdfinfo), embedded fonts, no images.
+  - [ ] Every chart PNG at 110 dpi viewed, what was checked is listed.
+  - [ ] basic.tex and cg.tex compile in a minimal LaTeX test document.
+  - [ ] Every slide number is a macro, nothing to copy by hand.
+Report format: what was done · files changed · what was NOT done and why · open questions
+Venv interpreter: /home/bob/Metody-numeryczne/Projekt/pro2_env/bin/python (installed, do not install anything).
+```
+
+</details>
+
+- Result: `solvers/cg.py`, `study/timing.py`, `study/run_study.py`, `study/charts.py`, `study/export.py`, zmiany w `config.py`, `style.py`, `maps.py` i `verify_solvers.py`. `--quick` na siatce A: LU 1,69 ms, Jacobi 3736 iteracji, Gauss-Seidel 1881, CG 225, wszystkie `converged`.
+- Evaluation: lista kontrolna spełniona poza punktem „all six charts”, który był błędem karty orkiestratora (brief 3.6 definiuje pięć wykresów). Agent zgłosił to sam. Odpowiedzi orkiestratora na pytania agenta: pięć wykresów, zysk procentowy tylko dla straty ciepła, znak dodatni oznacza poprawę, próg osi logarytmicznej w D1_CG równy 10.
+- AI errors detected: błąd karty orkiestratora („all six charts” zamiast pięciu), wykryty przez agenta `coder` przy porównaniu karty z briefem 3.6, bez skutków w kodzie.
+- Slide candidate: wybrany prompt (alternatywa dla karty A).
+
+### 2026-11-30 · code-reviewer · Review of card C (rounds 1 and 2)
+
+- Goal: recenzja CG, pomiarów, sterownika, wykresów i eksportu.
+- Launch: rola załadowana, opus / high. Recenzent dostał kartę, kontrakty, pliki, oryginały startera, fakty o `cg` z SciPy, wynik `verify_solvers.py`, wyniki `--quick` i rendery, bez opinii orkiestratora.
+- Prompt / brief: prompt wskazywał pliki karty i kontraktów, listę plików do recenzji, fakty o SciPy, dowody z uruchomień i polecenie „Review against the checklist of your role file and the card. Pay attention to whether every number a slide needs is written by the program, to the timing boundaries, and to the speed-up rule. Report findings in the required format, then the verdict.”
+- Result: runda 1 CHANGES REQUIRED (trzy minor, cztery nit), runda 2 po karcie C2 APPROVE z jednym nowym nit.
+- AI errors detected (runda 1):
+
+- Finding: In /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/charts.py:313 and :369 the D1_CG legend is fixed at "upper right", and on png_D1_CG-1.png the Gauss-Seidel and Jacobi curves run through the "CG (eksperyment)" and "próg ε" entries. With the log j axis the curves always fall through that corner, so the overlap will recur on the full run.
+  Severity: minor
+  Requirement: zasady p. 5 sec. 6.1 (no overlapping content), docs/requirements-charts.md Part 2
+  Detected by: viewing /home/bob/.claude/jobs/792809a1/tmp/quickC1/png_D1_CG-1.png and reading charts.py:300-313. The D1 PNG has no overlap.
+  Suggested fix: Pass loc="lower left" for D1_CG, because that region (small j, small eta) stays empty on the log j axis.
+
+- Finding: In /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/charts.py:106, :171 and :207 a failed run on B1 and C1 is labelled only with its status and "bieg przerwany, status obok". Nothing on the chart says that the plotted time or iteration count runs up to the abort.
+  Severity: minor
+  Requirement: docs/requirements-charts.md 3.6 B1 ("their time is labelled as time to abort"), Projekt_2.pdf p. 4 sec. 5.1
+  Detected by: code reading. It cannot show in the quick run because every run on mesh A succeeded.
+  Suggested fix: Change the failed_handle label to something like "bieg przerwany, czas / iteracje do przerwania", or append that wording to failed_label on B1 and C1.
+
+- Finding: The quick run wrote lu_split_ratio = 1.31 (basic.json line 117, \resSplitRatioLuA), which lies outside LU_RATIO_RANGE (0.75, 1.25). The code itself looks consistent, because _lu_once in /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/timing.py:112-123 does strictly less work than solve_lu, so R = 1 at about 1.5 ms is the likely cause.
+  Severity: minor
+  Requirement: card C Timing bullet, docs/requirements-code.md 4.3 (split LU cross-check within 25 percent)
+  Detected by: reading /home/bob/.claude/jobs/792809a1/tmp/quickC1/results/basic.json
+  Suggested fix: Check the ratio on the full run with R = 5 and R = 3, and change code only if it stays out of range there (for example by interleaving the split and solve_system LU repeats).
+
+- Finding: /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/style.py:39 sets FAILED_MARKER_SIZE = 8.0, but 3.6 requires markers of 5-6 pt. 3.2 and the card only ask for the cross to be larger than MARKER_SIZE = 5.5.
+  Severity: nit
+  Requirement: docs/requirements-charts.md 3.6 Sizes, docs/presentation-style.md 3.2
+  Detected by: code reading
+  Suggested fix: Set FAILED_MARKER_SIZE = 6.0, which meets all three.
+
+- Finding: /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/run_study.py:227 rejects --quick only when the output directory equals out/ exactly. A path inside it, such as out/charts, would still write into the committed out/.
+  Severity: nit
+  Requirement: card C CLI ("never touches out/"), docs/requirements-code.md 4.2
+  Detected by: code reading
+  Suggested fix: Reject when out_dir == OUT_DIR.resolve() or OUT_DIR.resolve() in out_dir.parents.
+
+- Finding: /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/run_study.py:207 stops the clock before make_charts and write_results run. Yet export.py:335 describes \resStudySeconds as "wall time of the whole study".
+  Severity: nit
+  Requirement: docs/requirements-code.md 4.6 (run time stated in uruchomienie.md)
+  Detected by: code reading
+  Suggested fix: Rename the meaning to "measurements and maps, without charts and export", or measure in main() after write_results.
+
+- Finding: /home/bob/Metody-numeryczne/Projekt/Projekt2/code/solvers/cg.py:63-68 maps info = maxiter to max_iter even when the last allowed update met the threshold. SciPy tests only at the top of each pass, so such a run counts as unsuccessful.
+  Severity: nit
+  Requirement: docs/requirements-code.md 4.3 CG status mapping
+  Detected by: code reading against the SciPy 1.18.1 facts in the brief. This cannot happen at MAXITER = 50 000.
+  Suggested fix: Leave the code as it is and mention the behaviour in the CG slide limitations if a run ever ends at the limit.
+
+Not reviewable from the evidence (reviewer): the LaTeX compile result of the four .tex files and PNGs of C1 and A1_A2.
+
+Verdict: CHANGES REQUIRED. Every finding is minor or nit, but the D1_CG legend overlap and the missing time-to-abort labelling on B1 and C1 are cheap to fix and should land before the expensive four-mesh run.
+
+- AI errors detected (runda 2, nowy nit):
+
+- Finding: The C1 y-axis tick labels at /home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/charts.py:212-218 print "50000" without a separator in linear mode, while the limit annotation on the same chart prints "50 000".
+  Severity: nit
+  Requirement: docs/requirements-charts.md 3.6 (consistent labels), zasady p. 5 sec. 6.1
+  Detected by: viewing /home/bob/.claude/jobs/792809a1/tmp/quickC2/png/C1-1.png
+  Suggested fix: In linear mode give the y axis a FuncFormatter that uses plain_int, but only if the full run actually draws C1 linear (it will likely switch to log-log).
+
+- Rozstrzygnięcie: legenda D1_CG, opis biegu przerwanego, rozmiar krzyżyka, ochrona `out/` i zakres czasu badania poprawione w karcie C2. Stosunek LU zbadany na pełnym przebiegu (rejestr etapu 7). Odwzorowanie `info = maxiter` w CG zostawione decyzją orkiestratora, bo przy limicie 50 000 nie wystąpi. Nit rundy 2 poprawiony w kartach C3 i C4.
+- Slide candidate: błąd AI (legenda D1_CG zasłaniająca krzywe, wykryta przez recenzenta oglądającego render PNG).
+
+### 2026-11-30 · coder · Fixes after the code review of card C
+
+- Goal: poprawki ustaleń rundy 1, które zmieniają wykresy albo wyniki.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C2, dosłownie</summary>
+
+```text
+## Task card: Fixes after the code review of card C
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card C agent, continued)
+Goal: the review findings of card C that change charts or outputs are fixed before the full four-mesh run.
+Requirements slice (with refs):
+  - Minor 1. D1_CG legend fixed at "upper right" overlaps the Jacobi and Gauss-Seidel curves on the log j axis (zasady p. 5 sec. 6.1). Put it at "lower left", or wherever the axes stay empty, and check the rendered PNG.
+  - Minor 2. A failed run on B1 and C1 is labelled only with its status. Say on the chart that the plotted time or iteration count runs to the abort, for example "bieg przerwany, czas do przerwania" on B1 and "bieg przerwany, iteracje do przerwania" on C1 (docs/requirements-charts.md 3.6 B1, Projekt_2.pdf p. 4 sec. 5.1).
+  - Nit 4. FAILED_MARKER_SIZE = 6.0, larger than MARKER_SIZE and inside the 5-6 pt range of 3.6.
+  - Nit 5. --quick rejects an output folder equal to out/ or inside it.
+  - Nit 6. \resStudySeconds measures the whole study including charts and export, measured in main() after write_results, and its meaning in the JSON says so.
+  - Not changed by decision of the orchestrator: the LU split ratio (checked on the full run first), and the CG mapping of info = maxiter (cannot occur at MAXITER = 50 000, documented in the docstring).
+Files to touch: study/charts.py, study/style.py, study/run_study.py, study/export.py (only the meaning text of the study time if needed).
+Files NOT to touch: everything else, out/ of the repo.
+Acceptance checklist:
+  - [ ] run_study.py --quick --out <new scratch folder> exits 0, all five charts and six results files written.
+  - [ ] D1_CG PNG at 110 dpi shows no legend over a curve.
+  - [ ] The synthetic failed-run render of B1 and C1 shows the abort wording.
+  - [ ] verify_solvers.py exits 0.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: legenda D1_CG w lewym dolnym rogu w dwóch kolumnach, dopiski „bieg przerwany, czas do przerwania” na B1 i „bieg przerwany, iteracje do przerwania” na C1, krzyżyk 6 pt, `--quick` odrzuca `out/` i jego podkatalogi, czas badania mierzony w `main()`.
+- Evaluation: lista kontrolna spełniona, weryfikacja orkiestratora (`verify_solvers.py` 45 PASS, `--quick` kod 0, rendery obejrzane).
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · code-reviewer · Review of charts and export with the first full-run results
+
+- Goal: przegląd `charts.py` i `export.py` z wynikami pierwszego pełnego przebiegu (brief 6.2, etap 7, krok 5).
+- Launch: ten sam recenzent wznowiony wiadomością, opus / high.
+- Prompt / brief: wiadomość wskazywała pliki `out/`, rendery PNG, log przebiegu, wyniki `pdfinfo`, `pdfimages`, `pdffonts` oraz dwa fakty (stosunek LU i wynik prób naprzemiennych, otwarty nit „50000”), z poleceniem „Report findings in the required format, then the verdict.”
+- Result: CHANGES REQUIRED, jedno minor i jeden nit.
+- AI errors detected:
+
+- Finding: `/home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/export.py:61-68` (`sci_math`, used by `format_sci` at :71-75) rounds to 3 significant digits and then writes a mantissa of 1,00 as a bare power of ten. Three passing runs therefore print their final residual as exactly `$10^{-8}$` in `/home/bob/Metody-numeryczne/Projekt/Projekt2/code/out/results/basic.tex`. They are `\resFinalEtaGsB` (JSON 9.995e-09), `\resFinalEtaJacC` (9.99996e-09) and `\resFinalEtaJacD` (9.9964e-09). On a slide these values look identical to the threshold ε = 10^-8. They also drop the three significant digits that 4.5 requires, while the neighbouring runs print `9{,}99\cdot10^{-9}`.
+  Severity: minor
+  Requirement: docs/requirements-code.md 4.5 (residuals as `$1{,}23\cdot10^{-9}$`), Projekt_2.pdf p. 4 sec. 5.6 (conclusions cite the final residual)
+  Detected by: comparing basic.tex lines 89, 112 and 142 with the `relative_residual` values in basic.json lines 227, 321 and 427
+  Suggested fix: For measured residuals, always print the mantissa and round it toward zero (9,99·10^-9), so a passing value never prints at or above ε. Keep the bare power of ten only for the exact constants (rtol, atol, ε). Then rerun the study (27,5 s).
+
+- Finding: The y-tick labels of C1 (`charts.py:212-218`) and the x-tick labels of D1 (`charts.py:333`) print 50000, 20000 and 25000 without a separator. On the same charts the annotations print "50 000", "28 010" and "14 096".
+  Severity: nit
+  Requirement: docs/requirements-charts.md 3.6 (consistent labels), zasady p. 5 sec. 6.1
+  Detected by: viewing `/home/bob/.claude/jobs/792809a1/tmp/full_png/C1-1.png` and `D1-1.png`
+  Suggested fix: Use a FuncFormatter built on `plain_int` for integer axes. In `set_log_ticks` on C1, use it only for values of 1 or more.
+
+Checked without finding (reviewer's summary): B1 log-log with four series, real-N ticks, "CG (eksperyment)", no overlap. C1 log-log (span 14,9), dotted limit line, rtol/atol box. D1 single panel (ratio 1,99), linear j axis, ε in the legend, "j = ..." labels. D1_CG legend lower left, axis named in the title. A1_A2 shared colour bar. Tables follow 3.6. Speed-ups and ratios only from successful runs. Every macro of the card present. History runs matched the timing runs.
+
+LU split ratio 1,43 on mesh A: the reviewer accepts the orchestrator's interleaved trial (median 0,957, range 0,775 to 1,254) as timing noise at the 1,5 ms scale, not a code defect, and asks the slides to note roughly ±25 percent timing scatter on mesh A.
+
+Verdict: CHANGES REQUIRED. The final residual macros print three passing runs as exactly ε. The fix is one formatter plus a 27,5 s rerun, and it must land before the slides use those macros.
+
+- Rozstrzygnięcie: oba poprawione w kartach C3 i C4. Przebieg 1 odrzucony.
+- Slide candidate: błąd AI (formatter wypisujący udane residuum jako równe progowi, wykryty przez porównanie makr z wartościami w JSON).
+
+### 2026-11-30 · coder · Fixes after the review of the first full-run results
+
+- Goal: residua zawsze z mantysą, cyfry na osiach z separatorem jak w adnotacjach.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C3, dosłownie</summary>
+
+```text
+## Task card: Fixes after the review of the first full-run results
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card C agent, continued)
+Goal: measured residuals never print as a bare power of ten, and integer axis ticks use the same thousands separator as the annotations.
+Requirements slice (with refs):
+  - Minor. study/export.py sci_math / format_sci round to three significant digits and print a mantissa of 1,00 as a bare power of ten, so \resFinalEtaGsB, \resFinalEtaJacC and \resFinalEtaJacD of the first full run read "$10^{-8}$", identical to eps, although the JSON values are 9,995e-09, 9,99996e-09 and 9,9964e-09 (docs/requirements-code.md 4.5, residuals as $1{,}23\cdot10^{-9}$). For measured residuals always print the mantissa with three significant digits and truncate it toward zero, so a passing value never prints at or above eps. Keep the bare power of ten only for exact constants (rtol, atol, eps, divergence factor, stagnation margin).
+  - Nit. C1 y ticks and D1 x ticks print 50000, 20000, 25000 without the separator that the annotations use (50 000). Use one FuncFormatter built on the existing integer formatter for integer axes, on the log C1 axis only for values of 1 or more.
+Files to touch: study/export.py, study/charts.py.
+Files NOT to touch: everything else, out/ of the repo (the orchestrator reruns the study).
+Acceptance checklist:
+  - [ ] run_study.py --quick --out <new scratch folder> exits 0.
+  - [ ] A unit check in your report shows the new formatter on 9.9964e-09, 9.995e-09, 1e-08 exactly, 3.70e-14 and 1.5e-15.
+  - [ ] C1 and D1 PNGs of the quick run show separated integer ticks.
+  - [ ] verify_solvers.py exits 0.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: nowa funkcja `format_residual` (mantysa obcięta w dół do trzech cyfr znaczących), separator tysięcy na osiach całkowitoliczbowych. Agent zgłosił, że osie grupowały cyfry od czterech, a makra od pięciu.
+- Evaluation: lista kontrolna spełniona. Test jednostkowy w raporcie (9,9964e-09 daje 9,99·10⁻⁹, 1e-08 daje 1,00·10⁻⁸).
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · coder · One thousands-separator rule for charts and macros
+
+- Goal: jedna reguła separatora tysięcy (od pięciu cyfr) na wykresach i w makrach.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C4, dosłownie</summary>
+
+```text
+## Task card: One thousands-separator rule for charts and macros
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card C agent, continued)
+Goal: every integer on the charts follows the rule of the LaTeX macros and tables, a thin separator only from five digits (2056, 3997, 28 010, 50 000).
+Requirements slice (with refs):
+  - Decision of the orchestrator: the integer formatter used for chart ticks and annotations (plain_int and integer_tick) groups digits only from five digits, like format_int in export.py. So C1 y ticks read 2000, 5000, 10 000, 20 000, 50 000, the D1 labels read j = 14 096 and j = 28 010, and four-digit values never get a space. Consistent labels, docs/requirements-charts.md 3.6.
+Files to touch: study/charts.py (and study/style.py only if the formatter lives there).
+Files NOT to touch: everything else, out/ of the repo.
+Acceptance checklist:
+  - [ ] run_study.py --quick --out <new scratch folder> exits 0.
+  - [ ] A unit check in your report shows the formatter on 665, 1881, 2056, 10000, 28010 and 50000.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: `plain_int` grupuje od pięciu cyfr. Test jednostkowy 665, 1881, 2056, 10 000, 28 010, 50 000.
+- Evaluation: lista kontrolna spełniona.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · coder · Global untimed warm-up before the first mesh
+
+- Goal: jedna nie mierzona rozgrzewka wszystkich ścieżek pomiaru przed pierwszą siatką.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C5, dosłownie</summary>
+
+```text
+## Task card: Global untimed warm-up before the first mesh
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card C agent, continued)
+Goal: the study runs one untimed warm-up of every timed code path before the first mesh, so the first measured method is not timed cold.
+Requirements slice (with refs):
+  - Finding of the orchestrator's investigation (logged): in fresh processes the first measured LU path on mesh A takes about 1,7 ms and the later one about 1,2 ms, in either order (study order ratios 1,39, 1,33, 0,94, reversed order 0,71, 1,17, 0,66). With an untimed pass of all methods first the ratios were 1,02, 0,99 and 1,60. The cold start inflates t_total,LU and the speed-ups on mesh A, and the split cross-check of docs/requirements-code.md 4.3 caught it twice (1,43 and 1,38).
+  - In study/run_study.py, after building the systems and before measure_mesh of the first mesh, call each timed path once on the first mesh without recording anything: time_lu_split with repeats=1, time_solver for Jacobi, Gauss-Seidel, CG and solve_lu with repeats=1. Same in --quick. Record "global_warmup": true in the run context of basic.json, and say in the docstring of measure_mesh or main why it exists. The per-method warm-up call inside timing.py stays.
+Files to touch: study/run_study.py only.
+Files NOT to touch: everything else, out/ of the repo.
+Acceptance checklist:
+  - [ ] run_study.py --quick --out <new scratch folder> exits 0 and its basic.json context has global_warmup true.
+  - [ ] verify_solvers.py exits 0.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: funkcja `global_warmup` w `run_study.py`, wołana po budowie pierwszej siatki i przed jej pomiarem, także w `--quick`. Kontekst wyników ma `"global_warmup": true`.
+- Evaluation: lista kontrolna spełniona. W przebiegu 3 stosunek LU leży w zakresie na wszystkich siatkach.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · code-reviewer · Final pass of card C
+
+- Goal: potwierdzenie poprawek C3 do C5 na wynikach przebiegu 3.
+- Launch: ten sam recenzent wznowiony wiadomością, opus / high.
+- Prompt / brief: wiadomość wskazywała karty C3 do C5, zmienione pliki, stosunki LU przebiegu 3 i rendery końcowe, z poleceniem „Report findings in the required format, then the verdict.”
+- Result: APPROVE bez nowych ustaleń. Otwarty pozostaje tylko nit o `info = maxiter` w CG, zostawiony decyzją orkiestratora.
+- AI errors detected: none.
 - Slide candidate: -
