@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na szóstym przystanku. Talia ma 21 slajdów w prostym języku, także w części o AI, z wyśrodkowaną treścią i wykresami z samym numerem w tytule. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
+Status: etap 10 na siódmym przystanku. Talia ma 21 slajdów w prostym języku. Recenzja iteracji 4 dała 6 / 10, a autor zdecydował, że jej uwag nie wprowadzamy i slajd 21 zostaje z oceną 9 / 10 z iteracji 3. Oba ZIP-y zbudowane i przetestowane, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -738,7 +738,30 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Szósty przystanek o 18:49 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Szósty przystanek o 18:49 (polecenie `date`). Autor nie odpowiedział „tak”, tylko polecił ostatnią recenzję bez wprowadzania jej poprawek, ze zmianą tylko slajdu 21 (niżej).
+
+**Recenzja iteracji 4 (decyzja użytkownika)**
+
+- Decyzja użytkownika, podjęta na szóstym przystanku 2026-11-30. Autor polecił jeszcze jedną recenzję talii końcowej i zmianę tylko slajdu 21. Brief 2.8, commit `35120e9` („Add final review iteration to brief”), dopuszcza iterację 4 z tym samym rdzeniem promptu.
+- Recenzja iteracji 4 (wpis w części zadań). Ocena **6 / 10**. Blocker za brak slajdu z opisem recenzenta i fragmentem promptu recenzji (warunek 7, `zasady` s. 5, p. 6.3), major za brak liczbowego końcowego residuum Jacobiego i Gaussa-Seidla (`Projekt_2.pdf` s. 3, p. 5.1), 9 minor i 6 nit.
+- Decyzja użytkownika po recenzji.
+  Pytanie: czy przywrócić slajd z opisem recenzenta i promptem oraz czy dopisać końcowe residuum Jacobiego i Gaussa-Seidla. Orkiestrator powiedział autorowi, że dosłowna ocena słowna iteracji 4 mówi na slajdzie 21, że talia „w tej postaci nie spełnia warunku siódmego zasad zaliczenia”.
+  Opcje: przywrócić slajd (rekomendacja) albo zostawić usunięty. Dopisać residuum do punktu 4 wniosków (rekomendacja) albo zostawić bez niego.
+  Wybór i powód: autor odpowiedział „To nie zmieniaj jednak tego slajdu” i „Zostawić bez nich”. Orkiestrator odczytał to tak, że slajd 21 zostaje z oceną 9 / 10 z iteracji 3, slajd recenzenta nie wraca, a residuum nie jest dopisywane. Żadna uwaga iteracji 4 nie została wprowadzona.
+  Źródło: polecenie autora i jego odpowiedzi na dwa pytania orkiestratora, brief 2.8 po poprawce w commicie `8eff14b` („Record final review decision in brief”).
+  Ryzyko: talia nie ma opisu recenzenta ani promptu recenzji (warunek 7) i nie podaje liczbowo końcowego η Jacobiego i Gaussa-Seidla. Slajd 21 pokazuje ocenę iteracji 3 dla dłuższej talii, a jego linia obserwacji przesadza, bo slajd 12 podaje liczbę tylko dla LU.
+- Przy zbieraniu materiałów dla recenzenta `make -B` przebudował PDF. Tekst i 21 renderów w 50 dpi są identyczne z wersją z commita, różnią się tylko daty. `git restore` jest zablokowane w ustawieniach, więc orkiestrator go nie obchodził, tylko zatwierdził przebudowany PDF, commit `179d9d5` („Rebuild final deck PDF”).
+- Ponowne pakowanie. Poprzednie ZIP-y i plan przeniesione `mv -n` do `~/Downloads/MN-Projekt2/przed_recenzja_4_1904/`. `zambrzycki_projekt2_koncowa.zip`, 542 079 B, 20 plików, SHA-256 `1091bb898e010389fbf74edeef54e58b94f598b14de8476693025760bc3094cd`. Test w nowym pustym katalogu przechodzi (20 plików identycznych z repozytorium, `make -B` kod 0 i 0 ostrzeżeń, 21 stron, tekst identyczny, 21 renderów w 50 dpi bez różnic). `zambrzycki_projekt2_kod.zip` bajtowo identyczny z przetestowanym (SHA-256 `06b957cca9a3d2c21d2b3d263a5245b5b7994dbe97b50a38adce82bbd529069f`).
+- Plan wystąpienia. Wiersz slajdu 21 mówi już prawdę o residuum (LU liczbą, metody iteracyjne „tuż pod progiem”), a akapit o zmianach opisuje iterację 4 i decyzję autora. Łącznie 420 s.
+
+**Błędy AI wykryte przez recenzję iteracji 4**
+
+- Błąd orkiestratora. Na przystanku o 15:12 autor wybrał „Usunąć, η do wniosków”, a brief 2.4 mówi, że końcowe residua trafiają do jednego punktu wniosków. Karta L8 wpisała tam tylko `\resFinalEtaLuD`, a Jacobiego i Gaussa-Seidla opisała jako „tuż pod progiem ε”, wbrew zasadzie briefu, że element punktowany się skraca, a nie usuwa. Wykryte przez recenzenta w iteracji 4 (major). Nie naprawione, decyzja autora.
+- Błąd orkiestratora. Linia obserwacji na slajdzie 21 z karty L8 („więc podają je teraz wnioski (slajd 12)”) przesadza, bo slajd 12 podaje liczbę tylko dla LU. Ten sam błąd był w wierszu slajdu 21 planu wystąpienia. Wykryte przez recenzenta w iteracji 4 (minor). Plan poprawiony, slajd bez zmian, decyzja autora.
+
+**Status**
+
+- Siódmy przystanek o 19:05 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3749,5 +3772,151 @@ Report format: what changed · compile status (clean, or warnings with the list)
 - Result: teksty z karty na slajdach 17 do 20. Rozmiary: slajd 18 pod blokiem `\small`, slajd 19 `\normalsize` (w `\large` za wysoki), slajd 20 `\large`. Dopiski orkiestratora: tytuł slajdu 17 „Orkiestrator z~czterema rolami pracował według kart zadań” oraz ostatnie zdanie oceny na slajdzie 18 „Pokazał to pomiar z~promptu.”.
 - Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `63e6598`.
 - AI errors detected: none. Agent sam wskazał, że tytuł slajdu 17 przeczy briefowi v2.7, i orkiestrator to poprawił.
+- Slide candidate: -
+
+### 2026-11-30 · presentation-reviewer · Review iteration 4
+
+- Goal: ostatnia recenzja końcowej talii (21 slajdów) po zmianach v2.4 do v2.7, według trzech źródeł kryteriów, na polecenie autora.
+- Launch: rola załadowana (`presentation-reviewer`, narzędzia Read, Glob, Grep), nowy agent, opus / high. Recenzent dostał PDF, źródła, strony PNG, wykresy PNG, log kompilacji, wyniki `pdffonts`, `pdfimages`, `pdfinfo`, pliki wyników i dziennik, bez opinii orkiestratora. Rdzeń promptu identyczny z iteracjami 1 do 3 (sprawdzone `diff` z `core_block.txt`).
+- Prompt / brief (pełny prompt, dosłownie):
+
+<details>
+<summary>Prompt recenzji, iteracja 4</summary>
+
+```text
+Review slides/final/main.pdf and its .tex sources against three sources
+of criteria. (1) materials/zasady_zaliczenia_projektu_v1.pdf, the mandatory
+conditions and slide groups. (2) materials/Projekt_2.pdf, section 5 on
+pages 3 and 4 with table 1 on page 2 (groups A to E), and section 6.1 with
+table 3 on page 5 (the additional solver), and section 4 on page 3 for the
+introduction. (3) docs/presentation-style.md, assertion-evidence titles,
+text budget, palette, chart style, banned elements. Report findings with
+severity and a suggested fix. End with a verbal grade and a score 1-10.
+
+Iteration 4 of 4. Files: the compiled PDF slides/final/main.pdf (21 pages) and its sources slides/final/main.tex, Makefile, intro.tex, results.tex, cg.tex, ai-work.tex, ai-errors.tex, ai-review.tex, review.tex and slides/common/mnstyle.sty. The rendered pages at 80 dpi are /home/bob/.claude/jobs/792809a1/tmp/review4/pages/p-01.png to p-21.png, and the charts at 110 dpi are in /home/bob/.claude/jobs/792809a1/tmp/review4/charts/. The compile log of the final pass is /home/bob/.claude/jobs/792809a1/tmp/review4/compile.log, the outputs of pdffonts, pdfimages and pdfinfo for the deck are /home/bob/.claude/jobs/792809a1/tmp/review4/pdffonts.txt, /home/bob/.claude/jobs/792809a1/tmp/review4/pdfimages.txt and /home/bob/.claude/jobs/792809a1/tmp/review4/pdfinfo.txt, and the fonts and images of each chart PDF are in /home/bob/.claude/jobs/792809a1/tmp/review4/charts_fonts_images.txt. The result files the slides read are in code/out/results/ (basic.json, basic.tex, cg.json, cg.tex, table_b1.tex, table_cg.tex), and the AI work is logged in docs/ai-log.md. Slide 21 shows the grade of iteration 3. Judge the layout of that slide, not its values.
+```
+
+</details>
+
+- Result: ocena **6 / 10**, 1 blocker, 1 major, 9 minor i 6 nit. Ocena słowna nie została wpisana do `review.tex`, decyzja autora (rejestr etapu 10).
+- Ustalenia recenzenta, dosłownie:
+
+- Finding: The deck has no slide that describes the AI reviewer and its criteria, and no slide that quotes the review prompt. The review group is only the grade slide 21.
+  Severity: blocker
+  Requirement: zasady p. 2, sec. 4, condition 7 (third bullet), which points to zasady p. 5, sec. 6.3 (three required items, about four slides)
+  Detected by: Slide 21 (/home/bob/Metody-numeryczne/Projekt/Projekt2/slides/final/ai-review.tex:3-14) is the only review slide. Slide 17 (ai-work.tex:6-7) only says that presentation-reviewer reviewed the slides and that reviewers only read files. It gives no criteria and no prompt. The log records that the author removed this slide knowingly (/home/bob/Metody-numeryczne/Projekt/Projekt2/docs/ai-log.md:687-692), but the lecturer's PDF outranks the brief.
+  Suggested fix: Add one slide before slide 21 with about three bullets (role file, the three sources of criteria, read-only tools, a fresh agent each iteration) and a 3-5 line Verbatim excerpt of the review prompt with cuts marked [...]. That gives 22 slides, within the cap of 24.
+
+- Finding: The deck never shows the final relative residual of Jacobi and Gauss-Seidel as a number, on any mesh. For LU it shows one value only, at N = 3997.
+  Severity: major
+  Requirement: Projekt_2.pdf p. 3, sec. 5.1 (compute the final η for every method, including LU, and present the values), Projekt_2.pdf p. 4, sec. 5.6 (relate conclusions to the final residual)
+  Detected by: Slide 12, bullet 4 (results.tex:82) gives LU 3,70·10⁻¹⁴ and only says the iterative methods are "tuż pod progiem ε". The macros \resFinalEtaJacA..D and \resFinalEtaGsA..D (9,91·10⁻⁹ to 9,99·10⁻⁹) exist but are not used. D1 shows the curves reaching the threshold, not the values.
+  Suggested fix: Add a one-line conditions row under the table on slide 9 with the range of final η for each method (LU from \resFinalEtaLuA to \resFinalEtaLuD, Jacobi and Gauss-Seidel from their A..D macros), or give the N = 3997 values in bullet 4.
+
+- Finding: The observation line on slide 21 says the conclusions now give the final η of LU, Jacobi and Gauss-Seidel, which overstates what slide 12 shows.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.7 (Overclaiming)
+  Detected by: Slide 21, ai-review.tex:9, "więc podają je teraz wnioski (slajd 12)". Slide 12 shows only the LU value.
+  Suggested fix: Make the line true by fixing the previous finding, or reword it to "podaje je teraz tabela na slajdzie 9".
+
+- Finding: The conclusions name only two limits of the comparison (one machine, N ≤ 3997). They do not say that LU reaches a much smaller residual than the iterative methods, or that Gauss-Seidel losing to Jacobi depends on how its step is computed.
+  Severity: minor
+  Requirement: Projekt_2.pdf p. 4, sec. 5.6 (state the limits of the comparison, e.g. different accuracy requirements), zasady p. 4, sec. 5.2 (scope of each conclusion)
+  Detected by: Slide 12, bullets 2 and 4 (results.tex:80, 82). The deck's own slide 18 says that one way of computing the step once made Gauss-Seidel many times slower than Jacobi.
+  Suggested fix: Rewrite bullet 4 as an explicit limits bullet. It should say that LU ends near 10⁻¹⁴ against 10⁻⁸ for the iterative methods, that the Gauss-Seidel time depends on how the forward sweep is computed, and that the results come from one machine with N ≤ 3997.
+
+- Finding: The claim that CG iterations grow "dużo wolniej" in line with √κ has no number on the slide. The deck also never links κ to N.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.7 (Conclusions without numbers), Projekt_2.pdf p. 5, table 3, row 4
+  Detected by: Slide 16, bullet 2 (cg.tex:51). The macro \resRatioItersCgDA = 2,96 exists but is not shown. The reader has to derive it from slide 14 (225 to 665).
+  Suggested fix: Write "Przy N większym \resRatioNDA{} razy iteracje CG wzrosły \resRatioItersCgDA{} razy, a Jacobiego \resRatioItersJacDA{} razy, zgodnie z √κ."
+
+- Finding: On slide 11 the two-line sentence under the D1 chart ends right above the footline, so the slide looks crowded at full screen.
+  Severity: minor
+  Requirement: zasady p. 5, sec. 6.1 (margins, no overlaps), docs/presentation-style.md 3.5 (Chart type)
+  Detected by: Slide 11 render p-11.png. The second text line touches the height of "11/21", and results.tex:71 already uses \nointerlineskip\vspace{-1pt} to make it fit.
+  Suggested fix: Cut the sentence to one line, for example "Obie krzywe maleją liniowo, Gauss-Seidel dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji."
+
+- Finding: The AI error report has two slides against "about three".
+  Severity: minor
+  Requirement: zasady p. 4, sec. 5.3
+  Detected by: Slides 19 and 20 (ai-errors.tex:1-21). The second error slide was removed by an author decision (ai-log.md:689).
+  Suggested fix: Accept the logged risk, or restore the third error slide if the 24-slide cap allows it after the review slide is added.
+
+- Finding: The title of the map slide claims a smaller cold zone on the inner side, but the map alone shows this weakly. Inside and outside are not labelled, and the 1,29 K change is about 7 percent of the shared colour range.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 (Assertion-evidence)
+  Detected by: Slide 7 (results.tex:21-31) and charts/A1_A2.png. The difference is visible only as a faint green patch at x = 0 near y = 500 in A1.
+  Suggested fix: Replace the side text with "Lewa krawędź to wnętrze. Najniższa temperatura wnętrza wzrosła o \resAGainMinTemp{} K." so that the number from slide 6 backs the title.
+
+- Finding: The intro symbol legends leave some symbols unexplained, and the Gauss-Seidel convergence claim drops the exact-arithmetic qualifier.
+  Severity: minor
+  Requirement: Projekt_2.pdf p. 3, sec. 4 ("Wyjaśnij znaczenie symboli"), Projekt_2.pdf p. 5, sec. 6.1 (SPD gives Gauss-Seidel convergence "w arytmetyce dokładnej")
+  Detected by: Slide 2 (intro.tex:7) does not explain **b**, ‖·‖₂ or ε. Slide 5 (intro.tex:42) names **G**_GS without defining it, and intro.tex:47 says "dla A SPD zbiega zawsze".
+  Suggested fix: Add "**b** - prawa strona, ε - tolerancja" to the slide 2 legend, write **G**_GS = (**D** − **E**)⁻¹**F** on slide 5, and change the condition to "dla A SPD zbiega dla każdego startu".
+
+- Finding: The conditions line under the CG table is hard to follow for a listener. It points to "tabeli B1", which has no such label, says "licznik iteracji w mierzonym czasie", and the status column reads "converged" in English.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 (Writing rules, Polish, plain language v2.6)
+  Detected by: Slide 14 (cg.tex:26-29 and cg.tex:36).
+  Suggested fix: Write "warunki jak w tabeli ze slajdu 9, zliczanie iteracji wliczone w czas", and show the status as "zbieżny", or drop the column and state once that every run met the criterion.
+
+- Finding: The sentence under C1 gives two growth factors without saying which method each belongs to.
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.1 (One message per slide, plain language)
+  Detected by: Slide 10, results.tex:66, "iteracje wzrosły 7,50 i 7,49 razy".
+  Suggested fix: Write "Jacobiego \resRatioItersJacDA{} razy, a Gaussa-Seidla \resRatioItersGsDA{} razy".
+
+- Finding: The conclusions use the generic ρ(**G**), which the intro never defines. The intro defines only **G**_JA and **G**_GS.
+  Severity: nit
+  Requirement: Projekt_2.pdf p. 3, sec. 4 (symbols explained)
+  Detected by: Slide 12, bullet 3 (results.tex:81).
+  Suggested fix: Write "ρ(**G**_JA) i ρ(**G**_GS)".
+
+- Finding: The table on slide 6 stays at \normalsize in a mostly empty slide, although v2.6 allows \large for sparse slides.
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.1 (v2.6, fill sparse slides with larger type up to \large)
+  Detected by: Slide 6 (results.tex:3) and p-06.png. The table takes about a quarter of the content height.
+  Suggested fix: Set the table to \large, as slide 14 already does.
+
+- Finding: The C1, D1 and D1_CG charts embed DejaVuSans for their math labels next to TeX Gyre Heros.
+  Severity: nit
+  Requirement: docs/requirements-charts.md:15 (chart font TeX Gyre Heros)
+  Detected by: /home/bob/.claude/jobs/792809a1/tmp/review4/charts_fonts_images.txt lists DejaVuSans and DejaVuSans-Oblique for C1, D1 and D1_CG.
+  Suggested fix: Set matplotlib mathtext.fontset to "custom" with the Heros family, or accept the mixed fonts.
+
+- Finding: No slide names the libraries used in the computations, which Projekt_2.pdf recommends. This was an author decision (ai-log.md:710).
+  Severity: nit
+  Requirement: Projekt_2.pdf p. 4, sec. 5.1 ("Wskazane jest podanie nazw bibliotek")
+  Detected by: No slide outside the quoted prompt names the library used for LU or CG.
+  Suggested fix: Keep the decision, and name the libraries orally at slide 9.
+
+- Finding: Bullet 3 on slide 17 repeats a word awkwardly ("listę narzędzi wymusza narzędzie").
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.1 (Writing rules)
+  Detected by: Slide 17, ai-work.tex:7.
+  Suggested fix: Write "więc ich listę narzędzi wymusza Claude Code".
+
+Coverage and confirmations (no findings):
+- Mandatory conditions met except the review slides. The deck is a 16:9 PDF built from LaTeX with a Makefile (two pdflatex passes) and has n/21 on every page. The intro has four slides, slides 2 to 5.
+- Build checks are clean. The compile log has no Overfull, Underfull or Warning, all fonts are embedded, pdfimages lists no images, and the charts are included at native size (409,72 pt = \textwidth).
+- Table 1 is covered. A is slides 6-7 with one shared colour bar and the measures of both variants. B is slide 8 (B1) and the slide 9 table with t_setup, t_solve, t_total and s, with speed-ups only for converged runs. C is slide 10 with the criterion and the 50 000 limit. D is slide 11 with a linear x axis, a log y axis, the threshold and the iteration counts. E is slide 12, apart from the findings above.
+- Table 3 is covered. The algorithm and its run are on slides 13-14, CG is added to B1, D1_CG is slide 15, and the interpretation with advantages and limits is slide 16.
+- Every number I checked matches /home/bob/Metody-numeryczne/Projekt/Projekt2/code/out/results/basic.tex and cg.tex. I recomputed all ratios (7,56, 11,1, 24,1, 32,3, 7,50, 7,49, 1,99, 25,9, 42,1, 46,0) and they agree. Heat loss and the percentage also match basic.json.
+- Method slides are correct. The Jacobi and Gauss-Seidel splittings A = D − E − F, G_JA = I − D⁻¹A, the CG updates, A-norm minimisation over the Krylov space and the √κ bound are all stated without overclaiming, apart from the slide 5 qualifier above.
+- The prompt quote on slide 18 matches card A in ai-log.md:1931-1957, and every cut is marked [...]. The AI claims on slides 17-20 match the log: ai-log.md:188 and 2706/2959/3196 for the loaded roles and read-only reviewers, 1961 and 232-234 for the 0,62 ms sweep and about 22 times slower Gauss-Seidel, 2452-2465 for the cold start including the orchestrator's plan and the "zwykle" order effect, and 2155-2166 for the clock error.
+- Read-only disclosure: in this run I had only Read, Glob, Grep, the hand-back and advisor tools. I ran no command and wrote nothing, which matches slide 17's statement.
+- Slide 21 layout is fine. The quote, the observation and the iteration line fit with no overlap or cropping.
+- Volume of 21 slides for 8 minutes is acceptable with the compact intro. Slides 17 and 19 are the densest text slides.
+
+- Verbal grade: Część o metodach i wynikach jest rzetelna, bo pokrywa grupy od A do E i cztery wymagania ścieżki CG, a każda liczba zgadza się z plikami wyników. Talii brakuje jednak obowiązkowego opisu recenzenta AI i fragmentu promptu recenzji, więc w tej postaci nie spełnia warunku siódmego zasad zaliczenia. Wnioski nie podają też liczbowo końcowego residuum metod Jacobiego i Gaussa-Seidla.
+- Score: 6 / 10. The content and charts are at about 8,5 level, but a missing mandatory element (reviewer description and review prompt) means the deck fails the formal condition until it is restored.
+- Top 3 improvements, ordered by impact:
+  1. Restore one review slide with the reviewer definition, its three sources of criteria and a 3-5 line prompt excerpt with [...] cuts (zasady p. 5, sec. 6.3).
+  2. Show the final η of Jacobi and Gauss-Seidel, and of LU on every mesh, as numbers (slide 9 conditions line or slide 12 bullet 4), then make the slide 21 observation line true.
+  3. Rewrite slide 12, bullet 4 as an explicit limits bullet: different final accuracy (10⁻¹⁴ against 10⁻⁸), Gauss-Seidel time depending on how the step is computed, one machine and N ≤ 3997. Add the 2,96 CG growth factor on slide 16.
+
+- Rozstrzygnięcia. Żadne ustalenie nie zostało wprowadzone, decyzja autora po pytaniu orkiestratora (brief 2.8). Blocker i major autor zostawił świadomie po ostrzeżeniu, a pozostałe ustalenia nie były już rozpatrywane.
+- AI errors detected: dwa błędy orkiestratora z karty L8 (końcowe residuum Jacobiego i Gaussa-Seidla, linia obserwacji na slajdzie 21), opis w rejestrze etapu 10.
 - Slide candidate: -
 
