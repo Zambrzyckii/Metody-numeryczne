@@ -36,6 +36,9 @@ TICK_SIZE = 8
 LABEL_SIZE = 9
 TITLE_SIZE = 9
 MARKER_SIZE = 5.5
+FAILED_MARKER_SIZE = 6.0  # the cross is larger than the success markers
+FAILED_MARKER_WIDTH = 1.6
+ANNOTATION_SIZE = 8
 FULL_WIDTH_MM = 144.0
 MAP_HEIGHT_MM = 64.0
 MAP_WIDTH_MM = 100.0  # A1_A2.pdf, tall narrow domain, at most 144 mm
@@ -43,6 +46,11 @@ MAP_WIDTH_MM = 100.0  # A1_A2.pdf, tall narrow domain, at most 144 mm
 FONT_DIRECTORY = Path("/usr/share/texmf-dist/fonts/opentype/public/tex-gyre")
 FONT_FILES = ("texgyreheros-regular.otf", "texgyreheros-bold.otf")
 FONT_FAMILY = "TeX Gyre Heros"
+
+
+def failed_label(status: str, detail: str | None = None) -> str:
+    """Text next to a failed run, the status and optionally one detail."""
+    return status if detail is None else f"{status}, {detail}"
 
 
 def mm_to_inch(value: float) -> float:
@@ -82,5 +90,6 @@ def apply_style() -> None:
             "axes.grid.axis": "y",
             "grid.color": MN_GRID,
             "legend.frameon": False,
+            "legend.fontsize": TICK_SIZE,
         }
     )

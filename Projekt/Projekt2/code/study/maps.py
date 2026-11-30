@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from importlib import import_module
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -58,6 +59,8 @@ def solve_variant(built: BuiltSystem) -> tuple[np.ndarray, dict]:
         "n": built.n,
         "nnz": built.nnz,
         "residual_norm": checked.residual_norm,
+        "relative_residual": checked.relative_residual,
+        "residual_passed": checked.residual_passed,
         "heat_loss_per_length": metrics[HEAT_LOSS]["value"],
         "min_inside_surface_temperature": metrics[MIN_INSIDE]["value"],
     }
@@ -116,6 +119,16 @@ def draw_maps(
         plt.close(figure)
 
 
+def changed_parameter() -> dict:
+    """The one PARAMETERS entry that differs between the two variants."""
+    start = import_module(f"structures.{STRUCTURE_START}").PARAMETERS
+    own = import_module(f"structures.{STRUCTURE_OWN}").PARAMETERS
+    names = [name for name in start if start[name] != own[name]]
+    if len(names) != 1:
+        raise RuntimeError(f"Expected one changed parameter, got {names}.")
+    return {"name": names[0], "start": start[names[0]], "own": own[names[0]]}
+
+
 def make_maps(path: Path, target_nodes: int = MAP_TARGET) -> dict:
     """Solves both variants, draws A1_A2.pdf (Projekt_2.pdf p. 4, sec. 5.2)."""
     built = [
@@ -135,6 +148,7 @@ def make_maps(path: Path, target_nodes: int = MAP_TARGET) -> dict:
     return {
         "target_nodes": target_nodes,
         "temperature_limits": list(limits),
+        "changed_parameter": changed_parameter(),
         "start": start,
         "own": own,
         "gain": {

@@ -29,4 +29,16 @@ MESH_TARGETS = (525, 960, 1880, 3800)
 # Mesh of the temperature maps A1 and A2.
 MAP_TARGET = 1880
 
+# Timing (Projekt_2.pdf p. 4, sec. 5.3). One discarded warm-up call, then
+# this many repeats and the median. A run whose warm-up is not successful is
+# repeated once only.
+REPEATS = 5
+REPEATS_LARGEST = 3
+REPEATS_FAILED = 1
+# Largest relative gap between t_total,LU of the split timing and of the
+# solve_system timing that is accepted without a closer look.
+LU_RATIO_RANGE = (0.75, 1.25)
+# Relative tolerance of the history run against the checked residual norm.
+HISTORY_TOLERANCE = 1e-12
+
 OUT_DIR = CODE_ROOT / "out"
