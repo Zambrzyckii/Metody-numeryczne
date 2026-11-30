@@ -1,9 +1,9 @@
 \begin{frame}{Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie}
   \begin{itemize}
-    \item Narzędzie to Claude Code. Sesja główna (orkiestrator) deleguje pracę kartami zadań, sama uruchamia pełny pomiar i~polecenia sprawdzające i~zapisuje decyzje w~dzienniku.
-    \item Role coder i~code-reviewer pisały i~recenzowały kod, a~latex-assistant i~presentation-reviewer slajdy. Fragmenty briefu do docs/ przetłumaczył dodatkowy agent ogólnego przeznaczenia.
-    \item Pliki ról istniały przed startem sesji, więc role działały jako załadowane typy agentów i~ich listę narzędzi wymusza narzędzie. Recenzenci mają tylko odczyt plików, a~zakres katalogów jest umową w~instrukcji.
-    \item Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI w~osobnej sesji), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jedynym przystanku przed wysłaniem.
+    \item Narzędzie to Claude Code. Orkiestrator deleguje pracę kartami zadań, sam uruchamia pomiar i~kontrole i~zapisuje decyzje.
+    \item Role coder i~code-reviewer pisały i~recenzowały kod, latex-assistant i~presentation-reviewer slajdy, a~agent ogólny przetłumaczył fragmenty briefu.
+    \item Role były załadowanymi typami agentów, więc listę narzędzi wymusza narzędzie. Recenzenci tylko czytają pliki, a~zakres katalogów jest umową.
+    \item Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jednym przystanku.
   \end{itemize}
 \end{frame}
 
@@ -12,16 +12,17 @@
 ## Task card: Three basic solvers and their verification [...]
 Goal: solvers/lu.py, jacobi.py and gauss_seidel.py return correct SolverResult
 objects, and study/verify_solvers.py proves it on a small FEM system. [...]
+FIRST measure one sweep with spsolve_triangular on the smallest mesh
+(bridge_1_start, target_nodes=500, N about 500) and report the time per sweep
+before writing the rest. If one sweep costs more than 2 ms, stop and report
+alternatives with measured costs. [...]
 Acceptance checklist:
-  - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms.
-  [...]
-  - [ ] Their x match numpy.linalg.solve on A.toarray() within 1e-6 relative
-        (dense only in this script).
-  - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12.
+  - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms. [...]
+  - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12. [...]
 \end{Verbatim}
   \medskip
 
-  Wynik. Trzy solvery i~skrypt kontrolny. Pomiar kroku przed resztą kodu pokazał, że spsolve\_triangular jest wielokrotnie wolniejszy od jednorazowego splu, i~orkiestrator zmienił sposób liczenia kroku.
+  Wynik. Agent podał koszt kroku i~tańszą alternatywę, którą orkiestrator wybrał.
 
-  Ocena. Listę kontrolną sprawdziły polecenia orkiestratora, a~recenzent kodu znalazł błędne uzasadnienie kryterium stagnacji.
+  Ocena. Kontrole uruchomił orkiestrator, recenzent kodu znalazł błąd w~uzasadnieniu.
 \end{frame}

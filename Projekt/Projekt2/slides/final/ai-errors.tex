@@ -1,14 +1,14 @@
 \begin{frame}{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
   \begin{description}[Jak naprawiono]
-    \item[Co się stało] Program mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
-    \item[Jak to wykryto] Wbudowana kontrola krzyżowa dwóch pomiarów LU wyszła poza dopuszczalny zakres w~dwóch pełnych przebiegach. Test w~świeżych procesach pokazał, że odwrócenie kolejności odwraca wynik.
+    \item[Co się stało] Kod agenta coder mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
+    \item[Jak to wykryto] Program porównuje czas LU mierzony w~dwóch częściach z~czasem przez solve\_system. Stosunek wyszedł poza zakres w~dwóch pełnych przebiegach, a~w~świeżych procesach odwrócenie kolejności odwróciło go w~dwóch z~trzech prób.
     \item[Jak naprawiono] Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA.
   \end{description}
 \end{frame}
 
 \begin{frame}{Generator makr wypisywał udane residuum tak, jakby było równe progowi $\varepsilon$}
   \begin{description}[Jak naprawiono]
-    \item[Co się stało] Funkcja formatująca zaokrąglała mantysę bliską jedności i~wypisywała samą potęgę dziesięciu, więc udane biegi wyglądały na równe progowi.
+    \item[Co się stało] Funkcja formatująca napisana przez agenta coder zaokrąglała mantysę bliską jedności i~wypisywała samą potęgę dziesięciu, więc udane biegi wyglądały na równe progowi.
     \item[Jak to wykryto] Recenzent kodu porównał makra w~basic.tex z~wartościami w~basic.json.
     \item[Jak naprawiono] Nowa funkcja obcina mantysę w~dół i~zawsze ją wypisuje. Cały pomiar powtórzono z~poprawionym kodem.
   \end{description}

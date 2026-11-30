@@ -1,4 +1,4 @@
-\begin{frame}{CG liczy przybliżenia z~iloczynów skalarnych residuów}
+\begin{frame}{CG minimalizuje błąd w~normie $\mathbf{A}$ na rosnącej przestrzeni Kryłowa}
   \tightdisplays\eqtop
   \[ \mathbf{r}^{(0)} = \mathbf{b} - \mathbf{A}\mathbf{x}^{(0)}, \qquad \mathbf{p}^{(0)} = \mathbf{r}^{(0)} \]
   \[ \alpha_j = \frac{(\mathbf{r}^{(j)}, \mathbf{r}^{(j)})}{(\mathbf{A}\mathbf{p}^{(j)}, \mathbf{p}^{(j)})}, \qquad \mathbf{x}^{(j+1)} = \mathbf{x}^{(j)} + \alpha_j \mathbf{p}^{(j)}, \qquad \mathbf{r}^{(j+1)} = \mathbf{r}^{(j)} - \alpha_j \mathbf{A}\mathbf{p}^{(j)} \]
@@ -7,10 +7,10 @@
   {\footnotesize
   $(\mathbf{u}, \mathbf{v})$ - iloczyn skalarny, $\mathbf{p}^{(j)}$ - kierunek poszukiwań, $\mathbf{r}^{(j)}$ - residuum\\
   $\alpha_j$, $\beta_j$ - współczynniki z~iloczynów skalarnych, pętla trwa do spełnienia kryterium\\
-  Jeden iloczyn $\mathbf{A}\mathbf{p}^{(j)}$ na iterację, poza $\mathbf{A}$ metoda trzyma wektory $\mathbf{x}$, $\mathbf{p}$, $\mathbf{A}\mathbf{p}$, $\mathbf{r}$\par}
+  $\mathbf{x}_*$ - rozwiązanie dokładne, $\|\mathbf{e}\|_{\mathbf{A}} = \sqrt{\mathbf{e}^{T}\mathbf{A}\mathbf{e}}$, $\lambda_{\max}$, $\lambda_{\min}$ - skrajne wartości własne $\mathbf{A}$\par}
   \begin{itemize}
     \item Wymaga $\mathbf{A}$ SPD, co zachodzi przy założeniach z~dodatku A. Wtedy $\mathbf{x}^{(j)}$ minimalizuje normę $\mathbf{A}$ błędu na $\mathbf{x}^{(0)} + \mathcal{K}_j$, $\mathcal{K}_j = \mathrm{span}\{\mathbf{r}^{(0)}, \mathbf{A}\mathbf{r}^{(0)}, \dots, \mathbf{A}^{j-1}\mathbf{r}^{(0)}\}$.
-    \item $\|\mathbf{x}_* - \mathbf{x}^{(j)}\|_{\mathbf{A}} \le 2 \bigl(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\bigr)^{j} \|\mathbf{x}_* - \mathbf{x}^{(0)}\|_{\mathbf{A}}$, $\kappa = \lambda_{\max} / \lambda_{\min}$. Szacuje błąd w~normie $\mathbf{A}$, a~nie $\eta_j$.
+    \item $\|\mathbf{x}_* - \mathbf{x}^{(j)}\|_{\mathbf{A}} \le 2\,q^{j}\,\|\mathbf{x}_* - \mathbf{x}^{(0)}\|_{\mathbf{A}}$ z~$q = (\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1)$, $\kappa = \lambda_{\max}/\lambda_{\min}$. Szacuje błąd w~normie $\mathbf{A}$, a~nie $\eta_j$.
     \item Bez preconditionera, scipy.sparse.linalg.cg z~rtol, atol i~maxiter programu.
   \end{itemize}
   \src{Źródło: Saad, algorytm 6.18, s.~196 i~199-200, tw.~6.29 (6.128). Projekt\_2.pdf, dodatek A.2.}
@@ -20,11 +20,20 @@
   \begin{center}
     \input{../../code/out/results/table_cg.tex}
   \end{center}
-  {\footnotesize Czasy w~sekundach, mediana jak w~tabeli B1, $s$ względem LU. SciPy \resVersionScipy{} (scipy.sparse.linalg.cg) bez preconditionera, rtol, atol i~limit jak dla Jacobiego, iteracje zlicza wywołanie zwrotne w~mierzonym czasie. Seria CG jest też na wykresie B1 (slajd 8).\par}
+  {\footnotesize Czasy w~sekundach, mediana jak w~tabeli B1, $s$ względem LU. SciPy \resVersionScipy{} cg bez preconditionera, rtol, atol i~limit jak dla Jacobiego, iteracje zlicza wywołanie zwrotne w~mierzonym czasie, seria CG także na B1 (slajd 8).\par}
 \end{frame}
 
 \begin{frame}{CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi}
   \includegraphics{D1_CG.pdf}\par\nointerlineskip
-  Zaleta. Czas \resCgTimeVsJacD{} razy krótszy niż Jacobiego, a~iteracje rosły wolniej niż $N$.\\
-  Ograniczenia. CG wymaga macierzy SPD i~był wolniejszy od LU ($s = \text{\resSpeedupCgD}$).
+  Oś iteracji jest logarytmiczna, bo CG potrzebuje o~rząd wielkości mniej iteracji.\\
+  Residuum CG nie maleje monotonicznie, ale schodzi do progu najszybciej.
+\end{frame}
+
+\begin{frame}{CG był najszybszą metodą iteracyjną, ale na tych siatkach przegrał z~LU}
+  \begin{itemize}
+    \item Dla $N = \resNMeshD$ CG wykonał \resCgItersVsJacD{} razy mniej iteracji niż Jacobi i~\resCgItersVsGsD{} razy mniej niż Gauss-Seidel, a~jego czas był \resCgTimeVsJacD{} i~\resCgTimeVsGsD{} razy krótszy.
+    \item Przy $N$ większym \resRatioNDA{} razy iteracje CG wzrosły \resRatioItersCgDA{} razy, a~iteracje Jacobiego \resRatioItersJacDA{} razy.
+    \item Ograniczenia. CG wymaga macierzy SPD, a~bez preconditionera był wolniejszy od LU ($s$ od \resSpeedupCgA{} do \resSpeedupCgD).
+    \item Zakres. Przyspieszenie CG względem LU rosło z~$N$, ale badano tylko $N \le \resNMeshD$, jedną strukturę i~jedną prawą stronę.
+  \end{itemize}
 \end{frame}

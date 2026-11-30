@@ -21,7 +21,7 @@
   $j$ - numer iteracji (k u Saada), $\mathbf{x}^{(0)}$ - przybliżenie początkowe\par}
   \begin{itemize}
     \item Przy założeniach z~dodatku A macierz $\mathbf{A}$ jest rzadka, symetryczna i~dodatnio określona (SPD) po eliminacji zadanych temperatur.
-    \item Dla $\mathbf{b} \ne \mathbf{0}$ i~$\mathrm{rtol} = \varepsilon$ obowiązuje warunek $\eta_j \le \varepsilon$ z~(2), dopóki $\mathrm{rtol}\,\|\mathbf{b}\|_2 \ge \mathrm{atol}$. Rozstrzyga większy z~dwóch progów. Dla $\mathbf{b} = \mathbf{0}$ program sprawdza tylko $\|\mathbf{b} - \mathbf{A}\mathbf{x}\|_2 \le \mathrm{atol}$.
+    \item Przy $\mathrm{rtol} = \varepsilon$ to warunek $\eta_j \le \varepsilon$ z~(2), dopóki $\mathrm{rtol}\,\|\mathbf{b}\|_2 \ge \mathrm{atol}$. Rozstrzyga większy z~progów, a~dla $\mathbf{b} = \mathbf{0}$ tylko atol.
   \end{itemize}
   \src{Źródło: Projekt\_2.pdf, wzory (1) i~(2), s.~1 i~3, dodatek A.2. README kodu startowego.}
 \end{frame}
@@ -47,7 +47,7 @@
   \begin{itemize}
     \item Dla macierzy nieosobliwej rozkład bez wyboru elementu głównego (wzory obok) istnieje wtedy i~tylko wtedy, gdy wszystkie minory główne wiodące są niezerowe, a~z~wyborem zawsze.
     \item Dla macierzy gęstej faktoryzacja kosztuje około $2N^3/3$ operacji, a~para podstawień $O(N^2)$. Jedna faktoryzacja obsługuje więc wiele prawych stron.
-    \item W~macierzy rzadkiej eliminacja tworzy niezerowe elementy w~miejscu zer (fill-in). Odpowiednie przestawienie wierszy i~kolumn może go zmniejszyć.
+    \item W~macierzy rzadkiej eliminacja tworzy niezerowe elementy w~miejscu zer (fill-in). Odpowiednie przestawienie wierszy i~kolumn może go zmniejszyć. SuperLU w~SciPy przestawia kolumny metodą COLAMD.
   \end{itemize}
   \src{Źródło: Vandenberghe, EE133A, wykład 7. Saad, p.~3.6 i~przykład 3.3.}
 \end{frame}
