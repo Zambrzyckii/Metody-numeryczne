@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na czwartym przystanku. Talia ma 21 slajdów, bez slajdu z drugim błędem AI i bez slajdu z opisem recenzenta i promptem. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
+Status: etap 10 na piątym przystanku. Talia ma 21 slajdów w prostym języku, z wyśrodkowaną treścią i wykresami z samym numerem w tytule. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -697,7 +697,35 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Czwarty przystanek o 18:05 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Czwarty przystanek o 18:05 (polecenie `date`). Autor nie odpowiedział „tak”, tylko przekazał 13 uwag do talii (niżej).
+
+**Uproszczenie języka i układu talii (decyzja użytkownika)**
+
+- Uwagi autora na czwartym przystanku 2026-11-30, w skrócie. (1) Slajd tytułowy dostaje jedno zdanie po ludzku o tym, co robimy. (2) Bez SuperLU i niczego o implementacji, tylko wyniki. (3) Warunek zbieżności Jacobiego prostszymi słowami. (4) Bez nawiasu na slajdzie 5. (5) Bez `bridge_1` na slajdzie 6. (6) Bez „Wspólna skala kolorów” na slajdzie 7. (7) Bez ramki rtol/atol na C1. (8) Bez nazw wykresów nad wykresami. (9) Bez „(slajd 10)” na slajdzie 12. (10) Bez nawiasu z κ i punktu o preconditionerze na slajdzie 13. (11) Bez „Oś iteracji jest logarytmiczna” na slajdzie 15. (12) Bez nawiasów na slajdzie 16. (13) Treść wyśrodkowana i większe czcionki zamiast pustych miejsc.
+- Decyzja użytkownika, podjęta na czwartym przystanku 2026-11-30.
+  Pytanie: jak pogodzić uwagi 7, 8, 10 i 13 z wymaganiami prowadzącego.
+  Opcje: orkiestrator przed zmianą wskazał konflikty. `Projekt_2.pdf` s. 4, p. 5.4 wymaga na C1 informacji o progach, s. 2 nadaje wykresom numery B1, C1, D1, a p. 4 każe wyjaśniać symbole. Dla każdej uwagi zaproponował wariant zgodny z instrukcją i wariant dosłowny z ryzykiem, a dla uwagi 13 dwa zakresy wyśrodkowania.
+  Wybór i powód: C1 ma jedną linię „kryterium η_j ≤ 10⁻⁸” zamiast ramki, nad wykresami zostaje sam numer, treść jest wyśrodkowana, a tytuły po lewej, κ przechodzi do legendy pod wzorem. We wszystkich czterech pytaniach autor wybrał rekomendację orkiestratora.
+  Źródło: polecenie autora i jego odpowiedzi na cztery pytania orkiestratora, `Projekt_2.pdf` s. 2, s. 3, p. 4 i s. 4, p. 5.1, 5.4 i 5.5.
+- Decyzje orkiestratora w miejsce autora. SuperLU znika, choć p. 5.1 zaleca („wskazane”) podanie bibliotek, bo biblioteki podaje `zrodla.md`. Wykres D1 traci tytuł z N, więc tytuły slajdów 11 i 15 zaczynają się od „Przy N = 3997” (p. 5.5, największe N). Panele A1 i A2 zachowują numer i nazwę wariantu, bo p. 5.1 każe oznaczać warianty. Orkiestrator sprawdził w `basic.json`, że rtol·‖b‖₂ jest większe od atol na każdej siatce (‖b‖₂ od 16,4 do 27,6), więc prosty zapis kryterium jest dokładny.
+- Brief 2.6, commit `659c961` („Add plain-language deck rules to brief”), i poprawka limitu czcionek, commit `1d8ebe0` („Allow larger type on sparse slides”). Wyciągi w `docs/presentation-style.md` i `docs/requirements-charts.md` są identyczne z briefem (sprawdzone `diff`), a nagłówki czterech plików `docs/` mówią v2.6.
+- Karta C8 dla `coder`, recenzja `code-reviewer` z wynikiem akceptacji i dwiema drobnymi uwagami, które coder poprawił. Commit `8bbf7a0` („Shorten chart titles and add charts-only mode”). Nowy tryb `--charts-only` rysuje B1, C1, D1 i D1_CG z `out/results/*.json` bez pomiaru. Orkiestrator sam odtworzył nim `code/out/charts`. Zmieniły się tylko cztery wykresy, a `A1_A2.pdf` i pliki wyników zostały bez zmian, więc liczby na slajdach są te same. Rendery w 80 dpi i tekst czterech wykresów są identyczne z wersją, którą widział recenzent.
+- Karty L11 i L12 dla `latex-assistant` oraz dopiska do L12 (wzór slajdu 13 w `\LARGE`). Commit `2971b5e` („Make final deck plain and centred”). Weryfikacja orkiestratora. `make -B` kod 0, 0 ostrzeżeń, 21 stron ze stopką n / 21, czcionki osadzone, brak obrazów. W tekście PDF-u nie ma SuperLU, scipy, „w funkcji”, rtol, „Wspólna skala” ani „Oś iteracji jest”. Jedyne `bridge` to dosłowny cytat karty na slajdzie 18 w części o AI. Kontrola cytatów przechodzi (5 fragmentów dosłownie), kontrola liczb zgłasza 33 pozycje bez makra jak przed zmianą. Wszystkie 21 stron obejrzane, slajd 11 także w 130 dpi (zdanie pod wykresem blisko stopki, ale czytelne).
+- Ponowne pakowanie. Poprzednie ZIP-y i plan przeniesione `mv -n` do `~/Downloads/MN-Projekt2/przed_uproszczeniem_1834/`.
+  - `zambrzycki_projekt2_koncowa.zip`, 542 033 B, 20 plików, SHA-256 `30c52fcd443c7d9576f2476e861709e10e5a3db120e26a4ba065a08a0336f7a2`. Test w nowym pustym katalogu przechodzi (20 plików identycznych z repozytorium, `make -B` kod 0 i 0 ostrzeżeń, 21 stron, tekst identyczny, 21 renderów w 50 dpi bez różnic).
+  - `zambrzycki_projekt2_kod.zip`, 26 236 235 B, 63 pliki, SHA-256 `06b957cca9a3d2c21d2b3d263a5245b5b7994dbe97b50a38adce82bbd529069f`. Test w nowym pustym katalogu przechodzi. `verify_solvers` 45 PASS i 0 FAIL, `run_study --quick` kod 0, `--charts-only` na kopii wyników kod 0 i cztery wykresy identyczne z tymi w ZIP-ie, `simulate.py` kod 0 z kontrolą residuum OK. Najmniejsza siatka zgadza się z zapisanymi wynikami (N = 529, nnz, iteracje i statusy). SHA pliku npz zgodne z `EM/manifest.json`. Wobec bazowego commita `b1bd5b5` 33 pliki prowadzącego są identyczne, a zmienione są tylko `simulate.py` i cztery dozwolone pliki solverów.
+- Plan wystąpienia. Wiersz slajdu 1 mówi o zdaniu z celem, a akapit o zmianach po recenzji wymienia tę rundę. Łącznie 420 s. Wywołanie `save_assignment_submission` bez `confirm` z nowymi plikami niczego nie zapisało i zwróciło ten sam opis („Nothing saved yet. [...] This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”).
+
+**Błędy AI w tej rundzie**
+
+- Błąd orkiestratora. Brief v2.6 ograniczył wzory do `\Large`, a tekst i tabele do `\normalsize`, więc po karcie L11 slajdy 2 do 5 nadal były w dwóch trzecich puste wbrew uwadze 13 autora. Wykryte na renderach w 80 dpi, poprawione limitem z commita `1d8ebe0` i kartą L12.
+- Błąd orkiestratora. Porównanie wykresów przez `pdftoppm ... - | sha256sum` niczego nie porównywało, bo `pdftoppm` z argumentem `-` zapisał plik `-.png` zamiast pisać na wyjście, a obie sumy liczyły pusty strumień. Wykryte przez nieśledzony plik `-.png` w `git status`. Plik przeniesiony `mv -n` poza repozytorium, a porównanie powtórzone na plikach PNG (13 do 18 kB, identyczne).
+- Luka w karcie C8 orkiestratora. Karta zakładała, że `load_study` daje wszystko, czego potrzebują wykresy, ale historia w JSON nie ma `b_norm`. Coder wykrył to pierwszym uruchomieniem (`KeyError: 'b_norm'`) i uzupełnił wartość z największej siatki, tak jak robi pełne badanie, a recenzent kodu to potwierdził.
+- Błąd `latex-assistant`. Wzór CG na slajdzie 13 w `\huge` był za szeroki, więc TeX ścisnął odstępy wokół „+” bez ostrzeżenia. Agent zgłosił, że wzór się mieści. Wykrył to orkiestrator na renderze, a poprawka to `\LARGE`.
+
+**Status**
+
+- Piąty przystanek o 18:36 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3493,3 +3521,169 @@ Report format: what changed · compile status (clean, or warnings with the list)
 - Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `a9f5ede`.
 - AI errors detected: none.
 - Slide candidate: -
+
+### 2026-11-30 · coder · Chart IDs as titles, plain C1 criterion, charts-only mode (user decision)
+
+- Goal: wykresy mają w tytule tylko numer, C1 podaje kryterium jedną linią, a wykresy da się odtworzyć z JSON bez pomiaru.
+- Launch: nowy agent `coder`, model i effort z definicji roli (sonnet / high).
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania C8, dosłownie</summary>
+
+```text
+## Task card: Chart IDs as titles, plain C1 criterion, charts-only mode
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high
+Goal: the four study charts carry only their chart ID as title (D1_CG none), C1 states its stopping criterion in one plain legend title, and the charts can be redrawn from the saved JSON files without measuring.
+Requirements slice (with refs):
+  - Brief v2.6, docs/requirements-charts.md 3.6 (the "v2.6" sentences under "Required elements", "C1" and "D1"). They win over older wording in your role file.
+  - code/study/run_study.py: add the flag --charts-only, a twin of --export-only. It loads the study with load_study(<out>/results), calls make_charts(study, <out>/charts), prints every written path and returns 0. It measures nothing, writes no .tex or .json file and does not redraw A1_A2.pdf. Combined with --quick or --export-only it stops with parser.error. --out works as it does for --export-only. Update the --export-only help text only if it now reads wrong.
+  - code/study/charts.py
+      B1, C1 and D1 get the title "B1", "C1" and "D1" (the top panel when D1 is stacked), left-aligned (set_title(..., loc="left")), same title font as now.
+      D1_CG gets no title at all. The scale variable that only fed the title goes too.
+      C1: delete the axis.text box (rtol, atol, "próg max(...)", "limit ..."). If context["rtol"] * mesh["b_norm"] >= context["atol"] for every mesh in study["meshes"], the existing lower-right legend gets the title "kryterium $\eta_j \le$ " followed by sci_math(context["rtol"]) in math, title font size ANNOTATION_SIZE. Otherwise keep the old box exactly as it is. The dotted limit line and its "limit iteracji = ..." annotation stay.
+      Nothing else changes (figure sizes, colours, line styles, axes, ticks, other legends and annotations). Update docstrings only where they mention the removed titles or box.
+  - code/uruchomienie.md (Polish, the project's style): one new row in the command table for `python study/run_study.py --charts-only`, saying it redraws B1, C1, D1 and D1_CG from out/results/basic.json and cg.json without measuring and changes neither A1_A2.pdf nor the result files.
+  - Scratch directory for every run: /home/bob/.claude/jobs/792809a1/tmp/c8/ (make new subdirectories there). Never write into code/out/ of the repository. The orchestrator regenerates code/out/charts itself after the review.
+  - Venv: ~/Metody-numeryczne/Projekt/pro2_env.
+Files to touch: code/study/run_study.py, code/study/charts.py, code/uruchomienie.md.
+Files NOT to touch: everything else, in particular code/out/, maps.py, export.py, solvers/, simulate.py and the lecturer's starter files.
+Acceptance checklist:
+  - [ ] Fidelity first. With --charts-only added but charts.py still unchanged, run it on a scratch copy of code/out/ and show that B1, C1, D1 and D1_CG equal the committed PDFs in pdftotext output and in pdftoppm -r 80 PNG renders compared byte for byte. Report any difference and stop if there is one.
+  - [ ] After the charts.py change, --charts-only on a fresh scratch copy exits 0. pdftotext of B1, C1 and D1 shows the ID and none of "w funkcji", "względne residuum", "rtol", "atol", "max(". C1 shows "kryterium". D1_CG shows neither "D1_CG" nor "oś iteracji".
+  - [ ] The four new charts rendered at 80 dpi and looked at. Nothing clipped, no legend over a curve, marker or label.
+  - [ ] python study/verify_solvers.py exits 0, python study/run_study.py --quick --out <scratch> exits 0.
+  - [ ] --charts-only with --quick and with --export-only each stop with a parser error.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: `--charts-only` w `run_study.py`, tytuły „B1”, „C1”, „D1” po lewej, D1_CG bez tytułu, legenda C1 z tytułem „kryterium η_j ≤ 10⁻⁸”, nowy wiersz w `uruchomienie.md`. Po recenzji dopisane miejsce zapisu w `uruchomienie.md` i drugi wywołujący w docstringu `load_study`. Test wierności przed zmianą tytułów: wykresy z JSON identyczne z zatwierdzonymi w tekście i renderach.
+- Evaluation: recenzja `code-reviewer` (wpis niżej), weryfikacja orkiestratora jak w rejestrze etapu 10, commit `8bbf7a0`.
+- AI errors detected: brak `b_norm` w historii z JSON, wykryte pierwszym uruchomieniem (KeyError) i naprawione w gałęzi `--charts-only`, opis w rejestrze etapu 10.
+- Slide candidate: -
+
+
+### 2026-11-30 · code-reviewer · Review of card C8
+
+- Goal: niezależna ocena zmiany z karty C8.
+- Launch: nowy agent `code-reviewer`, model i effort z definicji roli, tylko narzędzia odczytu.
+- Prompt / brief:
+
+<details>
+<summary>Prompt recenzji, dosłownie</summary>
+
+```text
+Review one code change in the Projekt 2 linear-systems project at /home/bob/Metody-numeryczne/Projekt/Projekt2 (code in code/). Read your role file .claude/agents/code-reviewer.md first.
+
+What to review: the uncommitted change to code/study/run_study.py, code/study/charts.py and code/uruchomienie.md. The full diff is in /home/bob/.claude/jobs/792809a1/tmp/cr8/diff.txt, and the current files are in the repository. The task card it implements is /home/bob/.claude/jobs/792809a1/tmp/cards/card_C8.md. The governing requirements are docs/requirements-charts.md 3.6 (the "v2.6" sentences under "Required elements", "C1" and "D1") and docs/requirements-code.md. The lecturer's instruction is materials/Projekt_2.pdf (you can read PDFs). Its p. 5.4 asks for threshold information on chart C1, and s. 2 assigns the chart IDs.
+
+The charts drawn by the new --charts-only mode from the committed JSON files are rendered at 100 dpi in /home/bob/.claude/jobs/792809a1/tmp/cr8/B1.png, C1.png, D1.png and D1_CG.png. The PDFs are in /home/bob/.claude/jobs/792809a1/tmp/c8/new/out/charts/. The committed inputs are code/out/results/basic.json and cg.json, and study/export.py holds load_study.
+
+Check correctness (the charts-only path must draw exactly what the full study draws, including history and b_norm handling, and must not write results), the C1 criterion condition and label, argument handling, whether the run instructions in uruchomienie.md match the code, and the project conventions. You cannot run anything. Report findings most severe first, each in one or two sentences with file:line, what breaks and the fix, then a verdict (accept, or accept after listed fixes, or reject).
+```
+
+</details>
+
+- Result: akceptacja, brak uwag poważniejszych niż drobne. Dwie drobne uwagi (miejsce zapisu w wierszu `uruchomienie.md`, docstring `load_study` w `export.py`) przyjęte i poprawione przez `coder`.
+- Evaluation: orkiestrator przyjął obie uwagi. Recenzent sprawdził śledzeniem kodu, że tryb nie zapisuje wyników, że warunek dla C1 przy b = 0 wraca do pełnej ramki i że legenda nie zasłania krzywych.
+- AI errors detected: none.
+- Slide candidate: -
+
+
+### 2026-11-30 · latex-assistant · Plain-language, centred final deck (user remarks)
+
+- Goal: talia w prostym języku, z wyśrodkowaną treścią i większymi czcionkami na rzadkich slajdach.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L11, dosłownie</summary>
+
+```text
+## Task card: Plain-language, centred final deck (user remarks, brief v2.6)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: the 21-slide deck speaks in plain words, its content is centred, and sparse slides are filled with larger type. It builds clean.
+Requirements slice (with refs):
+  - Brief v2.6, docs/presentation-style.md 3.1 ("Plain-language final deck"). It wins over older wording in your role file, including the font-size list and top-aligned frames.
+  - The texts below are the orchestrator's (decision logged). Keep wording and macros, report every change. No number typed by hand. Macros with a decimal comma go into math only inside \text{...}.
+  - Layout of every slide (settings in slides/final/main.tex or in the frames, never in slides/common/mnstyle.sty, which the preliminary deck shares):
+      Content centred vertically and horizontally. Single sentences, legends, tables and equations centred. A bullet or description list is one block centred on the slide whose items stay left-aligned (for example a minipage of the needed width inside a center environment). Frame titles stay left-aligned.
+      Sparse slides use larger type so that the content fills most of the space between the title rule and the footline: body text up to \large, displayed equations up to \Large, tables and symbol legends up to \normalsize, verbatim blocks up to \small. Never \scriptsize or \tiny. Charts keep their native size (no width= or scale=).
+  - Title slide (main.tex): exactly one added sentence below "Prezentacja końcowa", centred, at most two lines:
+      Sprawdzamy, która metoda najszybciej rozwiązuje układ równań z~symulacji ciepła w~ścianie i~ile ciepła oszczędza grubsza izolacja.
+  - intro.tex
+      Slide 3: delete the sentence "SuperLU w~SciPy przestawia kolumny, żeby ograniczyć wypełnienie rzadkiej macierzy."
+      Slide 4: legend line becomes: $\mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F}$, $\mathbf{D}$ - przekątna, $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~górna część $\mathbf{A}$, $\mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1}\mathbf{A}$ - macierz iteracji, $\rho$ - promień spektralny
+        The sentence becomes: Błąd w~każdej iteracji mnoży się mniej więcej przez $\rho(\mathbf{G}_{JA})$, więc metoda zbiega, gdy $\rho(\mathbf{G}_{JA}) < 1$, i~tym wolniej, im $\rho$ jest bliżej 1.
+      Slide 5: delete " (w~arytmetyce dokładnej)", so the sentence ends "a~dla $\mathbf{A}$ SPD zbiega zawsze."
+  - results.tex
+      Slide 6: the sentence under the table becomes: Zmieniła się tylko grubość izolacji przed wieńcem, żeby mniej ciepła uciekało przez ścianę. Warunki cieplne są te same.
+      Slide 7: the right column becomes exactly: Białe wcięcie w~A1 to brakująca izolacja przed wieńcem.
+      Slide 11 (D1 chart): the title becomes: Przy $N = \resNMeshD$ Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD
+      Slide 12: delete " (slajd 10)" in the third bullet.
+  - cg.tex
+      Slide 13: append ", $\kappa$ - uwarunkowanie $\mathbf{A}$" to the legend line. Bullet 2 becomes: Oszacowanie błędu zależy od $\sqrt{\kappa}$, a~nie od $\kappa$. Delete bullet 3 (the one starting "Bez preconditionera, scipy").
+      Slide 15 (D1_CG chart): the title becomes: Przy $N = \resNMeshD$ CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi
+        The sentence under the chart becomes: Residuum CG nie maleje monotonicznie, ale najszybciej schodzi do progu.
+      Slide 16: bullet 2 becomes: Jego iteracje rosną z~$N$ dużo wolniej, zgodnie z~$\sqrt{\kappa}$ w~oszacowaniu ze slajdu 13. Bullet 3 becomes: Bez preconditionera wciąż przegrywa z~LU i~działa tylko dla macierzy SPD.
+  - ai-work.tex, ai-errors.tex, ai-review.tex: no text change, only the layout rules above.
+  - The chart PDFs in code/out/charts/ will get shorter in-figure titles later. Their size does not change, so lay the chart slides out as they are now.
+Files to touch: slides/final/main.tex, intro.tex, results.tex, cg.tex, and ai-work.tex, ai-errors.tex, ai-review.tex for layout only.
+Files NOT to touch: review.tex, slides/common/, code/, docs/.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 21 pages with the footline n / 21.
+  - [ ] grep in intro.tex, results.tex and cg.tex finds none of SuperLU, SciPy, scipy, bridge, arytmetyce, "slajd 10)".
+  - [ ] Every page rendered at 80 dpi and looked at. No slide has a large empty band, nothing is clipped, a visible gap stays above the footline, titles have at most two lines.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: zdanie na slajdzie tytułowym, teksty z uwag 1 do 12, środowisko `cblock` dla wyśrodkowanych list, ramki `[c]`, większe tabele. Agent zostawił `\footnotesize` w bloku Verbatim na slajdzie 18 i `\normalsize` na slajdach 19 i 20, bo większe czcionki dawały Overfull.
+- Evaluation: weryfikacja orkiestratora na renderach w 80 dpi. Slajdy 2 do 5, 13, 14 i 16 nadal były w dużej części puste, więc powstała karta L12.
+- AI errors detected: agent sam wykrył, że blok `{...}` zaraz po tytule ramki Beamer czyta jako podtytuł i ukrywa treść, i zastąpił go `\begingroup ... \endgroup`.
+- Slide candidate: -
+
+
+### 2026-11-30 · latex-assistant · Fill the sparse slides with larger type
+
+- Goal: na slajdach 2 do 5, 13, 14 i 16 treść zajmuje około dwóch trzecich wolnej wysokości.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L12, dosłownie</summary>
+
+```text
+## Task card: Fill the sparse slides with larger type
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: on slides 2, 3, 4, 5, 13, 14 and 16 the content takes about two thirds of the height between the title rule and the footline. The deck builds clean.
+Requirements slice (with refs):
+  - Brief v2.6 as amended in commit 1d8ebe0, docs/presentation-style.md 3.1: "Sparse slides fill the space with larger type so that the content takes about two thirds of the height between the title rule and the footline, body text, symbol legends, single sentences and tables up to \large, displayed equations up to \huge, verbatim blocks up to \small." This replaces the \Large and \normalsize limits of card L11.
+  - The user's remark: no large empty bands on slides like 2, 3, 4 and 5. The orchestrator measured on the 80 dpi renders that their content fills only about a third of the height.
+  - Slides 2 to 5: displayed equations \huge (or \LARGE where \huge makes the slide 2 display wider than the text width), legend and sentence \large. Keep a clear gap between the display, the legend and the sentence.
+  - Slide 13: the display \LARGE or \huge, legend and bullets \large. Slide 14: table and conditions line \large. Slide 16: bullets \large, wider spacing between items if space remains.
+  - If a slide still looks sparse after that, add vertical space between its blocks rather than going beyond these sizes. No text change on any slide.
+  - Other slides stay as they are.
+Files to touch: slides/final/intro.tex, cg.tex (and main.tex only if a shared setting is needed).
+Files NOT to touch: everything else (review.tex, results.tex, ai-*.tex, slides/common/, code/, docs/).
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 21 pages with the footline n / 21.
+  - [ ] Pages 2 to 5, 13, 14 and 16 rendered at 80 dpi and looked at. The content spans about two thirds of the free height, nothing is clipped and a visible gap stays above the footline.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: wzory w `\huge`, legendy, zdania, tabela CG i punkty w `\large`, odstępy 6 mm. Dopiska orkiestratora: wzór slajdu 13 w `\LARGE`, bo w `\huge` znikały odstępy wokół „+”.
+- Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `2971b5e`.
+- AI errors detected: wzór slajdu 13 za szeroki w `\huge`, wykryty przez orkiestratora na renderze, opis w rejestrze etapu 10.
+- Slide candidate: -
+
