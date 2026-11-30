@@ -1,6 +1,6 @@
 # Requirements: final presentation (P2K)
 
-> Extract of `PROJECT_BRIEF.md` v2.5, sections 1.2 to 1.5, 1.8 and 1.8.1, translated to English. Sources are `materials/Projekt_2.pdf` (`Projekt_2`), `materials/zasady_zaliczenia_projektu_v1.pdf` (`zasady`) and `materials/harmonogram_2026_v3.pdf` (`harmonogram`). In references, "p. N" is the PDF page and "sec." is the section number. Quotations from the lecturer's PDFs stay in Polish. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2). Every page reference was re-checked against the PDFs on 2026-11-30.
+> Extract of `PROJECT_BRIEF.md` v2.6, sections 1.2 to 1.5, 1.8 and 1.8.1, translated to English. Sources are `materials/Projekt_2.pdf` (`Projekt_2`), `materials/zasady_zaliczenia_projektu_v1.pdf` (`zasady`) and `materials/harmonogram_2026_v3.pdf` (`harmonogram`). In references, "p. N" is the PDF page and "sec." is the section number. Quotations from the lecturer's PDFs stay in Polish. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2). Every page reference was re-checked against the PDFs on 2026-11-30.
 
 ### 1.2 Scored goals
 
