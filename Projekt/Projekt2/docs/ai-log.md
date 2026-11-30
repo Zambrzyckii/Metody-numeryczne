@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na przystanku przed wysłaniem. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` wykonane, czekam na „tak” autora.
+Status: etap 10 na drugim przystanku. Talia skrócona do 23 slajdów na prośbę autora, oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -608,7 +608,64 @@ Archive:  zambrzycki_projekt2_kod.zip
 
 **Status**
 
-- Przystanek o 15:15 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Pierwszy przystanek o 15:15 (polecenie `date`). Autor nie odpowiedział „tak”, tylko zlecił przebudowę talii (niżej).
+
+**Przebudowa talii po pierwszym przystanku (decyzja użytkownika)**
+
+- Decyzja użytkownika, podjęta na przystanku 2026-11-30.
+  Pytanie: jak skrócić talię, którą autor uznał za rozwlekłą. Algorytmy omówi około dwanaście osób przed nim, a prowadzący chce przechodzić do eksperymentu i ustawień AI.
+  Opcje: orkiestrator pokazał, czego wymagania punktowane nie pozwalają usunąć (`Projekt_2.pdf` s. 3, p. 4, warunki zbieżności i symbole, tabela 1 grupy A, B i E, tabela 3 dla CG), i zaproponował skrócenie każdego z tych elementów do minimum. Do wyboru były dwie sprawy. Slajd 10 (tabela końcowego η) można było usunąć i przenieść wartości do wniosków albo zostawić z jednym wierszem. Po przebudowie można było przeprowadzić jeszcze jedną recenzję albo zostawić ocenę 9 / 10.
+  Wybór i powód: autor wybrał usunięcie slajdu 10 z końcowym η we wnioskach i pozostawienie oceny 9 / 10. Zmiany po recenzji wymieniają plan wystąpienia i przystanek (brief 6.2, etap 9, krok 5).
+  Źródło: polecenie autora na przystanku, brief 2.4 (3.1 i 3.6, commit `5d73f8d`).
+- Karta L8 dla `latex-assistant`, commit `4159e86` („Make final deck compact”). Talia ma 23 slajdy. Wstęp 2 do 5 ma po jednym wzorze, linii legendy i warunku zbieżności. Tabele B1 i CG są złożone z makr programu bez kolumn nnz, status i przyspieszenia CG. Kod i wyniki programu są bez zmian.
+- Weryfikacja orkiestratora. `make clean && make` kod 0, 0 ostrzeżeń, 23 strony 16:9 ze stopką n / 23, czcionki osadzone, brak obrazów, kontrola liczb bez liczby spoza źródeł, kontrola cytatów przechodzi, wszystkie 23 strony obejrzane.
+
+**Ponowne pakowanie**
+
+- Stare ZIP-y i plan z 15:12 przeniesione poleceniem `mv -n` do `~/Downloads/MN-Projekt2/przed_skroceniem_1512/`, bez kasowania. Skrypt pakujący zbudował oba ZIP-y od nowa.
+- `zambrzycki_projekt2_koncowa.zip`, 621 035 B, 20 plików, SHA-256 `448a2217b82344ed4cda4b4705739c56ca27ddb101d9a0b1061c4dc02cfe8388`.
+- `zambrzycki_projekt2_kod.zip`, 26 256 785 B, SHA-256 `cfb976b74ed023907731f4a2a7bdf72209946868728c67839275c11010dad438`, bajtowo identyczny z ZIP-em przetestowanym o 15:13 (`cmp`), więc tamten test kodu dotyczy tych samych bajtów.
+- Test ZIP-a ze slajdami w nowym pustym katalogu. Wysłany `main.pdf` i 19 pozostałych plików identyczne z repozytorium, `make -B` kod 0, 0 ostrzeżeń, tekst identyczny, 23 rendery w 50 dpi identyczne (0 różnic).
+
+<details>
+<summary>unzip -l, nowy ZIP ze slajdami</summary>
+
+```text
+Archive:  zambrzycki_projekt2_koncowa.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   502350  2026-11-30 17:44   slides/final/main.pdf
+      399  2026-11-30 14:08   slides/final/Makefile
+     2143  2026-11-30 15:09   slides/final/ai-errors.tex
+     1605  2026-11-30 17:43   slides/final/ai-review.tex
+     1876  2026-11-30 15:09   slides/final/ai-work.tex
+     2501  2026-11-30 17:43   slides/final/cg.tex
+     2644  2026-11-30 17:43   slides/final/intro.tex
+      604  2026-11-30 14:08   slides/final/main.tex
+     4092  2026-11-30 17:43   slides/final/results.tex
+      626  2026-11-30 15:07   slides/final/review.tex
+     2276  2026-11-16 20:07   slides/common/mnstyle.sty
+   103772  2026-11-30 14:00   code/out/charts/A1_A2.pdf
+    25909  2026-11-30 14:00   code/out/charts/B1.pdf
+    32684  2026-11-30 14:00   code/out/charts/C1.pdf
+    39625  2026-11-30 14:00   code/out/charts/D1_CG.pdf
+    32669  2026-11-30 14:00   code/out/charts/D1.pdf
+     6704  2026-11-30 14:09   code/out/results/basic.tex
+     1457  2026-11-30 14:09   code/out/results/cg.tex
+      874  2026-11-30 14:09   code/out/results/table_b1.tex
+      517  2026-11-30 14:09   code/out/results/table_cg.tex
+---------                     -------
+   765327                     20 files
+```
+
+</details>
+
+- Nowy `plan_wystapienia.md` na 23 slajdy, łącznie 440 s, z akapitem o zmianach po ostatniej recenzji. Kopia planu z P2W (`plan_wystapienia_wstepna.md`) bez zmian.
+- `get_assignment_status(27574)` znowu `status: new`, `can_submit: false`, `grading_status: notgraded`. Powtórzone wywołanie `save_assignment_submission` bez `confirm` z nowymi plikami niczego nie zapisało i zwróciło ten sam opis („Nothing saved yet. [...] This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”).
+
+**Status**
+
+- Drugi przystanek o 17:46 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3237,5 +3294,99 @@ Report format: what changed · compile status (clean, or warnings with the list)
 
 - Result: zmiany na slajdach 5, 7, 11, 13, 15, 19 i 20 według karty. Jedyne odstępstwo to wariant zapasowy z karty na slajdzie 11 (nowy tytuł ma dwie linie i przepełniał stronę o 9 pt, więc linia pod wykresem ma jedną linię).
 - Evaluation: orkiestrator sprawdził każdą poprawkę względem ustaleń iteracji 3. `make clean && make` kod 0, 0 ostrzeżeń, 24 strony 16:9 ze stopką n / 24, czcionki osadzone, brak obrazów, kontrola liczb bez liczby spoza źródeł, kontrola cytatów przechodzi, wszystkie 24 strony obejrzane. Commit `7883848`.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Compact final deck (user decision)
+
+- Goal: kompaktowa talia według decyzji autora i briefu 2.4, 23 slajdy.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L8, dosłownie</summary>
+
+```text
+## Task card: Compact final deck (user decision, brief v2.4)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: the final deck is compact, 23 slides, builds clean. Intro slides 2 to 5 are a formality (one formula, one legend line, one line of text). Result and CG slides show a firm conclusion title, the evidence and only the key numbers. The AI part and the chart slides stay as they are.
+Requirements slice (with refs):
+  - Brief v2.4, docs/presentation-style.md 3.1 (Text budget, "Compact final deck") and docs/requirements-charts.md 3.6 ("Compact tables"). They win over older wording in your role file.
+  - The texts below are the orchestrator's (decision logged). Keep wording and macros, shorten only to fit and report every change. No number typed by hand. Constants from Projekt_2.pdf (ε = 10^{-8}, 1 in ρ < 1) are definitions. Macros with a decimal comma go into math only inside \text{...}. The \resFinalEta... macros already contain $...$, so never put them inside math.
+  - Keep the deck's look (mnstyle, \src source lines, footnotesize legends, [t] frames). Sparse slides are intended. Do not fill space.
+  - intro.tex, replace the four frames by:
+      Slide 2. Title: Rozwiązujemy układ z~modelu ciepła, a~dokładność mierzymy względnym residuum
+        One display: \mathbf{A}\mathbf{x} = \mathbf{b}, \qquad \eta_j = \frac{\|\mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}\|_2}{\|\mathbf{b}\|_2} \le \varepsilon = 10^{-8}
+        Legend (one footnotesize line): $\mathbf{A}$ - rzadka macierz SPD z~MES, $N$ - liczba niewiadomych, $\mathbf{x}^{(j)}$ - przybliżenie po $j$ iteracjach
+        \src{Źródło: Projekt\_2.pdf, wzory (1) i~(2), dodatek A.2.}
+      Slide 3. Title: Rozkład LU liczy się raz, a~potem układ rozwiązują dwa tanie podstawienia
+        One display: \mathbf{A} = \mathbf{L}\mathbf{U}, \qquad \mathbf{L}\mathbf{y} = \mathbf{b}, \qquad \mathbf{U}\mathbf{x} = \mathbf{y}
+        Legend: $\mathbf{L}$, $\mathbf{U}$ - macierze trójkątne dolna i~górna, $\mathbf{y}$ - wektor pomocniczy
+        One line: SuperLU w~SciPy przestawia kolumny, żeby ograniczyć wypełnienie rzadkiej macierzy.
+        \src{Źródło: Vandenberghe, EE133A, wykład 7. Saad, p.~3.6.}
+      Slide 4. Title: Jacobi liczy nowe przybliżenie tylko z~wartości poprzedniej iteracji
+        One display: \mathbf{x}^{(j+1)} = \mathbf{D}^{-1}\bigl(\mathbf{b} + (\mathbf{E} + \mathbf{F})\,\mathbf{x}^{(j)}\bigr)
+        Legend: $\mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F}$, $\mathbf{D}$ - przekątna, $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~górna część $\mathbf{A}$
+        One line: Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{JA}) < 1$ dla $\mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1}\mathbf{A}$, a~błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G}_{JA})$ na iterację.
+        \src{Źródło: Saad, rozdz.~4, wzory (4.5), (4.19), tw.~4.1, p.~4.2.1.}
+      Slide 5. Title: Gauss-Seidel od razu używa nowo obliczonych składowych
+        One display: (\mathbf{D} - \mathbf{E})\,\mathbf{x}^{(j+1)} = \mathbf{b} + \mathbf{F}\,\mathbf{x}^{(j)}
+        Legend: $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak u~Jacobiego, lewa strona to podstawienie w~przód, $\mathbf{G}_{GS}$ - macierz iteracji
+        One line: Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$, a~dla $\mathbf{A}$ SPD zbiega zawsze (w~arytmetyce dokładnej).
+        \src{Źródło: Saad, rozdz.~4, wzór (4.8), tw.~4.1 i~4.10. Projekt\_2.pdf, s.~5.}
+  - results.tex
+      Slide 6. Title unchanged. Table: drop the thickness row (the title has it), keep the rows "strata ciepła na metr ściany $q'$ [W/m]" and "najniższa temperatura powierzchni wewnętrznej [°C]" with start, własny, zmiana as now. Under it exactly one sentence: Struktura bridge\_1 (ściana z~wieńcem), zmieniona tylko izolacja przed wieńcem, warunki cieplne bez zmian.
+      Slide 7. Title unchanged. Right column exactly: Białe wcięcie w~A1 to brakująca izolacja przed wieńcem. Wspólna skala kolorów.
+      Slide 8 (B1 chart). Unchanged.
+      Slide 9. Title: Metody iteracyjne były na każdej siatce wielokrotnie wolniejsze od LU
+        Replace \input{table_b1.tex} by a booktabs table in \footnotesize built from macros, one row per mesh X = A, B, C, D:
+          header 1: (empty) & \multicolumn{3}{c}{LU} & \multicolumn{2}{c}{Jacobi} & \multicolumn{2}{c}{Gauss-Seidel}, with \cmidrule(lr) under each group
+          header 2: $N$ & $t_{\mathrm{setup}}$ & $t_{\mathrm{solve}}$ & $t_{\mathrm{total}}$ & $t_{\mathrm{total}}$ & $s$ & $t_{\mathrm{total}}$ & $s$
+          row: \resNMeshX & \resSetupLuX & \resSolveLuX & \resTimeTotalLuX & \resTimeTotalJacX & \resSpeedupJacX & \resTimeTotalGsX & \resSpeedupGsX
+        Under it one \footnotesize line: Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$), $s = t_{\mathrm{total,LU}} / t_{\mathrm{total}}$, wszystkie przebiegi spełniły kryterium.
+      Slide 10 of the current deck (final η table, "Wszystkie metody spełniły kryterium..."). DELETE the whole frame.
+      C1 slide and D1 slide (now 10 and 11). Unchanged.
+      Conclusions slide (now 12). Title: LU wygrało na każdej siatce, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$
+        Exactly four bullets, each at most two lines:
+          Przy $N = \resNMeshD$ LU trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
+          Gauss-Seidel robi \resRatioItersJacGsD{} razy mniej iteracji, ale jego krok jest droższy, więc trwa dłużej.
+          Iteracje rosną prawie tak jak $N$ (slajd 10), co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ zbliża się do 1.
+          LU kończy z~residuum \resFinalEtaLuD, metody iteracyjne tuż pod progiem $\varepsilon$. Wyniki z~jednej maszyny i~dla $N \le \resNMeshD$.
+        Keep \src{Źródło: Saad, p.~4.2.1, s.~116.}
+  - cg.tex
+      CG theory slide (now 13). Title: CG idzie wzdłuż kierunków sprzężonych i~wymaga macierzy SPD
+        One display: \mathbf{x}^{(j+1)} = \mathbf{x}^{(j)} + \alpha_j \mathbf{p}^{(j)}, \qquad \mathbf{p}^{(j+1)} = \mathbf{r}^{(j+1)} + \beta_j \mathbf{p}^{(j)}
+        Legend: $\mathbf{p}^{(j)}$ - kierunek, $\mathbf{r}^{(j)}$ - residuum, $\alpha_j$, $\beta_j$ - współczynniki z~iloczynów skalarnych
+        Bullets:
+          Każdy krok minimalizuje błąd w~normie $\mathbf{A}$ na coraz większej przestrzeni Kryłowa.
+          Oszacowanie błędu zależy od $\sqrt{\kappa}$, a~nie od $\kappa$ ($\kappa$ - wskaźnik uwarunkowania $\mathbf{A}$).
+          Bez preconditionera, scipy.sparse.linalg.cg z~tymi samymi progami co Jacobi.
+        \src{Źródło: Saad, algorytm 6.18 (s.~199-200), lemat 6.28 i~tw.~6.29 (s.~214-215).}
+      CG table slide (now 14). Title unchanged. Replace \input{table_cg.tex} by a booktabs table in \footnotesize built from macros, rows X = A, B, C, D:
+          header: $N$ & iteracje & $t_{\mathrm{total}}$ & końcowe $\eta$ & status
+          row: \resNMeshX & \resItersCgX & \resTimeTotalCgX & \resFinalEtaCgX & \resStatusCgX
+        Under it one \footnotesize line: Czasy w~sekundach, warunki jak w~tabeli B1, licznik iteracji w~mierzonym czasie.
+      D1_CG slide (now 15). Unchanged.
+      CG conclusions slide (now 16). Title unchanged. Exactly three bullets:
+          Przy $N = \resNMeshD$ CG był \resCgTimeVsJacD{} razy szybszy od Jacobiego i~\resCgTimeVsGsD{} razy od Gaussa-Seidla.
+          Jego iteracje rosną z~$N$ dużo wolniej (\resRatioItersCgDA{} razy wobec \resRatioItersJacDA{} u~Jacobiego), zgodnie z~$\sqrt{\kappa}$ w~oszacowaniu ze slajdu 13.
+          Bez preconditionera wciąż przegrywa z~LU (przyspieszenie \resSpeedupCgD{} przy $N = \resNMeshD$) i~działa tylko dla macierzy SPD.
+  - ai-review.tex, grade slide (now 23). The key observation line becomes: Najważniejsza obserwacja iteracji 1. Talia nie pokazywała końcowego $\eta$ LU, Jacobiego i~Gaussa-Seidla, więc podają je teraz wnioski (slajd 12).
+  - Any other "slajd N" reference in the .tex files: update it to the new numbering (everything after the deleted slide moves down by one) and list each one in the report.
+Files to touch: slides/final/intro.tex, results.tex, cg.tex, ai-review.tex (and another .tex only for a slide-number reference).
+Files NOT to touch: review.tex, main.tex, slides/common/, code/, docs/, ai-work.tex and ai-errors.tex except slide-number references.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 23 pages with the footline n / 23.
+  - [ ] grep shows no \input of table_b1.tex or table_cg.tex in slides/final.
+  - [ ] Every page rendered and looked at (no clipped text, visible gap above the footline).
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: slajdy 2 do 5, 6, 7, 9, 12, 13, 14 i 16 według karty, slajd z tabelą końcowego η usunięty, odsyłacze do slajdów przenumerowane. Bez odstępstw od karty poza łamaniem linii.
+- Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `4159e86`.
 - AI errors detected: none.
 - Slide candidate: -
