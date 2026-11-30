@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 5 w toku (prezentacja końcowa P2K). Zrobione kroki 1 do 6 i 8, czyli preflight, odnośniki, pliki ról, `docs/`, ignorowanie, venv, kod startowy i próba wysyłki (zablokowana przez klasyfikator uprawnień). Następny krok to karta A dla `coder` (trzy solvery).
+Status: etap 5 zakończony (commit `89eeadb`). Etap 6 w toku, wybór struktury. Bramka solverów na prawdziwych przebiegach przeszła dla `bridge_1`, następny krok to karta B (wariant własny, mapy A1 i A2).
 
 Dziennik ma dwie warstwy.
 
@@ -223,7 +223,27 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 
 **Trzy solvery (krok 7)**
 
-- W toku.
+- Karta A dla `coder` (rola załadowana, sonnet / high), potem karty poprawek A2 i A3 dla tego samego agenta. `code-reviewer` (opus / high) dał werdykt APPROVE z dwoma ustaleniami minor i dwoma nit, wszystkie poprawione w karcie A3. Szczegóły w warstwie 2.
+- Weryfikacja orkiestratora (brief 4.8). `python study/verify_solvers.py` kończy się kodem 0 z `code/` i z innego katalogu, 35 linii PASS i „All checks passed.” Na układzie N = 133 (`target_nodes = 150`) LU, Jacobi (824 iteracje) i Gauss-Seidel (416 iteracji) dają `x` w granicy 3,3·10⁻⁸ od rozwiązania gęstego. Wektorowy Jacobi i krok Gaussa-Seidla zgadzają się z pętlami wzorcowymi do 10⁻¹⁶.
+- Najmniejsza siatka `bridge_1_start` (N = 514, nnz = 3396) przez `solve_system`. LU `converged`, η = 5,96·10⁻¹⁵. Jacobi `converged` po 3272 iteracjach, η = 9,97·10⁻⁹. Gauss-Seidel `converged` po 1647 iteracjach, η = 9,94·10⁻⁹. Wszystkie z `residual_passed`.
+- `git diff --stat` względem `b1bd5b5` pokazuje zmiany tylko w `solvers/lu.py`, `solvers/jacobi.py` i `solvers/gauss_seidel.py` oraz nowy katalog `study/`. `grep -rn "study" solvers/` nie znajduje nic.
+- Rozbieżność z dodatku E (wiersz 5). Szablony solverów mają domyślnie `maxiter=20_000`, a `simulate.py` i `solve_system` 50 000. Badanie zawsze przekazuje `MAXITER = 50 000` ze `study/config.py` i nie polega na wartości domyślnej.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: jak liczyć jeden krok Gaussa-Seidla. `spsolve_triangular` kosztował 0,62 ms na krok przy N = 514 i robił Gaussa-Seidla około 22 razy wolniejszym od Jacobiego, chociaż metoda potrzebuje połowy iteracji.
+  Opcje: zostać przy `spsolve_triangular`, jednorazowy `splu` dolnego trójkąta w naturalnym porządku bez wyboru elementu głównego, własna pętla w Pythonie.
+  Wybór i powód: `splu(L.tocsc(), permc_spec="NATURAL", diag_pivot_thresh=0)` budowany raz na wywołanie solvera, w mierzonym czasie. Krok kosztuje 0,035 ms przy identycznym wyniku (różnica 6,6·10⁻¹⁷), permutacje są tożsamościowe, a rozkład trójkąta D − E bez wyboru elementu daje dokładne podstawienie w przód. Wykres B1 mierzy wtedy metodę, a nie kopie macierzy, które `spsolve_triangular` robi przy każdym wywołaniu. Pętla w Pythonie byłaby wolniejsza od obu.
+  Źródło: brief 4.3 (Gauss-Seidel), raport `coder` z karty A.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: gdzie trzymać wspólną pętlę metod stacjonarnych i stałe kryteriów rozbieżności i stagnacji. Pierwsza wersja importowała `study.config` z pakietu `solvers`.
+  Opcje: import z `study/` (wymaga traktowania folderu skryptów jako pakietu), nowy plik `solvers/_stationary.py`, pętla i stałe w `solvers/jacobi.py`.
+  Wybór i powód: pętla `run_stationary` i stałe w `solvers/jacobi.py`, a `study/config.py` je importuje. Solvery nie zależą od folderu skryptów, a lista zmienianych plików z briefu 4.1 zostaje bez nowego pliku w `solvers/`.
+  Źródło: brief 4.1 i 4.2.
+- Stałe kryteriów. `DIVERGENCE_FACTOR = 1e8` (próg `1e8·max(‖b‖₂, 1)`), `STAGNATION_WINDOW = 1000`, `STAGNATION_MARGIN = 1e-3`. Stagnacja zachodzi, gdy najlepsza norma w bloku 1000 iteracji nie jest lepsza o 0,1% od najlepszej przed blokiem. W fazie liniowej oznacza to ρ > 1 − 10⁻⁶, a takie tempo potrzebowałoby około 1,8·10⁷ iteracji do 10⁻⁸. Test na Laplasjanie 1D (ρ = 0,999899) kończy się `max_iter`, a nie `stagnated`, a plateau zaokrągleń daje `stagnated`.
+- Commit `89eeadb` („Add Projekt 2 basic solvers”).
+
+**Status**
+
+- Zaakceptowano. Kryteria wyjścia etapu 5 spełnione (4.8 dla trzech solverów, APPROVE recenzenta, różnice tylko w dozwolonych plikach). Etap zakończony 2026-11-30 około 14:20, przed kamieniem milowym T0 + 3 h.
 
 ---
 
@@ -1400,5 +1420,164 @@ Report at the end (short): the files written, their line counts, and any sentenc
 
 - Result: osiem plików w katalogu roboczym (1_2 40 linii, 1_3 31, 1_4 9, 1_5 16, 1_8 50, 1_8_1 23, 1_8_2 9, charts_src 60). Orkiestrator złożył z nich `docs/requirements-presentation.md`, `docs/requirements-code.md` i `docs/requirements-charts.md`.
 - Evaluation: spełnia zadanie. Kontrola skryptem porównała w każdej sekcji liczbę liczb, wierszy tabel, bloków kodu i odnośników w apostrofach. Liczby, wiersze i bloki są równe. Różnica w liczbie zapisów „s./p. N” wynika z zamiany „p. 5.3” na „sec. 5.3”. Jedno dodatkowe wystąpienie `zasady` w 1.3 to słowo „zasady” zapisane jako kod, bez zmiany treści. Agent zgłosił dosłowne wybory (polska linia pseudokodu CG zostawiona w bloku kodu, cytaty z PDF-ów po polsku) i zdania pominięte w liście wykresów jako niedotyczące wykresów.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · coder · Three basic solvers and their verification
+
+- Goal: `solvers/lu.py`, `jacobi.py` i `gauss_seidel.py` zwracają poprawne `SolverResult`, a `study/verify_solvers.py` dowodzi tego na małym układzie MES.
+- Launch: rola załadowana (`coder` jest typem agenta tej sesji), sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania A, dosłownie</summary>
+
+```text
+## Task card: Three basic solvers and their verification
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high
+Goal: solvers/lu.py, jacobi.py and gauss_seidel.py return correct SolverResult objects, and study/verify_solvers.py proves it on a small FEM system.
+Requirements slice (with refs):
+  - Read docs/requirements-code.md, sections 4.1, 4.2, 4.3 and 4.8 (brief 4.x, verbatim). They are the contract.
+  - Stopping rule ||b - A x||_2 <= max(atol, rtol ||b||_2) with the rtol, atol passed in, absolute when b = 0 (Projekt_2.pdf p. 3, eq. (2), starter README "Ustawienia").
+  - Five statuses of solvers/common.py kept apart, iteration limit from study/config.py, MAXITER = 50000 (starter simulate.py). The stubs default to 20000, do not rely on it (Projekt_2.pdf p. 4, sec. 5.1).
+  - LU: scipy.sparse.linalg.splu on a CSC copy, library defaults (SuperLU, COLAMD), then lu.solve(b). breakdown if splu raises.
+  - Jacobi, vectorised: r = b - A @ x, stop test on ||r||_2, x = x + dinv * r. Docstring states the equivalence with x_i = (b_i - sum_{l!=i} a_il x_l) / a_ii. Zero diagonal gives breakdown.
+  - Gauss-Seidel, forward sweep (D - E) x_new = F x + b, L = tril(A) with the diagonal, U = triu(A, 1), built once. FIRST measure one sweep with spsolve_triangular on the smallest mesh (bridge_1_start, target_nodes=500, N about 500) and report the time per sweep before writing the rest. If one sweep costs more than 2 ms, stop and report alternatives with measured costs.
+  - Divergence: ||r||_2 > DIVERGENCE_FACTOR * max(||b||_2, 1) or non-finite x or r, returned before overflow. Stagnation: window W, best norm in the window not better than the best before it by a relative margin, so it cannot fire on slow monotone convergence (spectral radius of Jacobi near 0.9999 here). Propose the constants in study/config.py and justify them in one comment each.
+  - history only when record_history is True: (j, ||b - A x^(j)||_2) for j = 0..iterations, explicit residual, else empty.
+Files to touch: solvers/lu.py, solvers/jacobi.py, solvers/gauss_seidel.py (function bodies only, keep the lecturer's signature and Polish docstring, put English notes in comments or private helpers), study/config.py (new, minimal: CODE_ROOT, RTOL, ATOL, MAXITER, divergence and stagnation constants), study/system.py (new, minimal builder of a LinearSystem for a structure name and target_nodes, records N and nnz), study/verify_solvers.py (new).
+Files NOT to touch: simulate.py, fem/, postprocessing/, EM/, structures/, solvers/common.py, solvers/__init__.py, every README, anything outside code/.
+Acceptance checklist:
+  - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms.
+  - [ ] verify_solvers.py exits 0 from code/ and from another directory, on a system of about 150 unknowns.
+  - [ ] Jacobi and Gauss-Seidel end converged with residual_passed via solve_system.
+  - [ ] Their x match numpy.linalg.solve on A.toarray() within 1e-6 relative (dense only in this script).
+  - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12.
+  - [ ] Gauss-Seidel sweep equals a reference Python loop sweep on a tiny system.
+  - [ ] solve_system with LU, Jacobi, Gauss-Seidel on bridge_1_start, target_nodes=500: status, iterations, time.
+  - [ ] No dense conversion in solvers, inputs unchanged, x has the dtype of b, no prints.
+Report format: what was done · files changed · what was NOT done and why · open questions
+Venv interpreter: /home/bob/Metody-numeryczne/Projekt/pro2_env/bin/python (installed, do not install anything).
+```
+
+</details>
+
+- Result: wypełnione trzy solvery, nowe `study/config.py`, `study/system.py` i `study/verify_solvers.py` (29 linii PASS). Pomiar jednego kroku Gaussa-Seidla na N = 514. `spsolve_triangular` 0,62 ms, jednorazowy `splu` dolnego trójkąta w naturalnym porządku 0,035 ms. Na najmniejszej siatce Jacobi 3272 iteracje (38,6 ms), Gauss-Seidel 1647 iteracji (853 ms), LU 1,18 ms, wszystkie `converged` z `residual_passed`.
+- Evaluation: lista kontrolna spełniona. Agent sam zgłosił dwa odstępstwa od karty, czyli publiczną funkcję `run_stationary` w `jacobi.py` i import `study.config` z pakietu `solvers`, oraz pytanie o sposób liczenia kroku Gaussa-Seidla. Orkiestrator rozstrzygnął je w karcie A2 (decyzje w rejestrze, etap 5).
+- AI errors detected: none w tej karcie poza ustaleniami recenzji poniżej.
+- Slide candidate: wybrany prompt (slajd 17), karta kodu z listą kontrolną.
+
+### 2026-11-30 · coder · Follow-up to card A, Gauss-Seidel sweep and solver constants
+
+- Goal: krok Gaussa-Seidla przez jednorazowy `splu` dolnego trójkąta, solvery bez importu `study/`.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania A2, dosłownie</summary>
+
+```text
+## Task card: Follow-up to card A, Gauss-Seidel sweep and solver constants
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card A agent, continued)
+Goal: the Gauss-Seidel sweep uses a one-time natural-order splu of L, and no module under solvers/ imports study/.
+Requirements slice (with refs):
+  - Brief 4.3, Gauss-Seidel: "If a sweep is too slow, the coder proposes the alternative with a measured cost (for example a one-time splu of L with natural ordering, used as a triangular solver) and the orchestrator decides and logs."
+  - Decision 1. lu_L = splu(L.tocsc(), permc_spec="NATURAL", diag_pivot_thresh=0), built once per solver call inside the timed call, then x_new = lu_L.solve(b - U @ x). Reason: 0.035 ms against 0.62 ms per sweep at N=514 with an identical result, so B1 measures the method and not the copies spsolve_triangular makes on every call. A comment states that a natural-order LU without pivoting of the lower triangle D - E is an exact forward substitution. A zero diagonal still gives breakdown before splu is called.
+  - Decision 2. run_stationary stays in solvers/jacobi.py. No new file in solvers/ (brief 4.1 list).
+  - Decision 3. DIVERGENCE_FACTOR, STAGNATION_WINDOW and STAGNATION_MARGIN move to solvers/jacobi.py as module constants with their justification comments. study/config.py imports them from solvers.jacobi and keeps MAXITER, RTOL, ATOL.
+Files to touch: solvers/gauss_seidel.py, solvers/jacobi.py, study/config.py, study/verify_solvers.py.
+Files NOT to touch: everything else.
+Acceptance checklist:
+  - [ ] grep -rn "study" solvers/ finds nothing.
+  - [ ] verify_solvers.py exits 0 from code/ and from another directory.
+  - [ ] It checks that perm_r and perm_c of lu_L are the identity on the FEM system.
+  - [ ] The Gauss-Seidel reference-loop checks still pass.
+  - [ ] One sweep time and the smallest-mesh solve_system results of the three methods reported again.
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: krok Gaussa-Seidla kosztuje w pętli około 30 µs zamiast 520 µs. Liczby iteracji i residua bez zmian (Jacobi 3272, Gauss-Seidel 1647 przy N = 514). `verify_solvers.py` sprawdza tożsamościowe permutacje `lu_L` i zgodność z podstawieniem w przód (6,5·10⁻¹⁷).
+- Evaluation: lista kontrolna spełniona, `grep -rn "study" solvers/` pusty.
+- AI errors detected: none (opis rozkładu w docstringu okazał się nieścisły, patrz recenzja).
+- Slide candidate: -
+
+### 2026-11-30 · code-reviewer · Review of cards A and A2
+
+- Goal: niezależna recenzja trzech solverów i skryptu weryfikacji względem `docs/requirements-code.md` i kart.
+- Launch: rola załadowana (`code-reviewer`, narzędzia Read, Glob, Grep), opus / high. Recenzent dostał karty, pliki, oryginały startera i wynik `verify_solvers.py`, bez opinii orkiestratora.
+- Prompt / brief: prompt wskazywał pliki kart A i A2, `docs/requirements-code.md`, pliki do recenzji, oryginały startera w katalogu roboczym, plik z wynikiem weryfikacji i wersje bibliotek, oraz polecenie „Review against the checklist of your role file and the cards. Report findings in the required format, then the verdict.”
+- Result: werdykt APPROVE, dwa ustalenia minor i dwa nit.
+- Evaluation: ustalenia są trafne. Orkiestrator przyjął wszystkie cztery i przekazał je do karty A3.
+- AI errors detected:
+
+- Finding: The stagnation justification in `code/solvers/jacobi.py:17-24` reasons from a mean contraction over 50 000 iterations, which does not bound any single block. The real firing condition in the linear phase is rho^1000 > 1 - 1e-3, about rho > 1 - 1e-6, so a slow monotone run at that rate would be labelled `stagnated` where `max_iter` is the honest status.
+  Severity: minor
+  Requirement: docs/requirements-code.md 4.3 "Stopping, statuses, limit" (stagnated bullet, "The code reviewer checks the argument"), Projekt_2.pdf p. 4 sec. 5.1
+  Detected by: Reading `run_stationary` (`jacobi.py:72-80`) and deriving the per-block firing condition. On this problem the criterion is safe. Jacobi took 3272 iterations at N=514 (`verify_A_code.txt:36`, rho about 0.9944) and crossed three block boundaries without firing. Scaling to N about 4000 gives rho about 1 - 7e-4, roughly 50 percent improvement per block against the 0.1 percent margin.
+  Suggested fix: Restate the comment as the per-iteration bound (fires only if rho > 1 - 1e-6, which would need about 1.8e7 iterations to reach 1e-8, far beyond MAXITER), and add a check in `verify_solvers.py` on a slowly converging system, for example a 1D Laplacian with rho about 0.9999, that ends `max_iter` or `converged` and never `stagnated`.
+
+- Finding: `report_smallest_mesh` in `code/study/verify_solvers.py:303-304` asserts success only for LU. Jacobi and Gauss-Seidel on bridge_1_start N=514 are printed but not checked, so the script would exit 0 even if they failed there.
+  Severity: minor
+  Requirement: docs/requirements-code.md 4.8 row 2 (`solve_system` per method on the smallest mesh, status as expected and `residual_passed` true), card A acceptance item 7
+  Detected by: Reading `verify_solvers.py:291-304`
+  Suggested fix: Call `check()` on `checked.successful` for every method in the loop, not only for LU.
+
+- Finding: The `_factorize_lower` docstring in `code/solvers/gauss_seidel.py:14-16` says the factors are "L itself and the identity". SuperLU returns a unit lower factor, so the factors are L D^-1 and D. The solve is still an exact forward substitution, and the check at `verify_solvers.py:149-167` confirms identity permutations and a 6.47e-17 difference.
+  Severity: nit
+  Requirement: card A2 Decision 1 (the comment must state the forward-substitution equivalence correctly)
+  Detected by: Reading the docstring against SuperLU's factor convention
+  Suggested fix: Say the factors are the unit lower triangle L D^-1 and the diagonal D, which together give forward substitution.
+
+- Finding: The divergence comment in `code/solvers/jacobi.py:12-14` claims the limit is "about 300 orders of magnitude below overflow", which holds only for float64. For float32 the margin is about 30 orders.
+  Severity: nit
+  Requirement: docs/requirements-code.md 4.3 diverged bullet (documented multiple)
+  Detected by: Reading the comment
+  Suggested fix: Say "in float64", or give both margins.
+
+Checked with no finding (reviewer's summary): the stopping rule from one shared loop with rtol and atol passed in, b = 0 absolute, Jacobi update x + D^-1 (b - A x), Gauss-Seidel sweep (D - E) x_new = b - triu(A,1) x, both matching reference loops below 1e-15, five statuses kept apart, divergence before non-finite values, history j = 0..iterations only when requested, inputs never modified, no dense conversion, x with the dtype of b, LU library defaults and breakdown on RuntimeError, MAXITER = 50 000 = simulate.py:39, study/system.py makes the same three calls as simulate.py:87-89, no "study" import in solvers, signatures and Polish docstrings unchanged. The Gauss-Seidel sweep time is not in verify_A_code.txt, so the reviewer could not confirm it from the evidence.
+
+Verdict: APPROVE. The solvers meet sections 4.1 to 4.3 and 4.8 and the cards. The open items are a weak justification comment and one missing assertion in the verification script, and neither changes results.
+
+- Rozstrzygnięcie: wszystkie cztery poprawione w karcie A3, commit `89eeadb`.
+- Slide candidate: błąd AI. Pierwsze ustalenie to kod z błędnym uzasadnieniem niezmiennika (kryterium stagnacji), wykryte przez recenzenta kodu wyprowadzeniem warunku dla jednego bloku i naprawione testem na Laplasjanie 1D.
+
+### 2026-11-30 · coder · Fixes after the code review of card A
+
+- Goal: poprawki czterech ustaleń recenzji kart A i A2.
+- Launch: ten sam agent `coder` wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania A3, dosłownie</summary>
+
+```text
+## Task card: Fixes after the code review of card A
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high (the card A agent, continued)
+Goal: the four findings of the code review of cards A and A2 are fixed.
+Requirements slice (with refs):
+  - Finding 1 (minor). The stagnation comment in solvers/jacobi.py reasons from a mean contraction over 50 000 iterations, which does not bound a single block. Restate it as the per-block condition, it fires only if the residual contracts by less than 1e-3 over 1000 iterations, that is rho > 1 - 1e-6 in the linear phase, which would need about 1.8e7 iterations to reach 1e-8, far beyond MAXITER. Add a check in verify_solvers.py on a slowly converging system (a 1D Laplacian tridiag(-1, 2, -1) with n about 220, so rho of Jacobi about 0.9999) with a small maxiter (for example 5000) that ends max_iter and never stagnated, for both Jacobi and Gauss-Seidel (docs/requirements-code.md 4.3, stagnated bullet).
+  - Finding 2 (minor). report_smallest_mesh in verify_solvers.py asserts success only for LU. Assert checked.successful for every method (docs/requirements-code.md 4.8, row 2).
+  - Finding 3 (nit). The _factorize_lower docstring says the factors are "L itself and the identity". SuperLU returns the unit lower factor L D^-1 and the diagonal D. Say that, and that they give forward substitution.
+  - Finding 4 (nit). The divergence comment says "about 300 orders of magnitude below overflow". Say that this holds in float64, and give the float32 margin.
+  - Print the measured time of one Gauss-Seidel sweep on the smallest mesh in verify_solvers.py output, so the evidence holds it.
+Files to touch: solvers/jacobi.py, solvers/gauss_seidel.py (comments and docstrings only), study/verify_solvers.py.
+Files NOT to touch: everything else.
+Acceptance checklist:
+  - [ ] verify_solvers.py exits 0 from code/ and from another directory.
+  - [ ] The 1D Laplacian check ends max_iter for both methods, not stagnated.
+  - [ ] Every method on the smallest mesh is asserted successful.
+  - [ ] No code line of the solvers changed, only comments and docstrings (git diff shows it).
+Report format: what was done · files changed · what was NOT done and why · open questions
+```
+
+</details>
+
+- Result: komentarz stagnacji podaje warunek dla bloku (ρ > 1 − 10⁻⁶), nowy test `check_slow_convergence` na Laplasjanie 1D (n = 220, ρ = 0,999899) kończy się `max_iter` dla obu metod. `report_smallest_mesh` sprawdza sukces każdej metody. Docstring rozkładu podaje czynniki L D⁻¹ i D. Komentarz rozbieżności podaje zapasy dla float64 i float32. Skrypt wypisuje czas jednego kroku Gaussa-Seidla (0,019 ms przy N = 514).
+- Evaluation: weryfikacja orkiestratora po karcie A3. Kod wyjścia 0 z `code/` i z innego katalogu, 35 linii PASS.
 - AI errors detected: none.
 - Slide candidate: -
