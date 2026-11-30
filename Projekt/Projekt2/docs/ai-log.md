@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 9 zamknięty, ocena końcowa 9 / 10 po trzech iteracjach, talia ma 24 slajdy (`7883848`). Trwa etap 10.
+Status: etap 10 na przystanku przed wysłaniem. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` wykonane, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -462,6 +462,153 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 **Status**
 
 - Zaakceptowano. Kryteria wyjścia etapu 9 spełnione. Etap zakończony 2026-11-30 o 15:10 (czas commita `7883848`), przed kamieniem milowym 2026-12-02 05:00.
+
+### Etap 10 · Pakiet, przystanek, wysłanie (2026-11-30)
+
+**Polecenie**
+
+- Brief 6.2, etap 10. Czysta budowa i kontrole 3.8, `get_recent_changes`, oba ZIP-y z białych list, testy 6.4, plan wystąpienia, wywołanie zapisu bez `confirm` i jeden przystanek przed wysłaniem.
+
+**Budowa (krok 1)**
+
+- `make clean && make` w `slides/final/` kod 0, 0 ostrzeżeń w `main.log`, 24 strony 453,5 × 255,1 pt, wszystkie czcionki osadzone, brak obrazów, stopka n / 24, kontrola liczb i cytatów przechodzi. Przebudowa zmieniła w PDF-ie tylko datę utworzenia, a tekst wszystkich stron jest identyczny z PDF-em z commita `7883848`. Świeży PDF jest w commicie `889d160` („Rebuild final deck for packaging”), żeby ZIP i repozytorium miały ten sam plik.
+- `get_recent_changes` i stan P2K opisuje rejestr etapu 9 (sekcja o zmianach w kursie). Bez zmian dla P2K.
+
+**ZIP-y (krok 2)**
+
+- Skrypt roboczy z jawnymi listami plików według briefu 1.5, `zip -X`, odmawia nadpisania istniejącego pliku. Slajdy z `Projekt/Projekt2/`, kod z `Projekt/Projekt2/code/`.
+- `~/Downloads/MN-Projekt2/zambrzycki_projekt2_koncowa.zip`, 707 671 B, 20 plików, SHA-256 `2a625719bbbdaaca0e44f2bcce9c36e8cba2224bd901ae0712f505f7f5e2b758`.
+- `~/Downloads/MN-Projekt2/zambrzycki_projekt2_kod.zip`, 26 256 785 B, 63 pliki z `EM/001/data4pro2.npz`, SHA-256 `cfb976b74ed023907731f4a2a7bdf72209946868728c67839275c11010dad438`.
+- W listach nie ma `docs/`, `.claude/`, `materials/`, `CLAUDE.md`, `PROJECT_BRIEF.md`, plików pomocniczych LaTeX-a, venv ani `__pycache__`. Jedyne pliki `.md` w ZIP-ie z kodem to `uruchomienie.md`, `zrodla.md` i trzy README prowadzącego.
+
+<details>
+<summary>unzip -l, ZIP ze slajdami</summary>
+
+```text
+Archive:  zambrzycki_projekt2_koncowa.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   580875  2026-11-30 15:11   slides/final/main.pdf
+      399  2026-11-30 14:08   slides/final/Makefile
+     2143  2026-11-30 15:09   slides/final/ai-errors.tex
+     1603  2026-11-30 14:55   slides/final/ai-review.tex
+     1876  2026-11-30 15:09   slides/final/ai-work.tex
+     3466  2026-11-30 15:09   slides/final/cg.tex
+     6354  2026-11-30 15:08   slides/final/intro.tex
+      604  2026-11-30 14:08   slides/final/main.tex
+     5082  2026-11-30 15:09   slides/final/results.tex
+      626  2026-11-30 15:07   slides/final/review.tex
+     2276  2026-11-16 20:07   slides/common/mnstyle.sty
+   103772  2026-11-30 14:00   code/out/charts/A1_A2.pdf
+    25909  2026-11-30 14:00   code/out/charts/B1.pdf
+    32684  2026-11-30 14:00   code/out/charts/C1.pdf
+    39625  2026-11-30 14:00   code/out/charts/D1_CG.pdf
+    32669  2026-11-30 14:00   code/out/charts/D1.pdf
+     6704  2026-11-30 14:09   code/out/results/basic.tex
+     1457  2026-11-30 14:09   code/out/results/cg.tex
+      874  2026-11-30 14:09   code/out/results/table_b1.tex
+      517  2026-11-30 14:09   code/out/results/table_cg.tex
+---------                     -------
+   849515                     20 files
+```
+
+</details>
+
+<details>
+<summary>unzip -l, ZIP z kodem</summary>
+
+```text
+Archive:  zambrzycki_projekt2_kod.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     5273  2026-11-30 13:23   simulate.py
+     8419  2026-10-31 12:26   README.md
+       62  2026-10-30 07:30   requirements.txt
+     3541  2026-11-30 14:01   uruchomienie.md
+     2057  2026-11-30 13:52   zrodla.md
+     5319  2026-10-31 12:26   solvers/README.md
+     1777  2026-10-31 11:11   EM/README.md
+     1404  2026-10-30 10:39   EM/manifest.json
+ 25573188  2026-10-30 07:29   EM/001/data4pro2.npz
+     2672  2026-11-30 13:37   solvers/cg.py
+      933  2026-10-31 11:14   solvers/common.py
+     2262  2026-11-30 13:21   solvers/gauss_seidel.py
+      380  2026-11-30 13:33   solvers/__init__.py
+     5074  2026-11-30 13:21   solvers/jacobi.py
+     1241  2026-11-30 13:11   solvers/lu.py
+    12821  2026-10-30 10:38   fem/assembly.py
+     2098  2026-10-30 10:38   fem/data.py
+    19921  2026-10-30 10:38   fem/geometry.py
+      472  2026-10-30 10:35   fem/__init__.py
+    20588  2026-10-30 10:38   fem/mesh.py
+     2966  2026-10-30 10:38   fem/visualization.py
+     2702  2026-10-30 10:38   structures/battery_1.py
+      963  2026-10-30 10:35   structures/battery_1_start.py
+     1077  2026-11-30 13:23   structures/bridge_1_own.py
+     3380  2026-10-30 10:35   structures/bridge_1.py
+     1077  2026-10-30 10:35   structures/bridge_1_start.py
+     2458  2026-10-30 10:35   structures/cold_plate_1.py
+      921  2026-10-30 10:35   structures/cold_plate_1_start.py
+     2377  2026-10-30 10:35   structures/common.py
+     3663  2026-10-30 10:35   structures/floor_1.py
+     1231  2026-10-30 10:35   structures/floor_1_start.py
+     2874  2026-10-30 10:35   structures/heatsink_1.py
+      954  2026-10-30 10:35   structures/heatsink_1_start.py
+     1982  2026-10-30 10:35   structures/__init__.py
+     2205  2026-10-30 10:35   structures/mold_1.py
+      897  2026-10-30 10:35   structures/mold_1_start.py
+     9171  2026-10-30 10:38   postprocessing/analysis.py
+       81  2026-10-30 07:29   postprocessing/__init__.py
+     4553  2026-10-30 10:38   postprocessing/output.py
+     6981  2026-10-31 12:26   postprocessing/solution.py
+      305  2026-10-30 10:35   EM/__init__.py
+     1337  2026-10-31 11:12   EM/problem.py
+     5686  2026-10-31 11:14   EM/read_EM_data.py
+    15320  2026-11-30 13:57   study/charts.py
+     1497  2026-11-30 13:34   study/config.py
+    24989  2026-11-30 14:09   study/export.py
+     5492  2026-11-30 13:34   study/maps.py
+     9609  2026-11-30 14:06   study/run_study.py
+     3089  2026-11-30 13:50   study/style.py
+      907  2026-11-30 13:11   study/system.py
+     5567  2026-11-30 13:34   study/timing.py
+    14491  2026-11-30 13:37   study/verify_solvers.py
+   103772  2026-11-30 14:00   out/charts/A1_A2.pdf
+    25909  2026-11-30 14:00   out/charts/B1.pdf
+    32684  2026-11-30 14:00   out/charts/C1.pdf
+    39625  2026-11-30 14:00   out/charts/D1_CG.pdf
+    32669  2026-11-30 14:00   out/charts/D1.pdf
+  1253259  2026-11-30 14:00   out/results/basic.json
+     6704  2026-11-30 14:09   out/results/basic.tex
+    30922  2026-11-30 14:00   out/results/cg.json
+     1457  2026-11-30 14:09   out/results/cg.tex
+      874  2026-11-30 14:09   out/results/table_b1.tex
+      517  2026-11-30 14:09   out/results/table_cg.tex
+---------                     -------
+ 27338696                     63 files
+```
+
+</details>
+
+**Testy ZIP-ów (6.4)**
+
+- ZIP ze slajdami, rozpakowany do nowego pustego katalogu roboczego. Wysłany `main.pdf` jest identyczny z repozytorium (`cmp`), tak samo 19 pozostałych plików, w tym wszystkie wykresy i pliki wyników. `make -B -C <katalog>/slides/final` kod 0, 0 ostrzeżeń. Przebudowany PDF ma 24 strony jak w repozytorium, tekst `pdftotext` jest identyczny, a rendery 24 stron w 50 dpi są identyczne strona po stronie (`cmp`, 0 różnic).
+- ZIP z kodem, rozpakowany do innego nowego pustego katalogu, interpreter istniejącego venv bez instalacji. `python study/verify_solvers.py` kod 0, 45 linii PASS, 0 FAIL. `python study/run_study.py --quick --out <katalog>/out` kod 0 i 11 oczekiwanych plików (5 wykresów, 6 plików wyników). `python simulate.py` kod 0, status converged, niezależna kontrola residuum OK. Najmniejsza siatka szybkiego przebiegu zgadza się z zacommitowanymi `basic.json` i `cg.json` (N = 529, nnz = 3517, `target_nodes` = 525, iteracje Jacobiego 3736, Gaussa-Seidla 1881, CG 225, wszystkie statusy converged). SHA-256 rozpakowanego `EM/001/data4pro2.npz` równa się wartości z `EM/manifest.json` i z archiwum startowego. 33 pliki startowe są identyczne z commitem bazowym `b1bd5b5`, zmienione są tylko `simulate.py` i `solvers/{__init__,lu,jacobi,gauss_seidel}.py`, czyli lista z briefu 4.1.
+- Oba ZIP-y przyjęte.
+
+**Plan wystąpienia (krok 3)**
+
+- `cp -n` pliku z P2W do `~/Downloads/MN-Projekt2/plan_wystapienia_wstepna.md` (kopia identyczna, `cmp`), potem nowy `plan_wystapienia.md`. 24 wiersze, łącznie 445 s, oznaczenia „skrót”, jedno doświadczenie z AI (zimny start pomiaru LU, slajd 20), najważniejsza obserwacja recenzji (slajd 10 powstał z uwagi o końcowym η) i akapit z poprawkami po ostatniej recenzji.
+
+**Wywołanie zapisu bez `confirm` (krok 4, brief 6.5)**
+
+- `get_assignment_status(27574)` zwrócił `status: new`, `can_submit: false`, `grading_status: notgraded`, tak jak w etapie 5.
+- `save_assignment_submission(course_id=8051, assignment_id=27574, file_paths=[zambrzycki_projekt2_koncowa.zip, zambrzycki_projekt2_kod.zip])` bez `confirm` przeszło przez klasyfikator uprawnień i niczego nie zapisało. Odpowiedź dosłownie „Error executing tool save_assignment_submission: Nothing saved yet. Show the user this and call again with confirm=true only after their explicit yes. Assignment: P2K Files: zambrzycki_projekt2_koncowa.zip, zambrzycki_projekt2_kod.zip This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”.
+- Różnica względem etapu 5. Tam klasyfikator zablokował sondę i opis był nieznany, teraz wywołanie przeszło. Opis potwierdza brak etapu szkicu, więc zapis z `confirm=true` od razu oddaje pracę do oceny i `submit_assignment` nie jest potrzebne. Limitu rozmiaru opis nie podaje.
+
+**Status**
+
+- Przystanek o 15:15 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
