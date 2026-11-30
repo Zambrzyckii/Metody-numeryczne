@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na piątym przystanku. Talia ma 21 slajdów w prostym języku, z wyśrodkowaną treścią i wykresami z samym numerem w tytule. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
+Status: etap 10 na szóstym przystanku. Talia ma 21 slajdów w prostym języku, także w części o AI, z wyśrodkowaną treścią i wykresami z samym numerem w tytule. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -725,7 +725,20 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Piąty przystanek o 18:36 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Piąty przystanek o 18:36 (polecenie `date`). Autor nie odpowiedział „tak”, tylko przekazał 5 uwag do części o AI (niżej).
+
+**Prostsze slajdy o AI (decyzja użytkownika)**
+
+- Uwagi autora na piątym przystanku 2026-11-30, w skrócie. (1) Slajd 17, „fragmenty briefu” zamienić na „fragmenty planu”. (2) Slajd 17, zamiast „brief (plan projektu przygotowany z AI)” samo „plan projektu”. (3) Slajd 17, usunąć zdanie o zatwierdzaniu wyniku na jednym przystanku. (4) Slajd 18, wyjaśnić po ludzku, co się stało dzięki promptowi. (5) Slajdy 19 i 20 tak prosto, żeby każdy od razu zrozumiał problem, wykrycie i naprawę.
+- Decyzje orkiestratora w miejsce autora. W punkcie 2 autor napisał „planu projektu”, a slajd ma poprawny mianownik „plan projektu”. W punkcie 3 autor zacytował „w jednym przystanku”, co łączy tytuł („w jednym punkcie”) i punkt listy („na jednym przystanku”), więc ta myśl zniknęła z obu miejsc, a tytuł brzmi „Orkiestrator z czterema rolami pracował według kart zadań”. Teksty slajdów 18 do 20 napisał orkiestrator na podstawie wpisów w tym dzienniku, z zachowaniem udziału planu orkiestratora w błędzie zimnego startu i uwagi o rozrzucie pojedynczych pomiarów LU. Slajd 19 nie podaje już liczby stosunku pomiarów, tylko „prawie ten sam czas”.
+- Brief 2.7, commit `c0e53d5` („Add plain AI part rules to brief”). Wyciąg w `docs/presentation-style.md` identyczny z briefem (sprawdzone `diff`), nagłówki czterech plików `docs/` mówią v2.7.
+- Karta L13 dla `latex-assistant` i dwie dopiski (tytuł slajdu 17, ostatnie zdanie oceny na slajdzie 18, żeby słowo „razu.” nie stało samo w linii). Commit `63e6598` („Simplify AI slides wording”). Weryfikacja orkiestratora. `make -B` kod 0, 0 ostrzeżeń, 21 stron ze stopką n / 21, czcionki osadzone, w tekście PDF-u nie ma „briefu”, „przystanku” ani „jednym punkcie”. Kontrola cytatów przechodzi (5 fragmentów dosłownie), kontrola liczb 33 pozycje bez makra jak wcześniej. Slajdy 17 do 20 obejrzane w 90 dpi, slajd 18 po dopisce w 100 dpi.
+- Ponowne pakowanie. Poprzednie ZIP-y i plan przeniesione `mv -n` do `~/Downloads/MN-Projekt2/przed_prostym_ai_1849/`. `zambrzycki_projekt2_koncowa.zip`, 542 076 B, 20 plików, SHA-256 `9cedb2339f4968c2485fa923e83cb36e298aec2725cf07b2550f9f8e3c894deb`. Test w nowym pustym katalogu przechodzi (20 plików identycznych z repozytorium, `make -B` kod 0 i 0 ostrzeżeń, 21 stron, tekst identyczny, 21 renderów w 50 dpi bez różnic). `zambrzycki_projekt2_kod.zip` bajtowo identyczny z przetestowanym w poprzedniej rundzie (SHA-256 `06b957cca9a3d2c21d2b3d263a5245b5b7994dbe97b50a38adce82bbd529069f`).
+- Plan wystąpienia. Wiersz slajdu 17 bez zdania o przystanku, wiersz slajdu 18 opowiada prompt tak jak slajd, akapit o zmianach wymienia tę rundę. Łącznie 420 s. Wywołanie `save_assignment_submission` bez `confirm` z nowymi plikami niczego nie zapisało i zwróciło ten sam opis („Nothing saved yet. [...] This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”).
+
+**Status**
+
+- Szósty przystanek o 18:49 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3685,5 +3698,56 @@ Report format: what changed · compile status (clean, or warnings with the list)
 - Result: wzory w `\huge`, legendy, zdania, tabela CG i punkty w `\large`, odstępy 6 mm. Dopiska orkiestratora: wzór slajdu 13 w `\LARGE`, bo w `\huge` znikały odstępy wokół „+”.
 - Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `2971b5e`.
 - AI errors detected: wzór slajdu 13 za szeroki w `\huge`, wykryty przez orkiestratora na renderze, opis w rejestrze etapu 10.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Plain AI part, slides 17 to 20 (user remarks)
+
+- Goal: slajdy 17 do 20 mówią zwykłymi słowami.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L13, dosłownie</summary>
+
+```text
+## Task card: Plain AI part, slides 17 to 20 (user remarks, brief v2.7)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: slides 17 to 20 speak in plain everyday words. The deck still has 21 slides and builds clean.
+Requirements slice (with refs):
+  - Brief v2.7, docs/presentation-style.md 3.1 ("Plain AI part"). It wins over older wording in your role file, including the two-line budget of the prompt slide.
+  - The texts below are the orchestrator's (decision logged). Use them exactly, shorten only to fit and report every change. Keep the current layout rules of L11 and L12 (centred, [c] frames, cblock lists).
+  - ai-work.tex, slide 17. Title unchanged.
+      Bullet 2 ends with "a~agent ogólny przetłumaczył fragmenty planu." instead of "... fragmenty briefu."
+      Bullet 4 becomes exactly: Źródła prawdy to PDF-y prowadzącego, plan projektu, docs/ i~instrukcje agentów.
+  - ai-work.tex, slide 18. Title and Verbatim block unchanged. The two lines under the block become:
+      Co się stało. Krok był szybszy niż próg z~karty, więc agent nie musiał się zatrzymywać i~napisał cały kod. W~raporcie podał też dużo szybszy sposób liczenia kroku.
+      Ocena. Orkiestrator wybrał ten szybszy sposób, bo Gauss-Seidel był wtedy wielokrotnie wolniejszy od Jacobiego, choć robi mniej iteracji. Pomiar, którego żądał prompt, wykrył to od razu.
+  - ai-errors.tex, slide 19.
+      Title: Kod od AI mierzył LU zaraz po starcie programu, więc czas LU na najmniejszej siatce wyszedł za duży
+      Co się stało: Pierwsze obliczenie w~świeżo uruchomionym programie trwa dłużej, bo program dopiero się rozkręca. Kod agenta, pisany według planu orkiestratora, mierzył LU jako pierwsze, więc LU wyglądało na wolniejsze, niż jest.
+      Jak to wykryto: Program mierzy czas LU na dwa sposoby i~sprawdza, czy wyniki są podobne. Na najmniejszej siatce nie były. Po zamianie kolejności wolniejszy wychodził zwykle ten pomiar, który szedł pierwszy, więc winna była kolejność, a~nie LU.
+      Jak naprawiono: Przed pomiarami program raz uruchamia każdą metodę na rozgrzewkę i~tego nie liczy. Cały pomiar powtórzono i~oba sposoby dają teraz prawie ten sam czas. Pojedyncze pomiary LU nadal trochę się wahają.
+  - ai-errors.tex, slide 20.
+      Title: Orkiestrator wpisał do dziennika godziny na oko, zamiast sprawdzić zegar
+      Co się stało: Przy dwóch etapach orkiestrator nie sprawdził zegara, tylko oszacował, o~której skończył. Obie godziny w~dzienniku były za późne.
+      Jak to wykryto: Zegar komputera sprawdzony przed pomiarem pokazał wcześniejszą godzinę. Git zapisuje dokładny czas każdego commita i~potwierdził, że wpisy były błędne.
+      Jak naprawiono: Oba wpisy mają teraz godziny z~gita i~dopisek o~poprawce. Każdą kolejną godzinę orkiestrator bierze z~zegara albo z~gita.
+  - Type size: slides 19 and 20 may go back to \large if the shorter texts fit, otherwise keep \normalsize. Slide 18 lines under the block at \normalsize or \small, whichever fits.
+Files to touch: slides/final/ai-work.tex, ai-errors.tex.
+Files NOT to touch: everything else (review.tex, main.tex, intro.tex, results.tex, cg.tex, ai-review.tex, slides/common/, code/, docs/).
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 21 pages with the footline n / 21.
+  - [ ] grep -c brief slides/final/ai-work.tex prints 0, and "przystanku" no longer appears in ai-work.tex.
+  - [ ] Pages 17 to 20 rendered at 80 dpi and looked at. Nothing clipped, a visible gap above the footline, titles at most two lines.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: teksty z karty na slajdach 17 do 20. Rozmiary: slajd 18 pod blokiem `\small`, slajd 19 `\normalsize` (w `\large` za wysoki), slajd 20 `\large`. Dopiski orkiestratora: tytuł slajdu 17 „Orkiestrator z~czterema rolami pracował według kart zadań” oraz ostatnie zdanie oceny na slajdzie 18 „Pokazał to pomiar z~promptu.”.
+- Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `63e6598`.
+- AI errors detected: none. Agent sam wskazał, że tytuł slajdu 17 przeczy briefowi v2.7, i orkiestrator to poprawił.
 - Slide candidate: -
 
