@@ -1,6 +1,6 @@
 \begin{frame}{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
   \begin{description}[Jak naprawiono]
-    \item[Co się stało] Kod agenta coder mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
+    \item[Co się stało] Kod agenta coder, napisany według planu pomiarów orkiestratora, mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
     \item[Jak to wykryto] Program porównuje czas LU mierzony w~dwóch częściach z~czasem przez solve\_system. Stosunek wyszedł poza zakres w~dwóch pełnych przebiegach, a~w~świeżych procesach odwrócenie kolejności odwróciło go w~dwóch z~trzech prób.
     \item[Jak naprawiono] Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA.
   \end{description}

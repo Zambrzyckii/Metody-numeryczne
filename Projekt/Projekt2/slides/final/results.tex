@@ -11,10 +11,9 @@
       \bottomrule
     \end{tabular}
   \end{center}
-  \begin{itemize}
-    \item Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), zmieniono tylko grubość izolacji przed wieńcem, a~przewodności, współczynniki wymiany i~temperatury otoczenia są te same.
-    \item Zamierzony efekt to słabszy mostek cieplny, miary liczy program startowy (objective\_metrics). Zmiany liczono z~wartości przed zaokrągleniem.
-  \end{itemize}
+  Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), w~której zmieniono tylko grubość izolacji przed wieńcem, by osłabić mostek cieplny.
+
+  Miary liczy program startowy (objective\_metrics), a~zmiany liczono z~wartości przed zaokrągleniem.
 \end{frame}
 
 \begin{frame}{Grubsza izolacja zmniejsza zimną strefę przy wieńcu po stronie wnętrza}
@@ -23,21 +22,21 @@
       \includegraphics{A1_A2.pdf}
     \end{column}
     \begin{column}{38mm}
-      Wnętrze jest po lewej, zewnątrz po prawej, a~wieniec w~połowie wysokości. Białe wcięcie w~A1 to cienka izolacja przed wieńcem. Mapy A1 i~A2 mają wspólną skalę kolorów. Siatki mają $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
+      Wnętrze jest po lewej, zewnątrz po prawej, a~białe wcięcie w~A1 to brakująca część izolacji przed wieńcem. Wspólna skala kolorów, $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{LU było najszybsze, a~czasy Jacobiego i~Gaussa-Seidla rosły szybciej}
+\begin{frame}{Czasy Jacobiego i~Gaussa-Seidla rosły szybciej niż czas LU}
   \includegraphics{B1.pdf}\par
   Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.
 \end{frame}
 
-\begin{frame}{Przyspieszenie obu metod iteracyjnych względem LU było mniejsze od 1 i~spadło do \resSpeedupGsD{}}
+\begin{frame}{Przyspieszenie względem LU było mniejsze od 1 i~spadło do \resSpeedupJacD{} (Jacobi) i~\resSpeedupGsD{} (Gauss-Seidel)}
   \begin{center}
     \input{../../code/out/results/table_b1.tex}
   \end{center}
-  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po rozgrzewce, bez zapisu historii. $\varepsilon = \text{\resRtol}$, atol $= \text{\resAtol}$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy, Gauss-Seidel przez splu trójkąta dolnego.\par}
+  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po rozgrzewce, bez zapisu historii. $\varepsilon = \text{\resRtol}$, atol $= \text{\resAtol}$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy.\par}
 \end{frame}
 
 \begin{frame}{Wszystkie metody spełniły kryterium, a~LU skończyło z~residuum o~kilka rzędów mniejszym}
@@ -72,8 +71,8 @@
 \begin{frame}{W~badanych warunkach najkorzystniejszy był rozkład LU, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
   \begin{itemize}
     \item LU było najszybsze na każdej siatce. Przy $N = \resNMeshD$ trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
-    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, ale trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), bo jego krok jest podstawieniem trójkątnym. To dotyczy tej implementacji.
-    \item Przy $N$ większym \resRatioNDA{} razy iteracje rosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, czasy \resRatioTimeJacDA{} i~\resRatioTimeGsDA{} razy, a~czas LU \resRatioTimeLuDA{} razy.
-    \item Ograniczenia. LU kończy z~$\eta$ o~kilka rzędów mniejszym (slajd 10). Czasy LU rzędu milisekund zależą od kolejności pomiaru, a~wyniki pochodzą z~jednej maszyny, z~mediany \resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń i~dla $N \le \resNMeshD$.
+    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, a~trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), więc jego iteracja była droższa. Jego krok to podstawienie trójkątne przez splu trójkąta dolnego, co dotyczy tej implementacji.
+    \item Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, a~czasy jeszcze bardziej (slajd 8). Błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G})$ na iterację (Saad, s.~116), więc na gęstszej siatce $\rho(\mathbf{G})$ było bliższe 1.
+    \item Ograniczenia. LU kończy z~$\eta$ o~kilka rzędów mniejszym (slajd 10). Czasy LU rzędu milisekund są wrażliwe na kolejność pomiaru (slajd 20), a~wyniki pochodzą z~jednej maszyny, z~mediany \resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń i~dla $N \le \resNMeshD$.
   \end{itemize}
 \end{frame}
