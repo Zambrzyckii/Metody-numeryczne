@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etapy 5 do 7 zakończone (wyniki zamrożone w commicie `c16ac72`). Etap 8 w toku, talia końcowa przez `latex-assistant`.
+Status: etapy 5 do 8 zakończone (talia końcowa 22 slajdy, commit `2d13e8e`). Etap 9 w toku, pętla recenzji.
 
 Dziennik ma dwie warstwy.
 
@@ -362,6 +362,58 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 **Status**
 
 - Zaakceptowano. Kryteria wyjścia etapu 7 spełnione (4.8, 3.8 dla wykresów, APPROVE recenzenta, wyniki w commicie). Etap zakończony 2026-11-30 o 14:01 (czas commita `c16ac72`), przed kamieniem milowym 2026-12-01 14:00.
+
+### Etap 8 · Talia końcowa (2026-11-30)
+
+**Polecenie**
+
+- Brief 6.2, etap 8. Cztery karty dla `latex-assistant` (szkielet i slajdy 1 do 5, slajdy wyników 6 do 12, slajdy CG 13 do 15, slajdy AI 16 do 22), po każdej budowa, kontrole 3.8, przegląd stron, wpis i commit.
+
+**Test dopasowania przed kartami**
+
+- Ramki testowe 16:9 z `mnstyle.sty` w katalogu roboczym. Tabela B1 (11 kolumn) była o 82 pt szersza niż tekst. Wykres 58 mm mieści się pod tytułem dwuwierszowym z jedną linią tekstu albo pod jednowierszowym z dwiema. Mapa A1_A2 (64 mm) mieści się tylko pod tytułem jednowierszowym bez tekstu pod spodem.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: jak zmieścić tabelę B1 na slajdzie bez zmniejszania pisma poniżej `\footnotesize`.
+  Opcje: `\resizebox` (zakazany, bo zmniejsza pismo), zmiana wysokości wykresów i powtórny pomiar, zmiana układu tabeli odtworzona z zamrożonego JSON-a.
+  Wybór i powód: zmiana układu (karty C6 i C7). Nagłówki bez „[s]” (slajd podaje raz, że czasy są w sekundach), `@{}` na brzegach, `\tabcolsep` 2,5 pt. Pliki `.tex` odtworzyła nowa opcja `--export-only` z JSON-a przebiegu 3, bez nowego pomiaru. `basic.json`, `cg.json`, `basic.tex` i `cg.tex` są bajtowo bez zmian, a tabela mieści się bez przepełnień. Recenzja kodu APPROVE, commit `cabb2d1`.
+  Źródło: brief 3.3, 3.6 (układ tabel), 6.2 (etap 7, przebiegi się nie mieszają).
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: jak zmieścić mapę A1_A2 i wykresy z tekstem.
+  Opcje: zmniejszyć wykresy i powtórzyć pomiar, krótsze tytuły i tekst obok mapy.
+  Wybór i powód: mapa w kolumnie 102 mm z tekstem w kolumnie obok, wykresy 58 mm pod tytułem jednowierszowym. Wykresy zostają w rozmiarze, w którym je zrobiono, bez skalowania.
+  Źródło: brief 3.5, 3.6.
+
+**Tytuły i wnioski**
+
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: tytuły-tezy slajdów 6 do 15 i treść wniosków slajdu 12 oraz interpretacji CG na slajdzie 15.
+  Opcje: wzorce tytułów z briefu 1.7 wypełnione liczbami z makr, z ograniczeniem do stosunków, które program zapisał jako makra.
+  Wybór i powód: tytuły i zdania napisał orkiestrator na podstawie `out/results` przebiegu 3 i przekazał w kartach L2 i L3. Każdy wniosek ma liczbę z makra i zakres. LU było najszybsze na każdej siatce (`\resTimeTotalLuD`), Gauss-Seidel wykonał mniej iteracji, ale trwał dłużej (`\resRatioItersJacGsD`, `\resRatioTimeJacGsD`), co zależy od implementacji kroku, czasy metod iteracyjnych rosły szybciej niż N (`\resRatioTimeJacDA`, `\resRatioTimeGsDA`), a ograniczenia to dokładność LU (`\resFinalEtaLuD`), jedna maszyna i mediany. CG jest szybszy od Jacobiego i Gaussa-Seidla (`\resCgTimeVsJacD`, `\resCgTimeVsGsD`), ale wolniejszy od LU (`\resSpeedupCgD`). `latex-assistant` skrócił trzy tytuły w karcie L2, żeby zmieściły się w jednej linii. Orkiestrator je przyjął.
+  Źródło: `Projekt_2.pdf` s. 4, p. 5.6, s. 5, tab. 3, brief 1.7, 3.1.
+
+**Slajdy o AI**
+
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: które błędy AI z dziennika pokazać na slajdach 18 do 20.
+  Opcje: błędy z tej sesji (zimny start pomiaru LU, formatter residuów, zmyślone godziny w dzienniku, błędne uzasadnienie kryterium stagnacji, legenda D1_CG na krzywych, test weryfikacji bez sprawdzenia sukcesu metod iteracyjnych, nieścisłości kart orkiestratora), błędy z P2W i z fazy pisania briefu.
+  Wybór i powód: trzy błędy z tej sesji, każdy wykryty inną drogą. Zimny start pomiaru LU (major, wykryty przez kontrolę krzyżową wbudowaną w program), formatter residuów (minor, wykryty przez recenzenta kodu porównującego makra z JSON-em) i zmyślone godziny w dzienniku (minor, wykryte przez zegar systemu i `git log`). Brief 5.4 daje pierwszeństwo błędom tej sesji i różnym drogom wykrycia.
+  Źródło: brief 5.4, `zasady` s. 4, p. 5.3.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: który prompt pokazać na slajdzie 17.
+  Opcje: karta A (trzy solvery), karta C (sterownik badania).
+  Wybór i powód: karta A, bo jej lista kontrolna kazała zmierzyć krok Gaussa-Seidla przed resztą kodu, co od razu dało decyzję o metodzie kroku. Fragment ma 9 linii dosłownie z dziennika, cięcia oznaczone „[...]”.
+  Źródło: brief 6.2 (etap 8, wybrany prompt), 3.5.
+- Treść slajdu 16 opiera się na wpisie etapu 5. Cztery role są załadowanymi typami agentów, listę narzędzi wymusza narzędzie, recenzenci mają tylko Read, Glob i Grep, zakres katalogów jest umową. Slajd wymienia też agenta ogólnego przeznaczenia, który tłumaczył fragmenty briefu.
+
+**Wynik**
+
+- Talia ma 22 slajdy w układzie z briefu 1.7. `make clean && make` kończy się kodem 0, 0 ostrzeżeń, wszystkie czcionki osadzone, brak obrazów rastrowych, stopka n/22 na każdej stronie. Kontrola liczb i kontrola cytatów (3.8) przechodzą. Orkiestrator obejrzał każdą stronę w 80 dpi.
+- Commity `932ffcb`, `4be81ed`, `75e6887` i `2d13e8e` („Add Projekt 2 final deck”).
+
+**Status**
+
+- Zaakceptowano. Kryteria wyjścia etapu 8 spełnione. Etap zakończony 2026-11-30 o 14:16 (czas commita `2d13e8e`), przed kamieniem milowym 2026-12-01 20:00.
+
 
 ---
 
@@ -2070,4 +2122,255 @@ Report format: what was done · files changed · what was NOT done and why · op
 - Prompt / brief: wiadomość wskazywała karty C3 do C5, zmienione pliki, stosunki LU przebiegu 3 i rendery końcowe, z poleceniem „Report findings in the required format, then the verdict.”
 - Result: APPROVE bez nowych ustaleń. Otwarty pozostaje tylko nit o `info = maxiter` w CG, zostawiony decyzją orkiestratora.
 - AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · coder i orkiestrator · Zimny start pomiaru LU na najmniejszej siatce
+
+- Goal: wpis błędu wykrytego w etapie 7 przez kontrolę krzyżową programu (szczegóły badania w rejestrze etapu 7).
+- Launch: kod z karty C (`coder`, sonnet / high) według planu pomiarów z briefu 4.3 i 4.4, który przygotował orkiestrator.
+- Result: kolejność pomiarów w `run_study.py` mierzyła LU dzielone jako pierwszą rzecz w procesie, a LU przez `solve_system` dopiero po metodach iteracyjnych. Pierwszy pomiar w świeżym procesie był wolniejszy, więc t_total,LU i przyspieszenia na siatce A były zawyżone o około 40%.
+- AI errors detected:
+
+- Finding: The study driver timed the split LU first in a fresh process, with only a per-method warm-up call. The first measured path ran cold, so t_total,LU on mesh A came out about 40 percent too high (1,67 ms against about 1,2 ms) and the speed-ups on mesh A with it.
+  Severity: major (a wrong number on slides 9 and 12 and in the speed-up table)
+  Requirement: `Projekt_2.pdf` s. 4, p. 5.3 (czas t_total,LU i przyspieszenia), brief 4.3 (split cross-check within 25 percent)
+  Detected by: the program's own cross-check of the two LU timing paths (`lu_split_ratio` 1,43 in run 1 and 1,38 in run 2), then a throwaway test by the orchestrator in fresh processes, where reversing the order reversed the ratio (0,71 and 0,66) and an untimed warm-up of all paths brought it to 1,02 and 0,99.
+  Fix: card C5, one untimed warm-up of every timed path before the first mesh, and full run 3 with ratios 0,940, 0,985, 0,978 and 1,011, commit `c16ac72`.
+
+- Slide candidate: błąd AI (kod z błędem pomiaru), droga wykrycia to kontrola krzyżowa wbudowana w program.
+
+### 2026-11-30 · latex-assistant · Final deck skeleton and slides 1 to 5
+
+- Goal: `slides/final/` z `main.tex`, `Makefile` i `intro.tex`, slajdy 1 do 5.
+- Launch: rola załadowana, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L1, dosłownie</summary>
+
+```text
+## Task card: Final deck skeleton and slides 1 to 5
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: slides/final/ holds main.tex, Makefile and intro.tex that compile to a clean five-slide PDF, the title slide and four equation slides, ready for the result, CG and AI slides of later cards.
+Requirements slice (with refs):
+  - Style contract: docs/presentation-style.md (3.1 to 3.5, 3.7, 3.8). Class options \documentclass[t,aspectratio=169,11pt]{beamer}, \usepackage{mnstyle} from slides/common/ (do not edit it).
+  - main.tex: \graphicspath{{../../code/out/charts/}}, \input{../../code/out/results/basic.tex} and \input{../../code/out/results/cg.tex} in the preamble. Title block: \title{Projekt 2: Rozwiązywanie układów równań liniowych}, \subtitle{Prezentacja końcowa}, \author{Bartosz Zambrzycki}, \institute{Metody numeryczne}, \date{2 grudnia 2026}, \setbeamerfont{institute}{size=\footnotesize} as in slides/preliminary/main.tex. Then \input of intro.tex, results.tex, cg.tex, ai-work.tex, ai-errors.tex and ai-review.tex. Create the last five as empty placeholder files (one comment line each) so the deck compiles now. Later cards fill them.
+  - Makefile: copy slides/preliminary/Makefile (plain pdflatex twice, TEXINPUTS with ../common) and make main.pdf depend also on ../../code/out/charts/*.pdf and ../../code/out/results/*.tex (brief 4.7). clean removes the auxiliary files and main.pdf.
+  - intro.tex: start from slides/preliminary/intro.tex, the reviewed P2W text of slides 2 to 5, and keep slides 3, 4 and 5 unchanged.
+  - Slide 2 gets the program's stopping criterion (brief 1.8, supplement for the final deck): the program accepts x when ||b - A x||_2 <= max(atol, rtol ||b||_2), for b = 0 the absolute ||b - A x||_2 <= atol (starter README, "Ustawienia w simulate.py"). With rtol = eps and nonzero b this is condition eta_j <= eps of (2) as long as rtol ||b||_2 >= atol. The slide gives both numbers and says that the larger of the two thresholds applies. rtol is \resRtol and atol is \resAtol (macros from basic.tex, never typed). eps = 10^-8 and the equation numbers (1), (2) are definitions from Projekt_2.pdf. Add the criterion as an unnumbered display or as a bullet, within the budget of 3.1 (at most three displayed equations, a legend of at most four lines, at most three bullets). Add "README kodu startowego" to the source line.
+  - Notation (brief 1.8): bold \mathbf for matrices and vectors, components x_i, b_i, a_ij, iteration index j, one index in the whole deck.
+  - Allowed sizes \normalsize and \footnotesize only. No \scriptsize, \tiny, colours outside mnstyle.sty, icons, overlays.
+Files to touch: slides/final/ (new folder) only.
+Files NOT to touch: slides/common/mnstyle.sty, slides/preliminary/, code/, docs/.
+Acceptance checklist:
+  - [ ] make in slides/final/ ends with exit 0 and grep -c -e Overfull -e Underfull -e Warning main.log prints 0.
+  - [ ] The PDF has 5 pages, each with the footline n/5.
+  - [ ] Slides 3 to 5 are textually identical to slides/preliminary/intro.tex.
+  - [ ] Slide 2 shows the criterion with \resRtol and \resAtol, no number typed by hand.
+  - [ ] make clean removes main.pdf and the auxiliary files.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: szkielet talii, slajdy 3 do 5 identyczne z P2W (`diff`), slajd 2 z kryterium programu na makrach `\resRtol` i `\resAtol`. Tytuł slajdu 2 skrócony do jednej linii, bo z kryterium slajd się przepełniał.
+- Evaluation: lista kontrolna spełniona. Kontrole orkiestratora: `make` kod 0, 0 ostrzeżeń, 5 stron ze stopką n/5, czcionki osadzone, brak obrazów, strony 1 i 2 obejrzane. Commit `932ffcb`.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Result slides 6 to 12
+
+- Goal: `results.tex` ze slajdami grup A do E.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L2, dosłownie</summary>
+
+```text
+## Task card: Result slides 6 to 12 (groups A to E)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: slides/final/results.tex holds slides 6 to 12 with the maps, B1, the time table, C1, D1 and the conclusions, every number a macro or a table fragment from code/out/results/.
+Requirements slice (with refs):
+  - Groups A to E of Projekt_2.pdf p. 2 table 1 and p. 4 sec. 5.2 to 5.6. Slide types of docs/presentation-style.md 3.5 (Chart, Table, Conclusions). Charts are \includegraphics{<name>.pdf} with no width option. Every number is a \res macro from basic.tex or cg.tex, or comes from \input of table_b1.tex. Constants of Projekt_2.pdf (eps = 10^-8, s_LU = 1, the threshold s = 1, equation numbers) are definitions.
+  - Fit rules measured by the orchestrator in test frames: a 58 mm chart fits under a two-line title with ONE line of text, or under a one-line title with two lines. A1_A2.pdf is 100 x 64 mm and fits only under a one-line title with no text below it, so put its text in a column to the right of the figure (about 40 mm wide). The time table needs no extra setting (the fragment sets its own \tabcolsep).
+  - The titles and sentences below are the orchestrator's text (decision logged). Keep the wording and the macros. You may shorten a title only to make it fit the line rule above, and you must report every change.
+  - Slide 6, Table (A). Title: Pogrubienie izolacji przed wieńcem z~\resAParamStart{} do \resAParamOwn{} m zmniejszyło stratę ciepła o~\resAGainHeatLossPct{}\,\%. Body: a booktabs table in \footnotesize with columns "wielkość", "start", "własny", "zmiana" and rows: grubość izolacji przed wieńcem [m] (\resAParamStart, \resAParamOwn), strata ciepła na metr ściany $q'$ [W/m] (\resAHeatLossStart, \resAHeatLossOwn, \textminus\resAGainHeatLoss{} (\textminus\resAGainHeatLossPct\,\%)), minimalna temperatura powierzchni wewnętrznej [°C] (\resAMinTempStart, \resAMinTempOwn, +\resAGainMinTemp{} K). Under it two sentences: Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), zmieniono tylko grubość izolacji przed wieńcem, a~przewodności, współczynniki wymiany i~temperatury otoczenia są te same. Zamierzony efekt to słabszy mostek cieplny, miary liczy program startowy (objective\_metrics).
+  - Slide 7, Chart (A), A1_A2.pdf. Title (one line): Grubsza izolacja usuwa zimną strefę przy wieńcu po stronie wnętrza. Right column: Mapy A1 i~A2 mają wspólną skalę kolorów. Siatki mają $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
+  - Slide 8, Chart (B), B1.pdf. Title: LU było najszybsze na każdej siatce, a~czasy Jacobiego i~Gaussa-Seidla rosły szybciej niż $N$. One line: Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.
+  - Slide 9, Table (B), \input{../../code/out/results/table_b1.tex}. Title: Przyspieszenie obu metod iteracyjnych względem LU było mniejsze od 1 i~spadło do \resSpeedupGsD{}. Under it one \footnotesize conditions block of at most two lines: Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po wywołaniu rozgrzewającym, bez zapisu historii. $\varepsilon = \mathrm{rtol} = \resRtol$, atol $= \resAtol$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy{} (LU przez splu, krok Gaussa-Seidla przez splu trójkąta dolnego).
+  - Slide 10, Chart (C), C1.pdf. Title: Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi na każdej siatce. One line: Przy $N$ większym \resRatioNDA{} razy liczba iteracji wzrosła \resRatioItersJacDA{} razy (Jacobi) i~\resRatioItersGsDA{} razy (Gauss-Seidel), poniżej limitu \resMaxIter.
+  - Slide 11, Chart (D), D1.pdf. Title: Dla $N = \resNMeshD$ Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD. One line: Obie krzywe są prostymi w~skali logarytmicznej, a~Gauss-Seidel, który od razu używa nowych składowych, dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji.
+  - Slide 12, Conclusions (E). Title: W~badanych warunkach najkorzystniejszy był rozkład LU, a~jego przewaga rosła z~$N$. Four bullets:
+      LU było najszybsze na każdej siatce. Przy $N = \resNMeshD$ trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
+      Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, ale trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), bo jego krok jest podstawieniem trójkątnym. To dotyczy tej implementacji.
+      Przy $N$ większym \resRatioNDA{} razy iteracje rosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, czasy \resRatioTimeJacDA{} i~\resRatioTimeGsDA{} razy, a~czas LU \resRatioTimeLuDA{} razy.
+      Ograniczenia. LU kończy z~$\eta = \resFinalEtaLuD$, metody iteracyjne z~$\eta \le \varepsilon$. Wyniki z~jednej maszyny, mediany z~\resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń, jeden wariant struktury i~$N \le \resNMeshD$.
+Files to touch: slides/final/results.tex only (it is an \input placeholder now).
+Files NOT to touch: main.tex unless an \input line is missing, slides/common/, code/, docs/.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 12 pages with the footline n/12.
+  - [ ] No chart is scaled (no width, height or scale option on \includegraphics).
+  - [ ] Every number on slides 6 to 12 is a macro or comes from table_b1.tex (grep the .tex for digits outside macros, report any).
+  - [ ] Every page rendered and looked at, no overlap, no text cut by the footline.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: slajdy 6 do 12, trzy tytuły skrócone do jednej linii (slajdy 8, 10 i 11), mapa w kolumnie 102 mm z tekstem obok.
+- Evaluation: lista kontrolna spełniona, 12 stron, 0 ostrzeżeń, wszystkie strony obejrzane przez orkiestratora. Blok warunków na slajdzie 9 ma trzy linie zamiast dwóch, przyjęte, bo warunki pomiaru muszą być wymienione. Commit `4be81ed`.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · CG slides 13 to 15
+
+- Goal: `cg.tex` ze slajdami algorytmu CG, tabeli CG i wykresu D1_CG z interpretacją.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L3, dosłownie</summary>
+
+```text
+## Task card: CG slides 13 to 15 (experiment track 6.1)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: slides/final/cg.tex holds slide 13 (the CG algorithm), slide 14 (the CG table) and slide 15 (D1_CG with the interpretation), every number a macro, a table fragment or a definition from the verified theory below.
+Requirements slice (with refs):
+  - Projekt_2.pdf p. 5 sec. 6.1 and table 3: run the method, describe its algorithm (main idea, how the next approximations are computed, requirements on the matrix, the preconditioner if any) and its effectiveness, time against N for four meshes (B1 already carries the CG series, slide 8), the residual history for one mesh with a log value axis compared with Jacobi and Gauss-Seidel, and the interpretation with advantages and limits.
+  - Verified theory (brief 1.8.1, Saad, Iterative Methods for Sparse Linear Systems, 2nd ed., SIAM 2003, page numbers of the book). Use only these statements.
+      Algorithm 6.18 (title p. 199, steps p. 200): r^(0) = b - A x^(0), p^(0) = r^(0). For j = 0, 1, ... until convergence: alpha_j = (r^(j), r^(j)) / (A p^(j), p^(j)), x^(j+1) = x^(j) + alpha_j p^(j), r^(j+1) = r^(j) - alpha_j A p^(j), beta_j = (r^(j+1), r^(j+1)) / (r^(j), r^(j)), p^(j+1) = r^(j+1) + beta_j p^(j).
+      Besides A the method stores four vectors x, p, Ap, r (Saad p. 200). One product A p^(j) per iteration follows from the form of the algorithm.
+      CG requires A symmetric positive definite (Saad p. 196, SciPy documentation "A must represent a hermitian, positive definite matrix"). A of the heat model is SPD under the assumptions of appendix A (Projekt_2.pdf p. 8, A.2).
+      For SPD A, x^(j) minimises the A-norm of the error over x^(0) + K_j, K_j = span{r^(0), A r^(0), ..., A^(j-1) r^(0)} (Saad Prop. 5.2 p. 137, Lemma 6.28 p. 214).
+      ||x* - x_m||_A <= 2 ((sqrt(kappa) - 1) / (sqrt(kappa) + 1))^m ||x* - x_0||_A, kappa = lambda_max / lambda_min (Saad Thm 6.29 p. 214, eq. (6.128) p. 215). It bounds the A-norm of the ERROR, not eta_j, and the slide must not present it as a bound of eta_j.
+      Theory predicts termination after at most N steps, in floating point arithmetic this does not happen (Saad, bibliographic notes pp. 226-227). Not a numbered theorem, do not give it a number.
+      No preconditioner was used (user decision). Library scipy.sparse.linalg.cg with rtol, atol and maxiter passed from the program, the iteration count from a callback.
+      Do not claim in advance that CG is faster than Jacobi, Gauss-Seidel or LU. That is a measured result.
+  - Notation: bold \mathbf for matrices and vectors, iteration index j, (u, v) as the scalar product, the same symbols as slides 2 to 5.
+  - Slide 13, Equation type (docs/presentation-style.md 3.5): at most three displayed equations, a symbol legend of at most four lines in \footnotesize, at most three short bullets, a source line in \footnotesize. Title: CG liczy kolejne przybliżenia ze współczynników iloczynów skalarnych residuów. Bullets cover (1) SPD requirement and the minimisation property, (2) the convergence bound with the note that it concerns the error, not eta_j, (3) no preconditioner, SciPy cg with rtol, atol and maxiter of the program.
+  - Slide 14, Table type, \input{../../code/out/results/table_cg.tex}. Title: CG spełnił kryterium na każdej siatce po \resItersCgA{} do \resItersCgD{} iteracjach. Under it one \footnotesize block of at most two lines: Czasy w~sekundach, mediana jak w~tabeli B1, $s$ względem LU. SciPy \resVersionScipy{} (scipy.sparse.linalg.cg) bez preconditionera, rtol, atol i~limit jak dla Jacobiego, iteracje zlicza wywołanie zwrotne w~mierzonym czasie. Seria CG jest też na wykresie B1 (slajd 8).
+  - Slide 15, Chart type, D1_CG.pdf. One-line title: CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi. Two lines under the chart:
+      Zaleta. Dla $N = \resNMeshD$ czas był \resCgTimeVsJacD{} razy krótszy niż Jacobiego i~\resCgTimeVsGsD{} razy krótszy niż Gaussa-Seidla, a~iteracje wzrosły tylko \resRatioItersCgDA{} razy przy $N$ większym \resRatioNDA{} razy.
+      Ograniczenia. CG wymaga macierzy SPD i~nadal był wolniejszy od LU (przyspieszenie $s = \resSpeedupCgD$).
+  - Fit rules measured by the orchestrator: a 58 mm chart fits under a one-line title with two lines of text. The CG table fragment sets its own \tabcolsep.
+  - The titles and sentences are the orchestrator's text (decision logged). You may shorten a title only to fit and must report every change.
+Files to touch: slides/final/cg.tex only.
+Files NOT to touch: everything else.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 15 pages, footline n/15.
+  - [ ] Every formula on slide 13 matches the algorithm above symbol for symbol.
+  - [ ] Every number is a macro, a table fragment or a constant of the theory above (report any other digit).
+  - [ ] Every page rendered and looked at.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: slajdy 13 do 15. Tytuł slajdu 13 skrócony do jednej linii, oszacowanie zapisane z indeksem j. Zdania pod D1_CG najpierw w `\footnotesize`, potem na polecenie orkiestratora w `\normalsize` w krótszej wersji.
+- Evaluation: po poprawkach 0 ostrzeżeń, wzory zgodne z algorytmem 6.18, strony obejrzane. Commit `75e6887` i commit talii po karcie L4.
+- AI errors detected:
+
+- Finding: Card L3 of the orchestrator gave the slide 15 sentence as "$s = \resSpeedupCgD$". The macro holds a decimal comma, which math mode sets as punctuation with a space, so the slide read "s = 0, 308".
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 and 3.3 (decimal comma, Polish typography)
+  Detected by: the orchestrator's number check of 3.8 on `pdftotext` of the deck, which found "0, 308" as an unknown number.
+  Fix: `$s = \text{\resSpeedupCgD}$` on slide 15, and every macro with a decimal comma in math mode on slides 13 to 15 checked.
+
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · AI slides 16 to 22 and the provisional grade
+
+- Goal: slajdy 16 do 22 i tymczasowy `review.tex`.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L4, dosłownie</summary>
+
+```text
+## Task card: AI slides 16 to 22 and the provisional grade
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: ai-work.tex (slides 16 and 17), ai-errors.tex (slides 18 to 20), ai-review.tex (slides 21 and 22) and a provisional review.tex exist, and the deck has 22 pages.
+Requirements slice (with refs):
+  - zasady p. 4 sec. 5.2 and 5.3 (AI work, one prompt with result and evaluation, about three error slides) and p. 5 sec. 6.3 (reviewer definition and criteria, prompt or its key fragments, verbal and numeric grade 1-10, preferably on one slide). Slide types AI work, Prompt, AI error and AI review of docs/presentation-style.md 3.5.
+  - Every statement about the AI work is the orchestrator's text below (checked against docs/ai-log.md). Do not add claims. No number typed by hand on these slides except inside the verbatim quotes and the macros named here.
+  - Slide 16, AI work. Title: Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie. Bullets:
+      Narzędzie to Claude Code. Sesja główna (orkiestrator) deleguje pracę kartami zadań, sama uruchamia pełny pomiar i~polecenia sprawdzające i~zapisuje decyzje w~dzienniku.
+      Role coder i~code-reviewer pisały i~recenzowały kod, a~latex-assistant i~presentation-reviewer slajdy. Fragmenty briefu do docs/ przetłumaczył dodatkowy agent ogólnego przeznaczenia.
+      Pliki ról istniały przed startem sesji, więc role działały jako załadowane typy agentów i~ich listę narzędzi wymusza narzędzie. Recenzenci mają tylko odczyt plików, a~zakres katalogów jest umową w~instrukcji.
+      Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI w~osobnej sesji), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jedynym przystanku przed wysłaniem.
+  - Slide 17, Prompt, frame [fragile]. Title: Karta zadania kazała zmierzyć krok Gaussa-Seidla przed napisaniem reszty kodu. A Verbatim block with commandchars=\\\{\} and fontsize=\footnotesize holding exactly these 9 lines (a verbatim excerpt of card A in docs/ai-log.md, line breaks at spaces, cuts marked [...]):
+      ## Task card: Three basic solvers and their verification
+      Goal: solvers/lu.py, jacobi.py and gauss_seidel.py return correct SolverResult
+      objects, and study/verify_solvers.py proves it on a small FEM system. [...]
+      Acceptance checklist:
+        - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms.
+        [...]
+        - [ ] Their x match numpy.linalg.solve on A.toarray() within 1e-6 relative
+              (dense only in this script).
+        - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12.
+    Then two lines in \normalsize:
+      Wynik. Trzy solvery i~skrypt kontrolny. Pomiar kroku przed resztą kodu pokazał, że spsolve\_triangular jest wielokrotnie wolniejszy od jednorazowego splu, i~orkiestrator zmienił sposób liczenia kroku.
+      Ocena. Listę kontrolną sprawdziły polecenia orkiestratora, a~recenzent kodu znalazł błędne uzasadnienie kryterium stagnacji.
+  - Slides 18 to 20, AI error, one error per slide, a description list with the labels Co się stało, Jak to wykryto, Jak naprawiono, as in slides/preliminary/ai-errors.tex.
+      Slide 18. Title: Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce.
+        Co się stało. Program mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
+        Jak to wykryto. Wbudowana kontrola krzyżowa dwóch pomiarów LU wyszła poza dopuszczalny zakres w~dwóch pełnych przebiegach. Test w~świeżych procesach pokazał, że odwrócenie kolejności odwraca wynik.
+        Jak naprawiono. Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA.
+      Slide 19. Title: Generator makr wypisywał udane residuum tak, jakby było równe progowi $\varepsilon$.
+        Co się stało. Funkcja formatująca zaokrąglała mantysę bliską jedności i~wypisywała samą potęgę dziesięciu, więc udane biegi wyglądały na równe progowi.
+        Jak to wykryto. Recenzent kodu porównał makra w~basic.tex z~wartościami w~basic.json.
+        Jak naprawiono. Nowa funkcja obcina mantysę w~dół i~zawsze ją wypisuje. Cały pomiar powtórzono z~poprawionym kodem.
+      Slide 20. Title: Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara.
+        Co się stało. Wpisy dwóch etapów podawały szacunek upływu czasu jako fakt, o~około godzinę za późno.
+        Jak to wykryto. Polecenie uptime przed pełnym pomiarem pokazało wcześniejszą godzinę, a~git log podał czasy commitów.
+        Jak naprawiono. Oba wpisy podają teraz czasy commitów z~adnotacją o~poprawce, a~każda późniejsza godzina pochodzi z~polecenia date albo z~commita.
+  - Slide 21, AI review, frame [fragile]. Title: Recenzent AI ocenia talię według trzech źródeł kryteriów z~tym samym rdzeniem promptu w~każdej iteracji. Two bullets:
+      Agent presentation-reviewer (opus, effort high) czyta PDF, źródła .tex, strony PNG, wyniki poleceń sprawdzających, pliki wyników i~dziennik. Ma tylko narzędzia odczytu, więc nie zmienia plików i~nie uruchamia poleceń.
+      Kryteria pochodzą z~zasad zaliczenia, instrukcji projektu 2 i~przewodnika stylu. Drugi akapit promptu podaje tylko ścieżki plików i~numer iteracji.
+    Then a Verbatim block (\footnotesize) with this excerpt of the core block of the review prompt, cuts marked [...]:
+      Review slides/final/main.pdf and its .tex sources against three sources
+      of criteria. (1) materials/zasady_zaliczenia_projektu_v1.pdf, the mandatory
+      conditions and slide groups. (2) materials/Projekt_2.pdf, section 5 on
+      pages 3 and 4 with table 1 on page 2 (groups A to E), and section 6.1 with
+      table 3 on page 5 (the additional solver), [...] (3) docs/presentation-style.md,
+      assertion-evidence titles, text budget, palette, chart style, banned elements. [...]
+      End with a verbal grade and a score 1-10.
+  - Slide 22, AI review grade, frame [c] as in slides/preliminary/ai-review.tex. Title: Recenzent AI ocenił prezentację końcową na \resReviewScore{} / 10. Body: the verbal grade in Polish quotation marks „\resReviewVerbal” and below it in mnMuted \footnotesize: Przebieg iteracji: \resReviewHistory. No footnote.
+  - review.tex (provisional, iteration 1 has not run yet): \newcommand{\resReviewScore}{0}, \newcommand{\resReviewVerbal}{brak oceny, trwa pierwsza iteracja}, \newcommand{\resReviewHistory}{brak}. ai-review.tex starts with \input{review.tex}.
+Files to touch: slides/final/ai-work.tex, ai-errors.tex, ai-review.tex, review.tex (new).
+Files NOT to touch: everything else.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 22 pages, footline n/22.
+  - [ ] Both Verbatim blocks hold exactly the lines above, nothing after \end{Verbatim} on its line.
+  - [ ] Every page rendered and looked at.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: slajdy 16 do 22, talia ma 22 strony. Tymczasowa ocena „0 / 10” z tekstem „brak oceny, trwa pierwsza iteracja”.
+- Evaluation: po poprawkach `make clean && make` kod 0, 0 ostrzeżeń, 22 strony ze stopką n/22, czcionki osadzone, brak obrazów, kontrola liczb bez niewyjaśnionych wartości (zostały wykładniki we wzorach, kod kursu EE133A, wartości z makr ze znakiem minus i numery stron), oba bloki Verbatim dosłowne. Wszystkie strony obejrzane.
+- AI errors detected:
+
+- Finding: Card L4 of the orchestrator gave the slide 17 excerpt of card A with the title line followed directly by the Goal line. The logged card has the Role and Launch lines in between, so the quote hid a cut.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.8 (prompt quotes verbatim, every cut marked [...])
+  Detected by: the orchestrator's verbatim check of 3.8, which split the Verbatim block at [...] and did not find the first fragment in docs/ai-log.md.
+  Fix: "[...]" at the end of the first Verbatim line, the check now passes.
+
+- Finding: Card L4 of the orchestrator described the invented stage end times as "o około godzinę za późno", while the log shows differences of 58 and 90 minutes.
+  Severity: minor
+  Requirement: brief 3.7 (Overclaiming, statements must match the log)
+  Detected by: the orchestrator viewing page 20 against the log entry of the error.
+  Fix: "a obie godziny były za późne", without a number.
+
 - Slide candidate: -
