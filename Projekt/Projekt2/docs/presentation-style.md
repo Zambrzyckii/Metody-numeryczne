@@ -1,6 +1,6 @@
 # Presentation visual style
 
-> Literal extract of `PROJECT_BRIEF.md` v2.2, sections 3.1 to 3.5, 3.7 and 3.8. Section 3.6 (chart style) lives in `docs/requirements-charts.md`, and the heading below points there. Edit the brief first, then regenerate this file (brief 5.2).
+> Literal extract of `PROJECT_BRIEF.md` v2.3, sections 3.1 to 3.5, 3.7 and 3.8. Section 3.6 (chart style) lives in `docs/requirements-charts.md`, and the heading below points there. Edit the brief first, then regenerate this file (brief 5.2).
 
 ### 3.1 Principles
 
