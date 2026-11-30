@@ -1,9 +1,10 @@
 \begingroup\footnotesize
-\begin{tabular}{rrrrrrrlrrl}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrrrrlrrl@{}}
 \toprule
 & & \multicolumn{3}{c}{LU} & \multicolumn{3}{c}{Jacobi} & \multicolumn{3}{c}{Gauss-Seidel} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
-$N$ & nnz & $t_{\mathrm{setup}}$ [s] & $t_{\mathrm{solve}}$ [s] & $t_{\mathrm{total}}$ [s] & $t_{\mathrm{total}}$ [s] & $s$ & status & $t_{\mathrm{total}}$ [s] & $s$ & status \\
+$N$ & nnz & $t_{\mathrm{setup}}$ & $t_{\mathrm{solve}}$ & $t_{\mathrm{total}}$ & $t_{\mathrm{total}}$ & $s$ & status & $t_{\mathrm{total}}$ & $s$ & status \\
 \midrule
 529 & 3517 & 0,00113 & 0,0000426 & 0,00117 & 0,0453 & 0,0259 & converged & 0,0600 & 0,0195 & converged \\
 971 & 6543 & 0,00233 & 0,0000831 & 0,00241 & 0,106 & 0,0227 & converged & 0,158 & 0,0153 & converged \\

@@ -431,7 +431,8 @@ def _time_cell(run: dict) -> str:
 def _table(spec: str, header: list[str], rows: list[list[str]]) -> str:
     lines = [
         "\\begingroup\\footnotesize",
-        f"\\begin{{tabular}}{{{spec}}}",
+        "\\setlength{\\tabcolsep}{2.5pt}",
+        f"\\begin{{tabular}}{{@{{}}{spec}@{{}}}}",
         "\\toprule",
         *header,
         "\\midrule",
@@ -456,13 +457,13 @@ def table_b1(meshes: list[dict]) -> str:
             row += [_time_cell(run), format_optional(speedup(mesh, method)),
                     escape_latex(run["status"])]
         rows.append(row)
-    time = "$t_{\\mathrm{total}}$ [s]"
+    time = "$t_{\\mathrm{total}}$"
     header = [
         "& & \\multicolumn{3}{c}{LU} & \\multicolumn{3}{c}{Jacobi}"
         " & \\multicolumn{3}{c}{Gauss-Seidel} \\\\",
         "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}",
-        f"$N$ & nnz & $t_{{\\mathrm{{setup}}}}$ [s]"
-        f" & $t_{{\\mathrm{{solve}}}}$ [s] & {time} & {time} & $s$ & status"
+        f"$N$ & nnz & $t_{{\\mathrm{{setup}}}}$"
+        f" & $t_{{\\mathrm{{solve}}}}$ & {time} & {time} & $s$ & status"
         f" & {time} & $s$ & status \\\\",
     ]
     return _table("rrrrrrrlrrl", header, rows)
@@ -481,7 +482,7 @@ def table_cg(meshes: list[dict]) -> str:
             escape_latex(cg["status"]),
         ])
     header = [
-        "$N$ & nnz & iteracje & $t_{\\mathrm{total}}$ [s] & $s$"
+        "$N$ & nnz & iteracje & $t_{\\mathrm{total}}$ & $s$"
         " & $\\eta$ końcowe & status \\\\",
     ]
     return _table("rrrrrrl", header, rows)
@@ -570,12 +571,42 @@ def write_results(study: dict, results_dir: Path) -> list[Path]:
     for name, document in documents.items():
         paths.append(results_dir / f"{name}.json")
         paths[-1].write_text(dump_json(document), encoding="utf-8")
-    paths.append(results_dir / "basic.tex")
-    paths[-1].write_text(basic.as_tex(), encoding="utf-8")
-    paths.append(results_dir / "cg.tex")
-    paths[-1].write_text(cg.as_tex(), encoding="utf-8")
-    paths.append(results_dir / "table_b1.tex")
-    paths[-1].write_text(table_b1(meshes), encoding="utf-8")
-    paths.append(results_dir / "table_cg.tex")
-    paths[-1].write_text(table_cg(meshes), encoding="utf-8")
+    return paths + write_tex(study, results_dir)
+
+
+def write_tex(study: dict, results_dir: Path) -> list[Path]:
+    """Writes basic.tex, cg.tex, table_b1.tex and table_cg.tex only."""
+    results_dir.mkdir(parents=True, exist_ok=True)
+    basic, cg = build_macros(study)
+    meshes = study["meshes"]
+    files = {
+        "basic.tex": basic.as_tex(),
+        "cg.tex": cg.as_tex(),
+        "table_b1.tex": table_b1(meshes),
+        "table_cg.tex": table_cg(meshes),
+    }
+    paths = []
+    for name, text in files.items():
+        paths.append(results_dir / name)
+        paths[-1].write_text(text, encoding="utf-8")
     return paths
+
+
+def load_study(results_dir: Path) -> dict:
+    """Rebuilds the study data from basic.json and cg.json (--export-only)."""
+    basic = json.loads((results_dir / "basic.json").read_text("utf-8"))
+    cg = json.loads((results_dir / "cg.json").read_text("utf-8"))
+    meshes = []
+    for mesh, cg_mesh in zip(basic["meshes"], cg["meshes"]):
+        runs = mesh["runs"] | cg_mesh["runs"]
+        meshes.append(mesh | {"runs": {m: runs[m] for m in METHODS}})
+    history = basic["history"] | {
+        "runs": basic["history"]["runs"] | cg["history"]["runs"]
+    }
+    return {
+        "mode": basic["mode"],
+        "context": basic["context"],
+        "meshes": meshes,
+        "history": history,
+        "group_a": basic["group_a"],
+    }

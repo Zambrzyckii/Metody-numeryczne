@@ -36,7 +36,13 @@ from config import (  # noqa: E402
     STRUCTURE_OWN,
     STRUCTURE_START,
 )
-from export import METHODS, speedup, write_results  # noqa: E402
+from export import (  # noqa: E402
+    METHODS,
+    load_study,
+    speedup,
+    write_results,
+    write_tex,
+)
 from maps import make_maps  # noqa: E402
 from postprocessing.solution import solve_system  # noqa: E402
 from solvers import (  # noqa: E402
@@ -236,7 +242,17 @@ def main(argv: list[str] | None = None) -> int:
                         help="smallest mesh only, one repeat")
     parser.add_argument("--out", type=Path,
                         help="output directory, required with --quick")
+    parser.add_argument("--export-only", action="store_true",
+                        help="rewrite the .tex files from the JSON files in"
+                        " <out>/results, no measuring and no charts")
     args = parser.parse_args(argv)
+    if args.export_only:
+        if args.quick:
+            parser.error("--export-only cannot be combined with --quick")
+        results_dir = (args.out or OUT_DIR).resolve() / "results"
+        for path in write_tex(load_study(results_dir), results_dir):
+            print(f"wrote {path}")
+        return 0
     if args.quick and args.out is None:
         parser.error("--quick needs --out DIR, it never writes into out/")
     out_dir = (args.out or OUT_DIR).resolve()
