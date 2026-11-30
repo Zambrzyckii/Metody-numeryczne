@@ -1,6 +1,6 @@
 # Requirements: code (P2K)
 
-> Extract of `PROJECT_BRIEF.md` v2.1. Part 1 holds the requirement slices of sections 1.2, 1.3, 1.5 and 1.8.2 that concern the code, translated to English. Part 2 is section 4 (the code plan) verbatim. The lecturer's PDFs and the starter code win on conflict (brief 0). Edit the brief first, then regenerate this file (brief 5.2).
+> Extract of `PROJECT_BRIEF.md` v2.2. Part 1 holds the requirement slices of sections 1.2, 1.3, 1.5 and 1.8.2 that concern the code, translated to English. Part 2 is section 4 (the code plan) verbatim. The lecturer's PDFs and the starter code win on conflict (brief 0). Edit the brief first, then regenerate this file (brief 5.2).
 
 ## Part 1. Requirement slices
 
