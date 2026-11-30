@@ -12,13 +12,14 @@ from solvers import solve_lu, solve_jacobi, solve_gauss_seidel
 
 # 1. Odkomentuj jedno przypisanie. Własny wariant utwórz przez skopiowanie
 # pliku structures/*_start.py i zmianę PARAMETERS w kopii.
-structure_name = "mold_1_start"
+# structure_name = "mold_1_start"
 # structure_name = "cold_plate_1_start"
 # structure_name = "heatsink_1_start"
 # structure_name = "battery_1_start"
 # structure_name = "floor_1_start"
 # structure_name = "bridge_1_start"
 # structure_name = "my_mold"
+structure_name = "bridge_1_own"
 
 # 2. Uzupełnij wybraną funkcję w solvers. Na początku każda jest pusta.
 solver = solve_lu
@@ -31,7 +32,7 @@ save_solution_figure = 1
 electromagnetic_problem = 0
 solver_dtype = "float64"
 
-target_nodes = 500  # Orientacyjna wielkość siatki. Raport podaje rzeczywiste N.
+target_nodes = 1880  # Orientacyjna wielkość siatki. Raport podaje rzeczywiste N.
 # Tolerancje kryterium zakończenia: ||b - A @ x||₂ <= max(atol, rtol * ||b||₂).
 # Tak oceniamy wymaganą dokładność, a nie bezpośredni błąd rozwiązania.
 relative_tolerance = 1e-8
