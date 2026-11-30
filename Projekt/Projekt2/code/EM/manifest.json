@@ -1,0 +1,41 @@
+{
+  "manifest_version": 1,
+  "dataset_id": "001",
+  "file": "001/data4pro2.npz",
+  "original_project_path": "em_problems/001/data4pro2.npz",
+  "copy_method": "binary copy without conversion",
+  "original_sha256":
+  "ada7d9b4987e218cd66afb2ef9a06f38f1e603fda4e281946b416dc9eed88467",
+  "sha256": "ada7d9b4987e218cd66afb2ef9a06f38f1e603fda4e281946b416dc9eed88467",
+  "size_bytes": 25573188,
+  "format_version": 1,
+  "matrix_format": "csc",
+  "matrix_shape": [78780, 78780],
+  "matrix_dtype": "float64",
+  "stored_coefficients": 2919776,
+  "indices_dtype": "int32",
+  "indptr_dtype": "int32",
+  "rhs_shape": [78780],
+  "rhs_dtype": "float64",
+  "source_rhs_name": "br1",
+  "geometry_provided": false,
+  "physical_units_provided": false,
+  "field_component_name_provided": false,
+  "adapted_sources": [
+    {
+      "original_project_path": "em_problems/read_EM_data.py",
+      "original_sha256":
+      "8efdb98d4b5a0f0acc92c74251eabf5c0516b9af6869b6a1b3ea7e030783eebf"
+    },
+    {
+      "original_project_path": "em_problems/convert_mat_to_npz.py",
+      "original_sha256":
+      "9c121170ac7aff2e5fb62a5ca57d8534eaebd26f56734c54e7a3092a9ce9b643"
+    }
+  ],
+  "notes": [
+  "The original source directory is provenance only, not a runtime dependency.",
+    "No mesh, units or physical meaning of solution entries are provided.",
+    "No large MAT file or MATLAB solution was copied into this package."
+  ]
+}
