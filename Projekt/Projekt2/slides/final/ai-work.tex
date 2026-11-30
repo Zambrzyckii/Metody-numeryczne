@@ -1,11 +1,11 @@
-\begin{frame}[c]{Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie}
+\begin{frame}[c]{Orkiestrator z~czterema rolami pracował według kart zadań}
   \large
   \begin{cblock}
   \begin{itemize}
     \item Narzędzie to Claude Code. Orkiestrator deleguje pracę kartami zadań, sam uruchamia pomiar i~kontrole i~zapisuje decyzje.
-    \item Role coder i~code-reviewer pisały i~recenzowały kod, latex-assistant i~presentation-reviewer slajdy, a~agent ogólny przetłumaczył fragmenty briefu.
+    \item Role coder i~code-reviewer pisały i~recenzowały kod, latex-assistant i~presentation-reviewer slajdy, a~agent ogólny przetłumaczył fragmenty planu.
     \item Role były załadowanymi typami agentów, więc listę narzędzi wymusza narzędzie. Recenzenci tylko czytają pliki, a~zakres katalogów jest umową.
-    \item Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jednym przystanku.
+    \item Źródła prawdy to PDF-y prowadzącego, plan projektu, docs/ i~instrukcje agentów.
   \end{itemize}
   \end{cblock}
 \end{frame}
@@ -25,9 +25,9 @@ Acceptance checklist:
 \end{Verbatim}
   \vspace{3mm}
   \begin{center}
-    \normalsize
-    Wynik. Agent coder podał koszt kroku i~tańszą alternatywę, którą orkiestrator wybrał.
+    \small
+    Co się stało. Krok był szybszy niż próg z~karty, więc agent nie musiał się zatrzymywać i~napisał cały kod. W~raporcie podał też dużo szybszy sposób liczenia kroku.
 
-    Ocena. Krok kosztował mniej niż próg, więc agent nie przerwał pracy i~oddał pomiar razem z~całym kodem.
+    Ocena. Orkiestrator wybrał ten szybszy sposób, bo Gauss-Seidel był wtedy wielokrotnie wolniejszy od Jacobiego, choć robi mniej iteracji. Pokazał to pomiar z~promptu.
   \end{center}
 \end{frame}

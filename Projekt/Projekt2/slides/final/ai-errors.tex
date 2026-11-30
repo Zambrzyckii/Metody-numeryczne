@@ -1,21 +1,21 @@
-\begin{frame}[c]{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
+\begin{frame}[c]{Kod od AI mierzył LU zaraz po starcie programu, więc czas LU na najmniejszej siatce wyszedł za duży}
   \normalsize
   \begin{cblock}
   \begin{description}[Jak naprawiono]
-    \item[Co się stało] Kod agenta coder, napisany według planu pomiarów orkiestratora, mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
-    \item[Jak to wykryto] Program porównuje czas LU mierzony w~dwóch częściach z~czasem przez solve\_system. Stosunek wyszedł poza zakres dopuszczony przez tę kontrolę w~dwóch pełnych przebiegach, a~w~świeżych procesach odwrócenie kolejności odwróciło go w~dwóch z~trzech prób.
-    \item[Jak naprawiono] Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA. Pojedyncze pomiary LU nadal się rozrzucają.
+    \item[Co się stało] Pierwsze obliczenie w~świeżo uruchomionym programie trwa dłużej, bo program dopiero się rozkręca. Kod agenta, pisany według planu orkiestratora, mierzył LU jako pierwsze, więc LU wyglądało na wolniejsze, niż jest.
+    \item[Jak to wykryto] Program mierzy czas LU na dwa sposoby i~sprawdza, czy wyniki są podobne. Na najmniejszej siatce nie były. Po zamianie kolejności wolniejszy wychodził zwykle ten pomiar, który szedł pierwszy, więc winna była kolejność, a~nie LU.
+    \item[Jak naprawiono] Przed pomiarami program raz uruchamia każdą metodę na rozgrzewkę i~tego nie liczy. Cały pomiar powtórzono i~oba sposoby dają teraz prawie ten sam czas. Pojedyncze pomiary LU nadal trochę się wahają.
   \end{description}
   \end{cblock}
 \end{frame}
 
-\begin{frame}[c]{Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara}
+\begin{frame}[c]{Orkiestrator wpisał do dziennika godziny na oko, zamiast sprawdzić zegar}
   \large
   \begin{cblock}
   \begin{description}[Jak naprawiono]
-    \item[Co się stało] Wpisy dwóch etapów podawały szacunek upływu czasu jako fakt, a~obie godziny były za późne.
-    \item[Jak to wykryto] Polecenie uptime przed pełnym pomiarem pokazało wcześniejszą godzinę, a~git log podał czasy commitów.
-    \item[Jak naprawiono] Oba wpisy podają teraz czasy commitów z~adnotacją o~poprawce, a~każda późniejsza godzina pochodzi z~polecenia date albo z~commita.
+    \item[Co się stało] Przy dwóch etapach orkiestrator nie sprawdził zegara, tylko oszacował, o~której skończył. Obie godziny w~dzienniku były za późne.
+    \item[Jak to wykryto] Zegar komputera sprawdzony przed pomiarem pokazał wcześniejszą godzinę. Git zapisuje dokładny czas każdego commita i~potwierdził, że wpisy były błędne.
+    \item[Jak naprawiono] Oba wpisy mają teraz godziny z~gita i~dopisek o~poprawce. Każdą kolejną godzinę orkiestrator bierze z~zegara albo z~gita.
   \end{description}
   \end{cblock}
 \end{frame}
