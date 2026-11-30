@@ -361,7 +361,7 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 
 **Status**
 
-- Zaakceptowano. Kryteria wyjścia etapu 7 spełnione (4.8, 3.8 dla wykresów, APPROVE recenzenta, wyniki w commicie). Etap zakończony 2026-11-30 o 14:02 (czas commita `c16ac72`), przed kamieniem milowym 2026-12-01 14:00.
+- Zaakceptowano. Kryteria wyjścia etapu 7 spełnione (4.8, 3.8 dla wykresów, APPROVE recenzenta, wyniki w commicie). Etap zakończony 2026-11-30 o 14:01 (czas commita `c16ac72`), przed kamieniem milowym 2026-12-01 14:00.
 
 ---
 
