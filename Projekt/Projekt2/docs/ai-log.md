@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 5 zakończony (commit `89eeadb`). Etap 6 w toku, wybór struktury. Bramka solverów na prawdziwych przebiegach przeszła dla `bridge_1`, następny krok to karta B (wariant własny, mapy A1 i A2).
+Status: etapy 5 i 6 zakończone (struktura `bridge_1`, izolacja przed wieńcem 0,02 → 0,12 m, commit `e5ef97e`). Etap 7 w toku, karta C dla `coder` (CG, sterownik badania, wykresy, eksport makr).
 
 Dziennik ma dwie warstwy.
 
@@ -244,6 +244,73 @@ Narzędzie to Claude Code. Repozytorium `~/Metody-numeryczne`, katalog projektu 
 **Status**
 
 - Zaakceptowano. Kryteria wyjścia etapu 5 spełnione (4.8 dla trzech solverów, APPROVE recenzenta, różnice tylko w dozwolonych plikach). Etap zakończony 2026-11-30 około 14:20, przed kamieniem milowym T0 + 3 h.
+
+### Etap 6 · Wybór struktury, wariant własny, A1 i A2 (2026-11-30)
+
+**Polecenie**
+
+- Brief 6.2, etap 6. Probe sześciu struktur, jedna prosta zmiana parametru na rodzinę, twarda bramka solverów, decyzja, plik wariantu, cztery siatki, mapy A1 i A2, karta B. Limit czasu około 90 minut pracy.
+
+**Probe sześciu struktur (krok 1 i 2)**
+
+- Skrypt roboczy poza repo. Dla każdej rodziny wariant startowy i jedna zmiana parametru, te same warunki cieplne. Miary z `objective_metrics` po rozwiązaniu LU przy `target_nodes = 500`. Szacunek liczby iteracji Jacobiego z wartości własnych macierzy D^-1/2 A D^-1/2 (`eigsh`, λ_min metodą shift-invert przy σ = 0), ρ_J = max(|1 − λ_min|, |λ_max − 1|), iteracje około 18,42 / (−ln ρ_J) do spadku residuum o 10⁻⁸. To szacunek do wstępnej selekcji, a decyduje bramka na prawdziwych przebiegach.
+
+| Rodzina | Zmiana parametru | Miary start → własny | Szac. iteracji Jacobiego przy N ≈ 4000, start / własny |
+|---|---|---|---|
+| `bridge_1` | `beam_insulation_width` 0,02 → 0,12 m | strata 10,74 → 5,74 W/m, min. temp. wewnątrz 17,75 → 19,05 °C | 30 576 / 33 286 |
+| `floor_1` | `insulation_height` 0,01 → 0,05 m | strata w dół 6,08 → 1,94 W, moc w górę 9,03 → 9,92 W | 72 877 / 56 058 |
+| `battery_1` | `filler_conductivity` 0,2 → 1,0 W/(m K) | maks. temp. ogniwa 54,44 → 33,04 °C | 95 920 / 77 359 |
+| `mold_1` | dwa kanały bliżej grzanego brzegu | maks. temp. powierzchni 103,24 → 52,25 °C | 284 688 / 101 889 |
+| `cold_plate_1` | kanał pod pasmem grzania | śr. temp. pola 40,96 → 31,61 °C | 1 670 391 / 1 592 354 |
+| `heatsink_1` | 7 żeber po 2 mm zamiast 1 żebra 1 mm | opór 1,82 → 0,59 K/W | 16 673 467 / 4 948 117 |
+
+- Hipoteza z briefu (niska liczba Biota daje bardzo wolnego Jacobiego) potwierdziła się. `heatsink_1` i `cold_plate_1` są o rzędy wielkości poza limitem 50 000.
+
+**Bramka solverów (krok 3), prawdziwe przebiegi**
+
+- `solve_system` z naszymi solverami, rtol 10⁻⁸, atol 10⁻¹², limit 50 000, na czterech siatkach.
+- `bridge_1`, wariant startowy. N = 516, 1012, 1826, 4029. Jacobi 3271, 6422, 11 857 i 26 788 iteracji, Gauss-Seidel 1647, 3232, 5968 i 13 481. Wszystkie `converged` z `residual_passed`.
+- `bridge_1`, wariant własny. N = 529, 971, 2056, 3997. Jacobi 3736, 6882, 14 565 i 28 010 iteracji (1,04 s na największej siatce), Gauss-Seidel 1881, 3464, 7329 i 14 096 (1,98 s). Wszystkie `converged` z `residual_passed`. Największa siatka wykorzystuje 56% limitu.
+- `floor_1`, wariant startowy, N = 3990. Jacobi kończy się `max_iter` po 50 000 iteracjach z η = 3,16·10⁻⁸, więc rodzina nie przechodzi bramki. Wariant własny (N = 3826) przechodzi (Jacobi 40 243 iteracje).
+- Potwierdzenie na największej siatce (krok 5) jest zawarte w przebiegu powyżej, bo bramkę liczono od razu na czterech docelowych siatkach.
+
+**Decyzja (krok 4)**
+
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: którą strukturę i jaką zmianę geometrii wybrać do grupy A i całego badania.
+  Opcje: sześć rodzin z tabeli powyżej. Bramkę przeszła tylko `bridge_1`. `floor_1` odpadła na wariancie startowym, pozostałe są szacunkowo daleko poza limitem.
+  Wybór i powód: `bridge_1`, wariant własny z izolacją przed wieńcem pogrubioną z 0,02 m do 0,12 m, czyli tak grubą jak na reszcie ściany. Zmiana jest wyraźna w polu temperatury i w obu miarach rodziny (strata ciepła niemal o połowę mniejsza, cieplejsza powierzchnia wewnętrzna), opisuje się jednym parametrem i przechodzi bramkę na obu wariantach i wszystkich siatkach.
+  Źródło: `Projekt_2.pdf` s. 3 („Porównanie dwóch wariantów”), s. 11 (B.6), brief 6.2 (etap 6, kryteria 1 do 4).
+
+**Siatki (krok 5)**
+
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: jakie `target_nodes` dają rzeczywiste N blisko 500, 1000, 2000 i 4000.
+  Opcje: przeszukanie wartości `target_nodes` w okolicy każdego celu.
+  Wybór i powód: 525, 960, 1880 i 3800, czyli N = 529, 971, 2056 i 3997 (proporcje 1 : 1,84 : 3,89 : 7,56). Dla `target_nodes` od 440 do 530 najbliższe 500 było N = 529 albo 530, więc najmniejsza siatka jest trochę większa od orientacyjnej.
+  Źródło: `Projekt_2.pdf` s. 3, p. 5.1, brief 4.4.
+
+**A1 i A2 (krok 6)**
+
+- Mapy liczone na siatce `target_nodes = 1880` (decyzja orkiestratora z czytelności, N około 2000). Wariant startowy ma tam N = 1826, a własny N = 2056, bo geometrie się różnią.
+- Wyniki `python study/maps.py`. Strata ciepła na metr 10,6671 → 5,7351 W/m (−4,9320 W/m, −46,24%). Minimalna temperatura powierzchni wewnętrznej 17,7590 → 19,0483 °C (+1,2893 °C). Wspólne granice skali −0,0018104 i 19,3593 °C. Dolna granica jest odrobinę poniżej 0 °C temperatury zewnętrznej, co jest zwykłym niedoszacowaniem MES elementów liniowych. Granic się nie przycina, bo reguła wymaga min i max obu pól.
+- Rysunek `A1_A2.pdf` ma 100 × 64 mm (dziedzina jest wysoka i wąska, 0,36 × 1,0 m, więc 144 mm dodawało tylko puste miejsce), czcionki TeX Gyre Heros osadzone (Type 3), `pdfimages -list` pusty. Orkiestrator obejrzał render 110 dpi.
+- Kontrola krzyżowa. Skrypt roboczy wywołał `save_result` startera z `temperature_limits = (−0,0018104, 19,3593)` dla obu wariantów. Oba `temperature.pdf` pokazują ten sam obraz co `A1_A2.pdf`.
+- Decyzja orkiestratora, zatwierdzona przez autora na przystanku przed wysłaniem.
+  Pytanie: czy do kontroli krzyżowej map zmieniać `temperature_limits` w `simulate.py`.
+  Opcje: wpisać granice do `simulate.py` i uruchomić program dwa razy, wywołać `save_result` startera ze skryptu roboczego.
+  Wybór i powód: skrypt roboczy poza repo. `simulate.py` zostaje z `temperature_limits = None`, a kontrola używa tej samej funkcji rysującej startera.
+  Źródło: brief 6.2 (etap 6, krok 6), 4.1.
+
+**Karta B (krok 7)**
+
+- Karta B dla `coder` (sonnet / high), recenzja `code-reviewer` (opus / high) z werdyktem APPROVE. Jedno ustalenie minor (słownik map bez względnego residuum LU) i nit o rozmiarze krzyżyka przeniesione do karty C. Szczegóły w warstwie 2.
+- `python simulate.py` z wariantem własnym kończy się kodem 0, N = 2056, nnz = 14 018, LU `converged`, kontrola residuum OK.
+- Commit `e5ef97e` („Add Projekt 2 own structure variant”).
+
+**Status**
+
+- Zaakceptowano. Kryteria wyjścia etapu 6 spełnione, decyzje zapisane. Etap zakończony 2026-11-30 około 15:00, przed kamieniem milowym T0 + 5 h.
 
 ---
 
@@ -1580,4 +1647,79 @@ Report format: what was done · files changed · what was NOT done and why · op
 - Result: komentarz stagnacji podaje warunek dla bloku (ρ > 1 − 10⁻⁶), nowy test `check_slow_convergence` na Laplasjanie 1D (n = 220, ρ = 0,999899) kończy się `max_iter` dla obu metod. `report_smallest_mesh` sprawdza sukces każdej metody. Docstring rozkładu podaje czynniki L D⁻¹ i D. Komentarz rozbieżności podaje zapasy dla float64 i float32. Skrypt wypisuje czas jednego kroku Gaussa-Seidla (0,019 ms przy N = 514).
 - Evaluation: weryfikacja orkiestratora po karcie A3. Kod wyjścia 0 z `code/` i z innego katalogu, 35 linii PASS.
 - AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · coder · Own bridge variant, study systems and maps A1 A2
+
+- Goal: wariant własny `structures/bridge_1_own.py`, systemy badania na czterech siatkach i rysunek `A1_A2.pdf` z miarami obu wariantów.
+- Launch: rola załadowana, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania B, dosłownie</summary>
+
+```text
+## Task card: Own bridge variant, study systems and maps A1 A2
+Role: coder (read .claude/agents/coder.md first)
+Launch: sonnet / high
+Goal: the own variant structures/bridge_1_own.py exists, study/system.py builds the start and own systems on the four study meshes, and study/maps.py draws A1_A2.pdf and returns the thermal measures of both variants.
+Requirements slice (with refs):
+  - Group A: maps A1 (start) and A2 (own) with one shared colour scale, geometry change and intended effect, thermal measures of both variants and the gain, same thermal conditions (Projekt_2.pdf p. 2 table 1, p. 3 "Porównanie dwóch wariantów", p. 4 sec. 5.2).
+  - Own variant: copy of structures/bridge_1_start.py with exactly one change, "beam_insulation_width": 0.12 (start 0.02). Every other parameter, including all conductivities, coefficients and temperatures, stays equal (starter README "Własna struktura").
+  - Measures: postprocessing.analysis.objective_metrics(system, x) for bridge_1 gives heat_loss_per_length [W/m, lower is better] and min_inside_surface_temperature [°C, higher is better]. Gain = own minus start for both, plus the relative change of the heat loss in percent.
+  - Maps: docs/requirements-charts.md Part 1 (3.6), "A1 and A2" and "Format" and "Font" bullets. Shared limits = min and max of system.restore(x) over BOTH solutions. viridis, one colour bar "Temperatura [°C]", axes in mm, equal aspect, vector PDF without rasterized artists (no imshow, use tripcolor or tricontourf with rasterized=False and check with pdfimages). The domain is tall and narrow (0.36 m x 1.0 m), so place the two maps side by side with the colour bar on the right, inside at most 144 x 64 mm. Panel titles "A1 · wariant startowy" and "A2 · wariant własny".
+  - Fonts and sizes from study/style.py (new, minimal now, extended later): TeX Gyre Heros loaded with matplotlib.font_manager.fontManager.addfont from /usr/share/texmf-dist/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf (and bold) if the file exists, silent fallback otherwise. Tick labels 8 pt, axis labels 9 pt, titles 9 pt bold. Put the palette of docs/presentation-style.md 3.2 and the method roles table there too, as constants, for later charts.
+  - study/config.py: add STRUCTURE_START = "bridge_1_start", STRUCTURE_OWN = "bridge_1_own", MESH_TARGETS = (525, 960, 1880, 3800) for meshes A to D, MAP_TARGET = 1880, OUT_DIR = CODE_ROOT / "out".
+  - study/system.py: build_system(structure_name, target_nodes) returns the LinearSystem plus N and nnz, using make_structure, generate_mesh, assemble exactly as simulate.py does.
+  - study/maps.py: one function that solves both variants with solvers.solve_lu through postprocessing.solution.solve_system (rtol, atol from config), checks successful, computes the measures, draws the figure to a given path and returns a plain dict of all numbers (N of both, limits, both measures, gains). A small `if __name__ == "__main__":` that writes the figure to a path given on the command line and prints the dict as JSON, for the orchestrator's check only. No macro or .tex writing yet (export comes in a later card).
+  - simulate.py: set structure_name = "bridge_1_own" (add it as the active line, keep the commented alternatives), keep solver = solve_lu, target_nodes = 1880. Change nothing else.
+Files to touch: structures/bridge_1_own.py (new), simulate.py (the two assignments only), study/config.py, study/system.py, study/maps.py (new), study/style.py (new).
+Files NOT to touch: solvers/, fem/, postprocessing/, EM/, any other structures/ file, every README, anything outside code/.
+Acceptance checklist:
+  - [ ] diff of structures/bridge_1_own.py against bridge_1_start.py shows one changed value.
+  - [ ] python simulate.py exits 0 with the own variant.
+  - [ ] python study/maps.py <tmp>/A1_A2.pdf writes the figure and prints the measures of both variants.
+  - [ ] pdfinfo page size at most 144 x 64 mm, pdffonts all embedded, pdfimages -list empty.
+  - [ ] Both maps use the same limits, equal to min and max over both restored fields.
+  - [ ] No other starter file changed (git diff --stat against the baseline).
+Report format: what was done · files changed · what was NOT done and why · open questions
+Venv interpreter: /home/bob/Metody-numeryczne/Projekt/pro2_env/bin/python (installed, do not install anything).
+```
+
+</details>
+
+- Result: `bridge_1_own.py` z jedną zmienioną wartością, `simulate.py` z wariantem własnym i `target_nodes = 1880`, nowe `study/maps.py` i `study/style.py`, stałe w `study/config.py`. `study/system.py` bez zmian, bo już spełniał kartę. Liczby w rejestrze, etap 6.
+- Evaluation: lista kontrolna spełniona. Agent sam zgłosił odstępstwa (rysunek 100 × 64 mm, czcionki Type 3, `tripcolor` zamiast `tricontourf`) z uzasadnieniem. Karta mówiła „keep target_nodes = 1880”, a starter miał 500. Agent zmienił wartość zgodnie z intencją karty i zgłosił nieścisłość.
+- AI errors detected: none w kodzie. Nieścisłe sformułowanie karty orkiestratora („keep” zamiast „set”) bez skutków.
+- Slide candidate: -
+
+### 2026-11-30 · code-reviewer · Review of card B
+
+- Goal: niezależna recenzja wariantu własnego, map i stylu względem kart, `docs/requirements-charts.md` i `docs/presentation-style.md` 3.2.
+- Launch: rola załadowana, opus / high. Recenzent dostał kartę, pliki, oryginał `simulate.py`, wynik `maps.py`, rysunek i render PNG, wyniki `pdfinfo`, `pdffonts`, `pdfimages`, bez opinii orkiestratora.
+- Prompt / brief: prompt wskazywał plik karty B, kontrakty z `docs/`, strony `Projekt_2.pdf`, pliki do recenzji, dowody z uruchomień i polecenie „Review against the checklist of your role file and the card. Report findings in the required format, then the verdict.”
+- Result: werdykt APPROVE, jedno ustalenie minor i dwa nit.
+- AI errors detected:
+
+- Finding: The result dict of `solve_variant` returns only the absolute `residual_norm` (/home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/maps.py:57-63), so the A1 and A2 LU solves carry no relative residual eta and no `residual_passed` for the later export.
+  Severity: minor
+  Requirement: Projekt_2.pdf p. 3, formula (2) and "Końcową względną normę residuum oblicz ... dla każdej metody, także LU". docs/requirements-code.md 4.4 "Final residual"
+  Detected by: Reading maps.py:57-63 against `CheckedSolution` in postprocessing/solution.py:21-35
+  Suggested fix: Add `checked.relative_residual` and `checked.residual_passed` to the returned dict next to `residual_norm`.
+
+- Finding: style.py defines the failed-run cross but gives it no size (/home/bob/Metody-numeryczne/Projekt/Projekt2/code/study/style.py:31-38), although the roles table says the cross is larger than the success marker.
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.2, roles table row "Failed run". docs/requirements-charts.md 3.6 "Failed runs everywhere"
+  Detected by: Comparing METHOD_STYLES, FAILED_MARKER and MARKER_SIZE with the 3.2 table
+  Suggested fix: Add a `FAILED_MARKER_SIZE` constant greater than `MARKER_SIZE` (5.5) so later charts take it from one place.
+
+- Finding: `temperature_limits = None` is still set in simulate.py (/home/bob/Metody-numeryczne/Projekt/Projekt2/code/simulate.py:44), so the starter's temperature.pdf cannot yet serve as the cross-check of A1_A2.pdf with the same limits. This is an open item for the orchestrator and not a coder defect, because the card forbade the change and brief 4.1 still permits it.
+  Severity: nit
+  Requirement: docs/requirements-charts.md 3.6 "A1 and A2" (cross-check sentence). docs/requirements-code.md 4.1 table row simulate.py
+  Detected by: Reading simulate.py against the starter copy and the 3.6 bullet
+  Suggested fix: Decide in a later card whether the cross-check uses simulate.py with the shared limits taken from the program output, or a separate study call, and log the choice.
+
+Verdict: APPROVE. All card acceptance criteria and the 3.6 map rules are met, and the remaining items are one minor data gap and two nits that do not affect the A1_A2 figure or the measures.
+
+- Rozstrzygnięcie: ustalenie minor i pierwszy nit przeniesione do karty C. Drugi nit rozstrzygnięty decyzją orkiestratora (kontrola krzyżowa skryptem roboczym, rejestr etapu 6).
 - Slide candidate: -
