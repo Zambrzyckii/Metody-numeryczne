@@ -1,4 +1,4 @@
-"""Independent check of the LU, Jacobi and Gauss-Seidel solvers (brief 4.8).
+"""Independent check of LU, Jacobi, Gauss-Seidel and CG (brief 4.8).
 
 Run from any directory. The exit code is 0 when every check passes.
 The dense reference (numpy.linalg.solve on A.toarray()) is used only here.
@@ -15,7 +15,12 @@ from scipy import sparse  # noqa: E402
 
 from config import ATOL, MAXITER, RTOL  # noqa: E402
 from postprocessing.solution import solve_system  # noqa: E402
-from solvers import solve_gauss_seidel, solve_jacobi, solve_lu  # noqa: E402
+from solvers import (  # noqa: E402
+    solve_cg,
+    solve_gauss_seidel,
+    solve_jacobi,
+    solve_lu,
+)
 from solvers.gauss_seidel import _factorize_lower  # noqa: E402
 from system import BuiltSystem, build_system  # noqa: E402
 
@@ -29,6 +34,7 @@ METHODS = {
     "LU": solve_lu,
     "Jacobi": solve_jacobi,
     "Gauss-Seidel": solve_gauss_seidel,
+    "CG": solve_cg,
 }
 failures: list[str] = []
 
@@ -283,6 +289,35 @@ def check_statuses(A: sparse.csr_matrix, b: np.ndarray) -> None:
         )
 
 
+def check_cg(A: sparse.csr_matrix, b: np.ndarray) -> None:
+    """CG edge cases of the wrapper, installed SciPy 1.18.1 (brief 1.8.2)."""
+    limit = solve_cg(A, b, maxiter=0)
+    check(
+        "CG: maxiter = 0 is max_iter, not converged",
+        limit.status == "max_iter" and limit.iterations == 0,
+        f"status={limit.status}",
+    )
+    zero = solve_cg(A, np.zeros_like(b), record_history=True)
+    check(
+        "CG: b = 0 converged at iteration 0 with history [(0, 0)]",
+        zero.status == "converged"
+        and zero.iterations == 0
+        and zero.history == [(0, 0.0)],
+    )
+    exact = np.linalg.solve(A.toarray(), b)
+    warm = solve_cg(A, b, rtol=RTOL, atol=ATOL, maxiter=MAXITER, x0=exact)
+    check(
+        "CG: x0 already within the threshold gives iterations 0",
+        warm.status == "converged" and warm.iterations == 0,
+        f"iterations={warm.iterations}",
+    )
+    capped = solve_cg(A, b, rtol=RTOL, atol=ATOL, maxiter=2)
+    check(
+        "CG: limit counted by the callback equals maxiter",
+        capped.status == "max_iter" and capped.iterations == 2,
+    )
+
+
 def print_sweep_time(built: BuiltSystem) -> None:
     """Measured time of one Gauss-Seidel sweep, setup excluded."""
     A, b = built.system.A, built.system.b
@@ -352,6 +387,7 @@ def main() -> int:
     check_against_dense(A, b)
     check_update_formulas(A, b)
     check_lower_factor(A, b)
+    check_cg(A, b)
     check_history_and_inputs(A, b)
     check_statuses(A, b)
     check_slow_convergence()
