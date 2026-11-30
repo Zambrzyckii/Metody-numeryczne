@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 9 w toku. Iteracja 1 recenzji dała 7 / 10, poprawki w commicie `4f6f7e8`, talia ma 24 slajdy. Następna jest iteracja 2.
+Status: etap 9 w toku. Iteracja 2 recenzji dała 8 / 10, brief podniesiony do 2.3 (`e12dce1`), poprawki w commicie `837b2ed`, talia ma 24 slajdy. Następna jest iteracja 3, ostatnia.
 
 Dziennik ma dwie warstwy.
 
@@ -2628,3 +2628,239 @@ Report format: what changed · compile status (clean, or warnings with the list)
 
 - Slide candidate: -
 
+### 2026-11-30 · presentation-reviewer · Review iteration 2
+
+- Goal: recenzja talii końcowej (24 slajdy) po poprawkach iteracji 1, według trzech źródeł kryteriów.
+- Launch: rola załadowana (`presentation-reviewer`, narzędzia Read, Glob, Grep), nowy agent, opus / high. Recenzent dostał PDF, źródła, strony PNG, wykresy PNG, log kompilacji, wyniki `pdffonts`, `pdfimages`, `pdfinfo`, pliki wyników i dziennik, bez opinii orkiestratora.
+- Prompt / brief (pełny prompt, dosłownie):
+
+<details>
+<summary>Prompt recenzji, iteracja 2</summary>
+
+```text
+Review slides/final/main.pdf and its .tex sources against three sources
+of criteria. (1) materials/zasady_zaliczenia_projektu_v1.pdf, the mandatory
+conditions and slide groups. (2) materials/Projekt_2.pdf, section 5 on
+pages 3 and 4 with table 1 on page 2 (groups A to E), and section 6.1 with
+table 3 on page 5 (the additional solver), and section 4 on page 3 for the
+introduction. (3) docs/presentation-style.md, assertion-evidence titles,
+text budget, palette, chart style, banned elements. Report findings with
+severity and a suggested fix. End with a verbal grade and a score 1-10.
+
+Iteration 2 of 3. Files: the compiled PDF slides/final/main.pdf (24 pages) and its sources slides/final/main.tex, Makefile, intro.tex, results.tex, cg.tex, ai-work.tex, ai-errors.tex, ai-review.tex, review.tex and slides/common/mnstyle.sty. The rendered pages at 80 dpi are /home/bob/.claude/jobs/792809a1/tmp/review2/pages/p-01.png to p-24.png, and the charts at 110 dpi are in /home/bob/.claude/jobs/792809a1/tmp/review2/charts/. The compile log of the final pass is /home/bob/.claude/jobs/792809a1/tmp/review2/compile.log, the outputs of pdffonts, pdfimages and pdfinfo for the deck are /home/bob/.claude/jobs/792809a1/tmp/review2/pdffonts.txt, /home/bob/.claude/jobs/792809a1/tmp/review2/pdfimages.txt and /home/bob/.claude/jobs/792809a1/tmp/review2/pdfinfo.txt, and the fonts and images of each chart PDF are in /home/bob/.claude/jobs/792809a1/tmp/review2/charts_fonts_images.txt. The result files the slides read are in code/out/results/ (basic.json, basic.tex, cg.json, cg.tex, table_b1.tex, table_cg.tex), and the AI work is logged in docs/ai-log.md. Slide 24 shows the grade of iteration 1. Judge the layout of that slide, not its values.
+```
+
+</details>
+
+- Result: ocena **8 / 10**, bez ustaleń blocker, 1 major, 8 minor, 6 nit. Ocena słowna i liczba wpisane do `review.tex` bez zmian (brak znaków specjalnych LaTeX-a do ucieczki).
+- Ustalenia recenzenta, dosłownie:
+
+- Finding: The conclusions report how the results scale with N only as ratios and never name the property of the methods that causes the scaling.
+  Severity: major
+  Requirement: materials/zasady_zaliczenia_projektu_v1.pdf p. 4, sec. 5.2 ("Należy wyjaśniać, dlaczego uzyskano dany wynik", observation, then the feature of the algorithm, then the conclusion), materials/Projekt_2.pdf p. 4, sec. 5.6 ("wyjaśnij ... jak zmieniały się wyniki wraz ze wzrostem N"), p. 5, table 3 row 4
+  Detected by: Slide 13 bullet 3 and slide 17 bullet 2 give iterations ×7,50 and ×7,49, times ×24,1 and ×32,3, LU ×11,1 and CG iterations ×2,96 against N ×7,56. No slide connects these ratios to ρ(G) from slides 4 and 5 or to the √κ in the CG bound on slide 14. docs/requirements-presentation.md 1.8 also has no sourced statement on how ρ(G) or κ grows with N.
+  Suggested fix: Add a sourced statement to brief 1.8 first, then add one clause on slide 13 linking the growth in iterations to ρ(G) approaching 1, and one on slide 17 saying CG's slower growth is consistent with the √κ in the slide 14 bound.
+
+- Finding: The prompt quote on slide 23 ends without a cut mark, although the prompt continues with a second paragraph.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.7 (verbatim quote with cuts marked [...]), 3.8 (prompt quotes verbatim)
+  Detected by: On slide 23 the Verbatim block ends at "End with a verbal grade and a score 1-10." In /home/bob/.claude/jobs/792809a1/tmp/review2/prompt.txt, and in the iteration 1 prompt at docs/ai-log.md:2388-2397, the "Iteration N of 3. Files: ..." paragraph follows. The bullet describes that paragraph, but the quote itself does not mark the cut.
+  Suggested fix: Append " [...]" to the last Verbatim line so the block does not grow taller.
+
+- Finding: Slide 20 blames the cold-start timing error on the coder alone, but the log assigns it to the coder and the orchestrator.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.7 (Overclaiming, AI claims must match docs/ai-log.md), zasady p. 4, sec. 5.3
+  Detected by: Slide 20, "Co się stało" says "Kod agenta coder mierzył rozkład LU jako pierwszy". The entry header at /home/bob/Metody-numeryczne/Projekt/Projekt2/docs/ai-log.md:2127 reads "coder i orkiestrator". Line 2130 says the coder followed the measurement plan of brief 4.3 and 4.4, which the orchestrator prepared. My own iteration 1 suggestion caused this wording.
+  Suggested fix: Write "Kod agenta coder, napisany według planu pomiarów orkiestratora, mierzył rozkład LU jako pierwszy w świeżym procesie".
+
+- Finding: The "Ocena" line on slide 19 does not evaluate the quoted prompt and does not say which justification the code reviewer found wrong.
+  Severity: minor
+  Requirement: zasady p. 4, sec. 5.2 ("ciekawe prompty i rezultaty ich wykonania"), docs/presentation-style.md 3.5 (Prompt type, result and evaluation)
+  Detected by: Slide 19 says "recenzent kodu znalazł błąd w uzasadnieniu", which reads as an error in the step choice. The log (ai-log.md:1687) shows it was the comment justifying the stagnation criterion. Per ai-log.md:1636 the coder delivered the sweep time together with all three solvers in one report, and the 2 ms stop never fired, so "FIRST ... before writing the rest" did not cause a pause. The slide does not say this.
+  Suggested fix: Rewrite the line, without numbers, along the lines of "Ocena. Agent oddał pomiar razem z całym kodem, bo próg zatrzymania nie zadziałał, a recenzent kodu znalazł błędne uzasadnienie kryterium stagnacji."
+
+- Finding: Slide 13 explains why Gauss-Seidel is slower with a mechanism that no number in the deck supports.
+  Severity: minor
+  Requirement: materials/Projekt_2.pdf p. 4, sec. 5.6 ("Każdy wniosek poprzyj konkretnym wynikiem"), zasady p. 4, sec. 5.2 ("na jakich danych opiera się wyjaśnienie")
+  Detected by: Slide 13 bullet 2 says "bo jego krok jest podstawieniem trójkątnym". The deck shows no time per iteration. From the shown values, one Gauss-Seidel iteration costs about 3,5 times one Jacobi iteration (1,94 s over 14 096 against 1,09 s over 28 010), but that figure is never printed.
+  Suggested fix: Export a time-per-iteration macro from basic.json with the existing --export-only path, after a coder card and code review. Cite it as "krok Gaussa-Seidla był N razy droższy" and keep the triangular solve as the stated reason.
+
+- Finding: The slide 9 title says both speed-ups fell to 0,00669, but only Gauss-Seidel's did.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 (assertion-evidence, the title must match the evidence)
+  Detected by: Slide 9 reads "Przyspieszenie obu metod iteracyjnych względem LU było mniejsze od 1 i spadło do 0,00669". In /home/bob/Metody-numeryczne/Projekt/Projekt2/code/out/results/table_b1.tex, Jacobi bottoms out at 0,0119.
+  Suggested fix: Retitle it "... mniejsze od 1 i spadło do \resSpeedupJacD{} (Jacobi) i \resSpeedupGsD{} (Gauss-Seidel)", or name only Gauss-Seidel.
+
+- Finding: Several result slides exceed the text budget for their slide type.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 (text budget, no paragraphs), 3.5 (Chart at most two short sentences, Table at most two short sentences or one conditions line)
+  Detected by: The right column on slide 7 is a four-sentence paragraph. Slide 6 has three sentences in two bullets under its table. The conditions block on slide 15 renders on three lines, although the iteration 1 resolution at ai-log.md:2541 says it was cut to two. The block on slide 9 takes two lines.
+  Suggested fix: Cut slide 7 to two sentences (orientation, and the shared scale with both N values), drop "Zmiany liczono z wartości przed zaokrągleniem" from slide 6 or fold it into the table header, and shorten the slide 15 block to "Warunki jak w tabeli B1, SciPy \resVersionScipy{} cg bez preconditionera".
+
+- Finding: The review part is two slides, and slide 23 carries two messages (the reviewer definition and the key observation of iteration 1) on top of a 7-line quote.
+  Severity: minor
+  Requirement: zasady p. 5, sec. 6.3 (about four review slides recommended), p. 4, sec. 6.1 (key observation of the review), docs/presentation-style.md 3.1 (one message per slide)
+  Detected by: Slide 23 has three bullets plus the Verbatim block, and its last line sits about one line above the footline. Slide 24 holds only the grade.
+  Suggested fix: Move bullet 3 of slide 23 to slide 24 as one line between the verbal grade and the iteration line. That keeps 24 slides and leaves slide 23 with one message.
+
+- Finding: The conclusions give "LU times depend on measurement order" as a limitation without a number, although the raw data to quantify it is already stored.
+  Severity: minor
+  Requirement: materials/Projekt_2.pdf p. 4, sec. 5.6 (each conclusion backed by a result shown in the deck, limits of the comparison)
+  Detected by: Slide 13 bullet 4. basic.json stores the per-repeat "times", "setup_times" and "solve_times" for each mesh (lines 390-412 for mesh D). The iteration 1 rejection reason ("program nie liczy") therefore applies only to the macro, not to the data. --export-only already regenerates the .tex files without a new measurement.
+  Suggested fix: Export a min-max spread macro for LU on mesh A, or at least point the bullet to the measured ratio \resSplitRatioLuA on slide 20.
+
+- Finding: Slide 7 describes the white notch in A1 as the thin insulation itself, but it is the part of the insulation that is missing.
+  Severity: nit
+  Requirement: materials/Projekt_2.pdf p. 4, sec. 5.2 ("Opisz zmianę geometrii")
+  Detected by: In /home/bob/.claude/jobs/792809a1/tmp/review2/charts/A1_A2-1.png the notch is about 100 mm wide on the exterior side, which matches 0,12 minus 0,02 m from slide 6. The 0,02 m layer is the coloured strip at the bottom of the notch.
+  Suggested fix: Write "Białe wcięcie w A1 to brakująca część izolacji przed wieńcem."
+
+- Finding: The comparative in the slide 8 title has no reference ("rosły szybciej" than what), and "najszybsze" and "szybciej" use the same root in two senses.
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.1 (full-sentence claim)
+  Detected by: Slide 8 title. Only the sentence under the chart supplies the comparison with LU.
+  Suggested fix: "LU było najszybsze, a czasy Jacobiego i Gaussa-Seidla rosły z N szybciej niż czas LU", kept to one line.
+
+- Finding: The bottom margin is tight on slides 11, 12, 16 and 23, and on slide 16 the caption sits right under the x-axis label.
+  Severity: nit
+  Requirement: zasady p. 5, sec. 6.1 (margins, overlaps at full screen)
+  Detected by: In p-11, p-12, p-16 and p-23 the last text line ends within about one line of the n/24 footline. Slide 16 uses \nointerlineskip after the chart. The log has 0 Overfull, Underfull and Warning lines (Grep count on compile.log), so nothing is clipped.
+  Suggested fix: Shorten the slide 16 caption to one line and remove \nointerlineskip.
+
+- Finding: The slide 14 source line does not cite the minimization property and puts pages 196 and 199-200 next to Theorem 6.29, which is on p. 214.
+  Severity: nit
+  Requirement: docs/presentation-style.md 3.7 (Unsourced content, references as in 1.8), docs/requirements-presentation.md lines 174-175
+  Detected by: Slide 14 footer "Saad, algorytm 6.18, s. 196 i 199-200, tw. 6.29 (6.128)".
+  Suggested fix: Write "Saad, s. 196, algorytm 6.18 (s. 199-200), lemat 6.28 i tw. 6.29 (s. 214-215)".
+
+- Finding: The chart cosmetics from iteration 1 remain (DejaVu math glyphs in C1, D1 and D1_CG, the Jacobi "j = 28 010" label far from its marker, the file identifier with an underscore in the D1_CG title).
+  Severity: nit
+  Requirement: docs/requirements-charts.md 3.6 (Font, consistent labels)
+  Detected by: /home/bob/.claude/jobs/792809a1/tmp/review2/charts_fonts_images.txt and the D1 and D1_CG renders. The orchestrator rejected these in iteration 1, and I note them only for completeness.
+  Suggested fix: None this round.
+
+- Finding: At 24 slides for 8 minutes the deck sits at the brief's cap, which works only with a talk plan that skims about ten slides.
+  Severity: nit
+  Requirement: zasady p. 4, sec. 6.1, docs/presentation-style.md 3.1 (Length)
+  Detected by: There are four theory slides (2 to 5), a CG theory slide (14) and three error slides (20 to 22).
+  Suggested fix: Mark slides 2, 3, 9, 10, 14, 15 and 20 to 22 as brief in the talk plan, and centre the talk on 8, 11, 12, 13, 17, 19 and 23.
+
+Checked without finding.
+- Mandatory elements: PDF built by pdflatex from the Makefile, n/24 on every page, 453,5 × 255,1 pt (16:9), intro 2-5, AI errors 20-22, AI review 23-24.
+- Build output: the final-pass log has 0 Overfull, Underfull or Warning lines, every font is embedded and pdfimages lists no images.
+- Coverage: table 1 groups A to E (slides 6-13) and the four rows of table 3 (slides 8, 14-17) are all present.
+- Theory: the LU, Jacobi, Gauss-Seidel and CG formulas and their convergence conditions are correct and not overclaimed.
+- Numbers on the mesh D spot-check match basic.json and cg.json. These are Jacobi 28 010 iterations, 1,093 s and η 9,996e-9, Gauss-Seidel 14 096 iterations and 1,940 s, LU 0,01297 s (the setup and solve medians added), and CG 665 iterations, 0,0421 s and s 0,308.
+- Failed runs: none, so the cross-marker and "nie dotyczy" rules apply to nothing, and the status columns show converged.
+- Prompt quote on slide 19 is verbatim with every cut marked.
+- Read-only claim on slides 18 and 23 is confirmed by my own tool set (Read, Glob, Grep only).
+- Slide 24: the layout is fine (title with N / 10, quoted verbal grade, muted iteration line).
+
+- Verbal grade: Talia spełnia wszystkie warunki obowiązkowe, pokrywa grupy od A do E i cztery wymagania ścieżki CG, a liczby na slajdach zgadzają się z plikami wyników. Poprawki po pierwszej iteracji dodały końcowe normy residuum i zawęziły tytuły, ale wnioski podają wpływ N samymi liczbami, bez cechy metod, która go wyjaśnia. Cytat promptu recenzji nie oznacza ostatniego cięcia, slajd o błędzie pomiaru pomija udział orkiestratora, a kilka slajdów przekracza budżet tekstu.
+- Score: 8 / 10. Three of the four iteration 1 majors are fixed and everything required is present and correct, but the N scaling is not explained by any property of the methods, and several AI-slide and text-budget minors remain.
+- Top 3 improvements, ordered by impact
+  1. Explain the N scaling. Add a sourced statement to brief 1.8, then link the growth in Jacobi and Gauss-Seidel iterations to ρ(G) on slide 13, and CG's ×2,96 to the √κ bound of slide 14 on slide 17.
+  2. Back every result claim with a printed number. Fix the slide 9 title, add a time-per-iteration macro for the Gauss-Seidel mechanism on slide 13, and quantify or cross-reference the LU timing limitation.
+  3. Make the AI slides match the log. Name the orchestrator's share on slide 20, rewrite the slide 19 "Ocena" line, add the trailing [...] on slide 23, and move the key observation from slide 23 to slide 24.
+
+- Rozstrzygnięcia (brief 2.3 w commicie `e12dce1`, karta L6 w commicie `837b2ed`):
+  - Major, wpływ N bez cechy metod. Przyjęte. Brief podniesiony do 2.3, akapit w 1.8 z czynnikiem zbieżności ρ(G) (Saad, p. 4.2.1, s. 116) i zależnością oszacowania CG od √κ (s. 215), obie strony sprawdzone poleceniem `pdftotext` na PDF-ie wskazanym w briefie. Slajd 13 łączy wzrost iteracji z ρ(G) bliższym 1, slajd 17 mówi, że wolniejszy wzrost iteracji CG jest zgodny z oszacowaniem zależnym od √κ. Program nie liczy ρ(G) ani κ, a powrót do etapu 7 brief 6.2 dopuszcza tylko dla błędnej liczby albo niespełnionego wymagania kodu, więc slajdy podają wniosek bez nowej liczby.
+  - Minor, brak cięcia na końcu cytatu promptu recenzji. Przyjęte, ostatnia linia kończy się „[...]”.
+  - Minor, slajd 20 przypisuje błąd samemu agentowi coder. Przyjęte, brzmienie recenzenta z planem pomiarów orkiestratora.
+  - Minor, linia „Ocena” na slajdzie 19. Przyjęte. Dziennik (karta A) potwierdza, że krok kosztował 0,62 ms, poniżej progu z karty, więc agent oddał pomiar w jednym raporcie z kodem. Linia mówi też, które uzasadnienie było błędne.
+  - Minor, mechanizm wolniejszego Gaussa-Seidla bez liczby. Przyjęte częściowo. Slajd wyprowadza droższą iterację z dwóch pokazanych stosunków (mniej iteracji, dłuższy czas) i podaje przyczynę (splu trójkąta dolnego). Osobne makro czasu na iterację odrzucone, powód „brief 2.3, liczby tylko z programu”, bo program tej wielkości nie liczy.
+  - Minor, tytuł slajdu 9. Przyjęte, tytuł podaje oba przyspieszenia z makr.
+  - Minor, budżet tekstu. Przyjęte. Slajdy 6 i 7 mają po dwa zdania, slajdy 9 i 15 po dwa krótkie zdania warunków (wariant „two short sentences” z 3.5). Slajd 9 nie mieści się w jednej linii, bo brief 4.4 i 4.6 każą podać na nim powtórzenia, wersje, limit i progi. Slajd 15 zachowuje zdanie o wywołaniu zwrotnym w mierzonym czasie, którego wymaga brief 4.6.
+  - Minor, dwa komunikaty na slajdzie 23. Przyjęte, najważniejsza obserwacja przeniesiona na slajd 24, talia dalej ma 24 slajdy.
+  - Minor, ograniczenie czasów LU bez liczby. Przyjęte w drugim wariancie recenzenta, punkt odsyła do slajdu 20 z mierzonym stosunkiem. Makro rozrzutu odrzucone, powód „brief 2.3, liczby tylko z programu”, bo program rozrzutu nie liczy.
+  - Nit, białe wcięcie na A1. Przyjęte, sprawdzone w `code/structures/bridge_1_start.py` (izolacja 0,12 m, przed wieńcem 0,02 m).
+  - Nit, porównanie w tytule slajdu 8. Przyjęte.
+  - Nit, dolny margines i podpis slajdu 16. Przyjęte dla slajdu 16 (bez `\nointerlineskip`) i 23 (przez przeniesienie punktu). Slajdy 11 i 12 bez zmian, bo nic nie jest ucięte, a log ma 0 ostrzeżeń.
+  - Nit, linia źródła na slajdzie 14. Przyjęte, strony zgodne z briefem 1.8.1.
+  - Nit, kosmetyka wykresów. Odrzucone jak w iteracji 1, wykresy są zamrożone z przebiegiem 3.
+  - Nit, objętość talii. Uwzględnione w planie wystąpienia (slajdy skrótowe).
+- AI errors detected:
+
+- Finding: The orchestrator's card B set the slide 9 title "Przyspieszenie obu metod iteracyjnych względem LU było mniejsze od 1 i spadło do \resSpeedupGsD{}", which states the Gauss-Seidel minimum as if it held for both methods.
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.1 (assertion-evidence, the title must match the evidence)
+  Detected by: presentation-reviewer, iteration 2, comparing the title with `code/out/results/table_b1.tex`.
+  Fix: card L6, the title names both speed-ups from macros.
+
+- Finding: The orchestrator's card L5 adopted the reviewer's iteration 1 wording for slide 20, "Kod agenta coder mierzył rozkład LU jako pierwszy", without checking it against the log entry headed "coder i orkiestrator".
+  Severity: minor
+  Requirement: docs/presentation-style.md 3.7 (AI claims must match docs/ai-log.md)
+  Detected by: presentation-reviewer, iteration 2, comparing slide 20 with the log entry.
+  Fix: card L6, the slide names the orchestrator's measurement plan.
+
+- Finding: The iteration 1 resolution in this log said the slide 15 conditions were cut to two lines, but the rendered page showed three. The orchestrator wrote the resolution from the card, not from the page.
+  Severity: minor
+  Requirement: brief 5.3 (the log states facts), docs/presentation-style.md 3.5 (text budget)
+  Detected by: presentation-reviewer, iteration 2, comparing p-15 with the log.
+  Fix: card L6 shortens the block, and the orchestrator checks the line count on the rendered page before logging it.
+
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Fixes after review iteration 2
+
+- Goal: poprawki przyjętych ustaleń iteracji 2, talia dalej ma 24 slajdy.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L6, dosłownie</summary>
+
+```text
+## Task card: Fixes after review iteration 2
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: the accepted findings of review iteration 2 are fixed, the deck still has 24 slides and builds clean.
+Requirements slice (with refs):
+  - The reviewer's findings are in /home/bob/.claude/jobs/792809a1/tmp/review2/findings.md. Fix only the items below. The texts are the orchestrator's (decision logged), keep wording and macros, shorten only to fit and report every change. No number typed by hand. Macros with a decimal comma never go inside math mode without \text{...}.
+  - review.tex was rewritten by the orchestrator with the iteration 2 grade (longer verbal grade). Do not edit it, but check slide 24 with it.
+  - results.tex
+      Slide 6. Replace the two bullets under the table by exactly two short sentences (no itemize needed, plain lines are fine):
+        Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), w~której zmieniono tylko grubość izolacji przed wieńcem, by osłabić mostek cieplny.
+        Miary liczy program startowy (objective\_metrics), a~zmiany liczono z~wartości przed zaokrągleniem.
+      Slide 7 (A1_A2). Right column, exactly two sentences:
+        Wnętrze jest po lewej, zewnątrz po prawej, a~białe wcięcie w~A1 to brakująca część izolacji przed wieńcem.
+        Wspólna skala kolorów, $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
+      Slide 8 (B1). Title: LU było najszybsze, a~czasy Jacobiego i~Gaussa-Seidla rosły z~$N$ szybciej niż czas LU. If it breaks to a third line, drop "czas" before LU.
+      Slide 9 (table B1). Title: Przyspieszenie względem LU było mniejsze od 1 i~spadło do \resSpeedupJacD{} (Jacobi) i~\resSpeedupGsD{} (Gauss-Seidel).
+        Conditions block, two short sentences, nothing else:
+        Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po rozgrzewce, bez zapisu historii. $\varepsilon = \text{\resRtol}$, atol $= \text{\resAtol}$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy.
+        (The phrase about Gauss-Seidel through splu moves to slide 13.)
+      Conclusions slide (13). Keep title and bullets 1. Replace bullets 2, 3 and 4 by:
+        Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, a~trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), więc jego iteracja była droższa. Jego krok to podstawienie trójkątne przez splu trójkąta dolnego, co dotyczy tej implementacji.
+        Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, a~czasy jeszcze bardziej (slajd 8). Błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G})$ na iterację (Saad, s.~116), więc na gęstszej siatce $\rho(\mathbf{G})$ było bliższe 1.
+        Ograniczenia. LU kończy z~$\eta$ o~kilka rzędów mniejszym (slajd 10). Czasy LU rzędu milisekund są wrażliwe na kolejność pomiaru (slajd 20), a~wyniki pochodzą z~jednej maszyny, z~mediany \resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń i~dla $N \le \resNMeshD$.
+        If the slide overflows, shorten bullet 1 first (keep the three times), never the ρ(G) sentence.
+  - cg.tex
+      Slide 14. Source line exactly: Źródło: Saad, s.~196, algorytm 6.18 (s.~199-200), lemat 6.28 i~tw.~6.29 (s.~214-215). Projekt\_2.pdf, dodatek A.2.
+      Slide 15 (table CG). Conditions block, two short sentences: Warunki jak w~tabeli B1, $s$ względem LU. SciPy cg bez preconditionera, iteracje zlicza wywołanie zwrotne w~mierzonym czasie. (The callback clause is required by brief 4.6, keep it.)
+      Slide 16 (D1_CG). Remove \nointerlineskip. One caption line: Oś iteracji jest logarytmiczna, a~residuum CG nie maleje monotonicznie, ale najszybciej schodzi do progu. If it does not fit one line, use two lines, but keep a normal gap under the chart.
+      Slide 17. Bullet 2 becomes: Przy $N$ większym \resRatioNDA{} razy iteracje CG wzrosły \resRatioItersCgDA{} razy, a~Jacobiego \resRatioItersJacDA{} razy. Wolniejszy wzrost jest zgodny z~oszacowaniem ze slajdu 14, które zależy od $\sqrt{\kappa}$, a~nie od $\kappa$.
+  - ai-work.tex, slide 19. Replace the two lines under the Verbatim block by:
+        Wynik. Agent coder podał koszt kroku i~tańszą alternatywę, którą orkiestrator wybrał.
+        Ocena. Krok kosztował mniej niż próg, więc agent nie przerwał pracy i~oddał pomiar razem z~całym kodem. Recenzent kodu znalazł błędne uzasadnienie kryterium stagnacji.
+  - ai-errors.tex, slide 20. "Co się stało" becomes: Kod agenta coder, napisany według planu pomiarów orkiestratora, mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
+  - ai-review.tex
+      Slide 23. Remove bullet 3 (the key observation). Change the last Verbatim line to exactly: End with a verbal grade and a score 1-10. [...]
+      Slide 24. Between the quoted verbal grade and the muted history line add one line (normal colour, \footnotesize or \small as fits): Najważniejsza obserwacja iteracji 1. Talia nie pokazywała końcowego $\eta$ LU, Jacobiego i~Gaussa-Seidla na każdej siatce, więc dodano slajd 10.
+        Check the bottom margin of slide 24 with the new, longer verbal grade.
+Files to touch: slides/final/results.tex, cg.tex, ai-work.tex, ai-errors.tex, ai-review.tex.
+Files NOT to touch: review.tex, main.tex, intro.tex, slides/common/, code/, docs/.
+Acceptance checklist:
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 24 pages with the footline n/24.
+  - [ ] Slide 23 Verbatim block ends with "End with a verbal grade and a score 1-10. [...]", nothing after \end{Verbatim} on its line.
+  - [ ] Every page rendered and looked at, with special care for 6, 7, 9, 13, 15, 16, 17, 23 and 24 (no clipped text, visible gap above the footline).
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: zmiany na slajdach 6, 7, 9, 13, 14, 15, 16, 17, 19, 20, 23 i 24 według karty. Agent zgłosił trzy odstępstwa, wszystkie dla zmieszczenia tekstu. Tytuł slajdu 8 z karty łamał się na dwie linie i przepełniał stronę o 11 pt, więc agent użył „Czasy Jacobiego i Gaussa-Seidla rosły szybciej niż czas LU”. Na slajdzie 14 definicje q i κ przeszły z punktu z oszacowaniem do legendy, a z legendy wypadło „pętla trwa do spełnienia kryterium”. Na slajdzie 24 obserwacja ma rozmiar `\footnotesize`.
+- Evaluation: orkiestrator przyjął odstępstwa. Tytuł slajdu 8 ma już punkt odniesienia porównania, o co prosiło ustalenie nit, a to, że LU było najszybsze, niesie tytuł slajdu wniosków. `make clean && make` kod 0, 0 ostrzeżeń, 24 strony 16:9 ze stopką n / 24, czcionki osadzone, brak obrazów, kontrola liczb bez liczby spoza źródeł (43 tokeny to stopki, numery stron źródeł, wykładniki, makra ze znakiem minus, liczby z cytowanego promptu i ocena z makra), kontrola cytatów przechodzi, wszystkie 24 strony obejrzane. Warunki na slajdach 9 i 15 mają po dwie linie na stronie. Commit `837b2ed`.
+- AI errors detected: none.
+- Slide candidate: -
