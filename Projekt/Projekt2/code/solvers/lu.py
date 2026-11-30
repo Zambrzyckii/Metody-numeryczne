@@ -2,6 +2,7 @@
 
 import numpy as np
 from scipy.sparse import sparray, spmatrix
+from scipy.sparse.linalg import splu
 
 from .common import SolverResult
 
@@ -23,4 +24,12 @@ def solve_lu(
     ani historii. Wspólne parametry wywołania opisano w README.md.
     Końcowe residuum i czas wywołania sprawdza kod uruchamiający.
     """
-    raise NotImplementedError("Uzupełnij funkcję solve_lu w solvers/lu.py.")
+    # splu sorts and sums the indices of its input in place, so it gets a
+    # CSC copy. The library defaults are kept (SuperLU, COLAMD ordering).
+    try:
+        x = splu(A.tocsc(copy=True)).solve(b).astype(b.dtype, copy=False)
+    except RuntimeError:
+        return SolverResult(x=np.zeros_like(b), status="breakdown")
+    if not np.all(np.isfinite(x)):
+        return SolverResult(x=np.zeros_like(b), status="breakdown")
+    return SolverResult(x=x, status="converged")
