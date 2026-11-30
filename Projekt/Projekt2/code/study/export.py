@@ -593,7 +593,10 @@ def write_tex(study: dict, results_dir: Path) -> list[Path]:
 
 
 def load_study(results_dir: Path) -> dict:
-    """Rebuilds the study data from basic.json and cg.json (--export-only)."""
+    """Rebuilds the study data from basic.json and cg.json.
+
+    Used by --export-only and --charts-only.
+    """
     basic = json.loads((results_dir / "basic.json").read_text("utf-8"))
     cg = json.loads((results_dir / "cg.json").read_text("utf-8"))
     meshes = []

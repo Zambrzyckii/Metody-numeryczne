@@ -2,6 +2,8 @@
 
 python study/run_study.py writes the whole study into out/.
 python study/run_study.py --quick --out DIR runs the smallest mesh only.
+python study/run_study.py --charts-only redraws the four study charts from
+out/results without measuring.
 """
 
 from __future__ import annotations
@@ -245,7 +247,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--export-only", action="store_true",
                         help="rewrite the .tex files from the JSON files in"
                         " <out>/results, no measuring and no charts")
+    parser.add_argument("--charts-only", action="store_true",
+                        help="redraw B1, C1, D1 and D1_CG from the JSON files"
+                        " in <out>/results, no measuring, no .tex or .json"
+                        " files and no A1_A2.pdf")
     args = parser.parse_args(argv)
+    if args.charts_only:
+        if args.quick or args.export_only:
+            parser.error("--charts-only cannot be combined with --quick"
+                         " or --export-only")
+        out_dir = (args.out or OUT_DIR).resolve()
+        study = load_study(out_dir / "results")
+        # basic.json keeps b_norm per mesh only, history is the largest mesh.
+        study["history"]["b_norm"] = study["meshes"][-1]["b_norm"]
+        for path in make_charts(study, out_dir / "charts"):
+            print(f"wrote {path}")
+        return 0
     if args.export_only:
         if args.quick:
             parser.error("--export-only cannot be combined with --quick")

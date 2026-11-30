@@ -198,7 +198,7 @@ def chart_b1(study: dict, path: Path) -> Path:
     set_n_axis(axis, ns, any_failed)
     axis.set_ylim(min(every_time) / 2.5, max(every_time) * 2.5)
     axis.set_ylabel("Czas całkowity [s]", fontsize=LABEL_SIZE)
-    axis.set_title("B1 · czas rozwiązania w funkcji N (skala log-log)")
+    axis.set_title("B1", loc="left")
     handles = [method_handle(method) for method in METHODS]
     if any_failed:
         handles.append(failed_handle("bieg przerwany, czas do przerwania"))
@@ -247,23 +247,34 @@ def chart_c1(study: dict, path: Path) -> Path:
     )
     set_n_axis(axis, ns, any_failed)
     axis.set_ylabel("Liczba iteracji [iter.]", fontsize=LABEL_SIZE)
-    scale = "log-log" if log_scale else "liniowa"
-    axis.set_title(f"C1 · liczba iteracji w funkcji N (skala {scale})")
-    axis.text(
-        0.02, 0.97,
-        f"$\\mathrm{{rtol}}={sci_math(context['rtol'])}$, "
-        f"$\\mathrm{{atol}}={sci_math(context['atol'])}$\n"
-        "próg $\\max(\\mathrm{atol},\\ \\mathrm{rtol}\\,\\|b\\|_2)$, "
-        f"limit {plain_int(limit)}",
-        transform=axis.transAxes, ha="left", va="top",
-        fontsize=ANNOTATION_SIZE,
-        bbox={"boxstyle": "square,pad=0.3", "facecolor": "white",
-              "edgecolor": MN_GRID, "linewidth": 0.8},
+    axis.set_title("C1", loc="left")
+    # The effective threshold is rtol * ||b||_2 on every mesh when this holds,
+    # so the legend title can name rtol alone (docs 3.6, v2.6).
+    rtol_rules = all(
+        context["rtol"] * mesh["b_norm"] >= context["atol"] for mesh in meshes
     )
+    legend_options = {}
+    if rtol_rules:
+        legend_options = {
+            "title": f"kryterium $\\eta_j \\leq {sci_math(context['rtol'])}$",
+            "title_fontsize": ANNOTATION_SIZE,
+        }
+    else:
+        axis.text(
+            0.02, 0.97,
+            f"$\\mathrm{{rtol}}={sci_math(context['rtol'])}$, "
+            f"$\\mathrm{{atol}}={sci_math(context['atol'])}$\n"
+            "próg $\\max(\\mathrm{atol},\\ \\mathrm{rtol}\\,\\|b\\|_2)$, "
+            f"limit {plain_int(limit)}",
+            transform=axis.transAxes, ha="left", va="top",
+            fontsize=ANNOTATION_SIZE,
+            bbox={"boxstyle": "square,pad=0.3", "facecolor": "white",
+                  "edgecolor": MN_GRID, "linewidth": 0.8},
+        )
     handles = [method_handle(m) for m in ("Jacobi", "Gauss-Seidel")]
     if any_failed:
         handles.append(failed_handle("bieg przerwany, iteracje do przerwania"))
-    axis.legend(handles=handles, loc="lower right")
+    axis.legend(handles=handles, loc="lower right", **legend_options)
     return save(figure, path)
 
 
@@ -345,17 +356,13 @@ def chart_d1(study: dict, path: Path) -> Path:
     methods = ("Jacobi", "Gauss-Seidel")
     counts = [history["runs"][m]["iterations"] for m in methods]
     stacked = max(counts) / max(min(counts), 1) > STACKED_RATIO
-    title = (
-        f"D1 · względne residuum $\\eta_j$ w funkcji iteracji,"
-        f" N = {history['n']}"
-    )
     if not stacked:
         figure, axis = new_figure(SINGLE_HEIGHT_MM)
         draw_curves(axis, history, methods)
         axis.set_xlim(0, max(counts) * 1.04)
         use_integer_ticks(axis.xaxis)
         axis.set_xlabel("Numer iteracji $j$ [iter.]", fontsize=LABEL_SIZE)
-        axis.set_title(title)
+        axis.set_title("D1", loc="left")
         d1_legend(axis, history, methods)
         return save(figure, path)
     figure, (top, bottom) = new_figure(STACKED_HEIGHT_MM, rows=2)
@@ -363,7 +370,7 @@ def chart_d1(study: dict, path: Path) -> Path:
         draw_curves(axis, history, methods)
         axis.set_xlim(0, limit * 1.04)
         use_integer_ticks(axis.xaxis)
-    top.set_title(title)
+    top.set_title("D1", loc="left")
     top.set_ylabel("")
     bottom.set_xlabel("Numer iteracji $j$ [iter.]", fontsize=LABEL_SIZE)
     figure.supylabel("Residuum względne $\\eta_j$ [1]", fontsize=LABEL_SIZE)
@@ -389,16 +396,10 @@ def chart_d1_cg(study: dict, path: Path) -> Path:
         axis.set_xscale("log")
         set_log_ticks(axis, "x", subs=(1.0,), integers=True)
         axis.set_xlim(1, max(counts.values()) * 2.2)
-        scale = "oś iteracji logarytmiczna"
     else:
         axis.set_xlim(0, max(counts.values()) * 1.04)
         use_integer_ticks(axis.xaxis)
-        scale = "oś iteracji liniowa"
     axis.set_xlabel("Numer iteracji $j$ [iter.]", fontsize=LABEL_SIZE)
-    axis.set_title(
-        f"D1_CG · CG, Jacobi, Gauss-Seidel, N = {history['n']},"
-        f" {scale}"
-    )
     d1_legend(axis, history, methods, loc="lower left", ncols=2)
     return save(figure, path)
 

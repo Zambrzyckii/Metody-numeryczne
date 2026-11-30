@@ -23,6 +23,7 @@ Wszystkie polecenia działają z katalogu z tym plikiem, a ścieżki wyników li
 |---|---|
 | `python study/run_study.py` | całe badanie, czyli cztery siatki wariantu własnego, cztery metody, przebiegi z historią residuum, mapy A1 i A2, wszystkie wykresy i pliki wyników w `out/` |
 | `python study/run_study.py --quick --out KATALOG` | szybka kontrola na najmniejszej siatce z jednym powtórzeniem, z przebiegami z historią, mapami i wykresami, zapis do `KATALOG`. Nie zmienia `out/` |
+| `python study/run_study.py --charts-only` | ponownie rysuje B1, C1, D1 i D1_CG z `out/results/basic.json` i `cg.json`, bez pomiarów, zapis do `out/charts/` (albo `KATALOG/charts/` z `--out KATALOG`). Nie zmienia `A1_A2.pdf` ani plików wyników |
 | `python study/verify_solvers.py` | niezależna kontrola solverów na małym układzie (około 130 niewiadomych) z porównaniem z rozwiązaniem gęstym, kontrolą wzorów składowych i statusów zakończenia |
 | `python simulate.py` | jedno uruchomienie programu prowadzącego z wariantem własnym `bridge_1_own` i metodą LU, wynik w `results/` |
 
