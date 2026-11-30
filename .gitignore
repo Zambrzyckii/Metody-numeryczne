@@ -10,3 +10,6 @@ __pycache__/
 *.vrb
 *.asv
 *.mat
+/Projekt/pro2_env/
+/Projekt/Projekt2/code/results/
+/Projekt/Projekt2/code/EM/001/data4pro2.npz
