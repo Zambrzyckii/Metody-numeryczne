@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na siódmym przystanku. Talia ma 21 slajdów w prostym języku. Recenzja iteracji 4 dała 6 / 10, a autor zdecydował, że jej uwag nie wprowadzamy i slajd 21 zostaje z oceną 9 / 10 z iteracji 3. Oba ZIP-y zbudowane i przetestowane, czekam na „tak” autora.
+Status: etap 10 zakończony. Oba ZIP-y oddane do zadania P2K 2026-11-30 o 19:16, kopie pobrane z eNauczania są bajtowo identyczne z lokalnymi.
 
 Dziennik ma dwie warstwy.
 
@@ -761,7 +761,18 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Siódmy przystanek o 19:05 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Siódmy przystanek o 19:05 (polecenie `date`). Nic nie zostało wysłane.
+- Zgoda autora na wysyłkę, dosłownie: „Dobrze to zrób upload aktualnej wersji na enauczanie”. Orkiestrator przyjął to jako wyraźną zgodę z brief 0.1 i 6.3.
+
+**Wysyłka**
+
+- Przed wysyłką o 19:15 (polecenie `date`) SHA-256 obu plików w `~/Downloads/MN-Projekt2/` zgodne z przetestowanymi wersjami.
+- Jedno wywołanie `save_assignment_submission(course_id=8051, assignment_id=27574, oba ZIP-y, confirm=true)`. Wynik `saved: true`, `status: submitted`, `submitted: 2026-11-30T19:16+01:00`, `can_submit: false`, `grading_status: notgraded`.
+- `get_assignment_status(27574)` po wysyłce pokazuje te same dane i w `my_files` oba pliki. `zambrzycki_projekt2_kod.zip` ma 26 236 235 B, `zambrzycki_projekt2_koncowa.zip` ma 542 079 B, oba `application/zip`, czyli rozmiary zgodne z lokalnymi.
+- Zawartość ZIP-a ze slajdami (20 plików): `slides/final/main.pdf`, `Makefile`, osiem plików `.tex` z `review.tex`, `slides/common/mnstyle.sty`, pięć wykresów z `code/out/charts/` i cztery fragmenty `.tex` z `code/out/results/`. SHA-256 `1091bb898e010389fbf74edeef54e58b94f598b14de8476693025760bc3094cd`.
+- Zawartość ZIP-a z kodem (63 pliki): `simulate.py`, `README.md`, `requirements.txt`, `uruchomienie.md`, `zrodla.md`, katalogi `EM/` z plikiem `EM/001/data4pro2.npz`, `fem/`, `postprocessing/`, `solvers/`, `structures/`, `study/`, `out/charts/` i `out/results/`, bez venv i `__pycache__`. SHA-256 `06b957cca9a3d2c21d2b3d263a5245b5b7994dbe97b50a38adce82bbd529069f`.
+- Pobranie z powrotem. `download_file` zapisał oba pliki do `~/enauczanie-mcp/downloads/mninf/381126/` (katalog wybiera narzędzie). SHA-256 obu kopii równe lokalnym, a `cmp` potwierdza bajtową zgodność (19:16:27, polecenie `date`).
+- Termin ZIP-ów to 2026-12-02 10:15 (cel wewnętrzny 10:00), wysyłka nastąpiła 2026-11-30 o 19:16. Wystąpienie P5 2026-12-02, 11:15 do 13:00, grupa `pro_gr3a`. Plan wystąpienia leży w `~/Downloads/MN-Projekt2/plan_wystapienia.md`.
 
 ---
 
