@@ -1,6 +1,6 @@
 # Requirements: charts, maps and tables (P2K)
 
-> Part 1 is section 3.6 of `PROJECT_BRIEF.md` v2.4 verbatim. Part 2 lists the chart, map and table requirements of `Projekt_2.pdf` pp. 2-5 and `zasady` p. 5, translated to English. The method colours, line styles and markers are in section 3.2 of `docs/presentation-style.md`. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2).
+> Part 1 is section 3.6 of `PROJECT_BRIEF.md` v2.5 verbatim. Part 2 lists the chart, map and table requirements of `Projekt_2.pdf` pp. 2-5 and `zasady` p. 5, translated to English. The method colours, line styles and markers are in section 3.2 of `docs/presentation-style.md`. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2).
 
 ## Part 1. Chart style (brief 3.6, verbatim)
 
