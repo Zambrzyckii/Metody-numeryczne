@@ -1,13 +1,16 @@
-\begin{frame}{Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie}
+\begin{frame}[c]{Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie}
+  \large
+  \begin{cblock}
   \begin{itemize}
     \item Narzędzie to Claude Code. Orkiestrator deleguje pracę kartami zadań, sam uruchamia pomiar i~kontrole i~zapisuje decyzje.
     \item Role coder i~code-reviewer pisały i~recenzowały kod, latex-assistant i~presentation-reviewer slajdy, a~agent ogólny przetłumaczył fragmenty briefu.
     \item Role były załadowanymi typami agentów, więc listę narzędzi wymusza narzędzie. Recenzenci tylko czytają pliki, a~zakres katalogów jest umową.
     \item Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jednym przystanku.
   \end{itemize}
+  \end{cblock}
 \end{frame}
 
-\begin{frame}[fragile]{Karta zadania kazała zmierzyć krok Gaussa-Seidla przed napisaniem reszty kodu}
+\begin{frame}[c,fragile]{Karta zadania kazała zmierzyć krok Gaussa-Seidla przed napisaniem reszty kodu}
 \begin{Verbatim}[commandchars=\\\{\},fontsize=\footnotesize]
 ## Task card: Three basic solvers and their verification [...]
 Goal: solvers/lu.py, jacobi.py and gauss_seidel.py return correct SolverResult
@@ -20,9 +23,11 @@ Acceptance checklist:
   - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms. [...]
   - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12. [...]
 \end{Verbatim}
-  \medskip
+  \vspace{3mm}
+  \begin{center}
+    \normalsize
+    Wynik. Agent coder podał koszt kroku i~tańszą alternatywę, którą orkiestrator wybrał.
 
-  Wynik. Agent coder podał koszt kroku i~tańszą alternatywę, którą orkiestrator wybrał.
-
-  Ocena. Krok kosztował mniej niż próg, więc agent nie przerwał pracy i~oddał pomiar razem z~całym kodem.
+    Ocena. Krok kosztował mniej niż próg, więc agent nie przerwał pracy i~oddał pomiar razem z~całym kodem.
+  \end{center}
 \end{frame}

@@ -1,6 +1,7 @@
-\begin{frame}{Pogrubienie izolacji przed wieńcem z~\resAParamStart{} do \resAParamOwn{} m zmniejszyło stratę ciepła o~\resAGainHeatLossPct{}\,\%}
+\begin{frame}[c]{Pogrubienie izolacji przed wieńcem z~\resAParamStart{} do \resAParamOwn{} m zmniejszyło stratę ciepła o~\resAGainHeatLossPct{}\,\%}
   \begin{center}
-    \footnotesize
+    \normalsize
+    \setlength{\tabcolsep}{3pt}
     \begin{tabular}{@{}lrrr@{}}
       \toprule
       wielkość & start & własny & zmiana \\
@@ -10,28 +11,35 @@
       \bottomrule
     \end{tabular}
   \end{center}
-  Struktura bridge\_1 (ściana z~wieńcem), zmieniona tylko izolacja przed wieńcem, warunki cieplne bez zmian.
+  \vspace{2mm}
+  \begin{center}
+    \large
+    Zmieniła się tylko grubość izolacji przed wieńcem, żeby mniej ciepła uciekało przez ścianę. Warunki cieplne są te same.
+  \end{center}
 \end{frame}
 
-\begin{frame}{Grubsza izolacja zmniejsza zimną strefę przy wieńcu po stronie wnętrza}
-  \begin{columns}[T]
+\begin{frame}[c]{Grubsza izolacja zmniejsza zimną strefę przy wieńcu po stronie wnętrza}
+  \begin{columns}[c]
     \begin{column}{102mm}
       \includegraphics{A1_A2.pdf}
     \end{column}
     \begin{column}{38mm}
-      Białe wcięcie w~A1 to brakująca izolacja przed wieńcem. Wspólna skala kolorów.
+      \large\centering
+      Białe wcięcie w~A1 to brakująca izolacja przed wieńcem.
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Czasy Jacobiego i~Gaussa-Seidla rosły szybciej niż czas LU}
+\begin{frame}[c]{Czasy Jacobiego i~Gaussa-Seidla rosły szybciej niż czas LU}
+  \begingroup\centering
   \includegraphics{B1.pdf}\par
-  Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.
+  Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.\par\endgroup
 \end{frame}
 
-\begin{frame}{Metody iteracyjne były na każdej siatce wielokrotnie wolniejsze od LU}
+\begin{frame}[c]{Metody iteracyjne były na każdej siatce wielokrotnie wolniejsze od LU}
   \begin{center}
-    \footnotesize
+    \normalsize
+    \setlength{\tabcolsep}{3pt}
     \begin{tabular}{@{}rrrrrrrr@{}}
       \toprule
       & \multicolumn{3}{c}{LU} & \multicolumn{2}{c}{Jacobi} & \multicolumn{2}{c}{Gauss-Seidel} \\
@@ -45,24 +53,33 @@
       \bottomrule
     \end{tabular}
   \end{center}
-  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$), $s = t_{\mathrm{total,LU}} / t_{\mathrm{total}}$, wszystkie przebiegi spełniły kryterium.\par}
+  \vspace{2mm}
+  \begin{center}
+    \normalsize
+    Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$), $s = t_{\mathrm{total,LU}} / t_{\mathrm{total}}$, wszystkie przebiegi spełniły kryterium.
+  \end{center}
 \end{frame}
 
-\begin{frame}{Na każdej siatce Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
+\begin{frame}[c]{Na każdej siatce Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
+  \begingroup\centering
   \includegraphics{C1.pdf}\par
-  Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, poniżej limitu \resMaxIter.
+  Przy $N$ większym \resRatioNDA{} razy iteracje wzrosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, poniżej limitu \resMaxIter.\par\endgroup
 \end{frame}
 
-\begin{frame}{Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD}
-  \includegraphics{D1.pdf}\par
-  Po krótkim spadku początkowym obie krzywe są prostymi. Gauss-Seidel od razu używa nowych składowych i~dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji.
+\begin{frame}[c]{Przy $N = \resNMeshD$ Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD}
+  \begingroup\centering
+  \includegraphics{D1.pdf}\par\nointerlineskip\vspace{-1pt}
+  Po krótkim spadku początkowym obie krzywe są prostymi. Gauss-Seidel od razu używa nowych składowych i~dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji.\par\endgroup
 \end{frame}
 
-\begin{frame}{LU wygrało na każdej siatce, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
+\begin{frame}[c]{LU wygrało na każdej siatce, a~jego przewaga nad Jacobim i~Gaussem-Seidlem rosła z~$N$}
+  \large
+  \begin{cblock}
   \begin{itemize}
     \item Przy $N = \resNMeshD$ LU trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
     \item Gauss-Seidel robi \resRatioItersJacGsD{} razy mniej iteracji, ale jego krok jest droższy, więc trwa dłużej.
-    \item Iteracje rosną prawie tak jak $N$ (slajd 10), co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ zbliża się do 1.
+    \item Iteracje rosną prawie tak jak $N$, co wskazuje, że na gęstszej siatce $\rho(\mathbf{G})$ zbliża się do 1.
     \item LU kończy z~residuum \resFinalEtaLuD, metody iteracyjne tuż pod progiem $\varepsilon$. Wyniki z~jednej maszyny i~dla $N \le \resNMeshD$.
   \end{itemize}
+  \end{cblock}
 \end{frame}

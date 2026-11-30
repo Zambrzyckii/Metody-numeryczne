@@ -1,15 +1,21 @@
-\begin{frame}{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
+\begin{frame}[c]{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
+  \normalsize
+  \begin{cblock}
   \begin{description}[Jak naprawiono]
     \item[Co się stało] Kod agenta coder, napisany według planu pomiarów orkiestratora, mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
     \item[Jak to wykryto] Program porównuje czas LU mierzony w~dwóch częściach z~czasem przez solve\_system. Stosunek wyszedł poza zakres dopuszczony przez tę kontrolę w~dwóch pełnych przebiegach, a~w~świeżych procesach odwrócenie kolejności odwróciło go w~dwóch z~trzech prób.
     \item[Jak naprawiono] Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA. Pojedyncze pomiary LU nadal się rozrzucają.
   \end{description}
+  \end{cblock}
 \end{frame}
 
-\begin{frame}{Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara}
+\begin{frame}[c]{Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara}
+  \large
+  \begin{cblock}
   \begin{description}[Jak naprawiono]
     \item[Co się stało] Wpisy dwóch etapów podawały szacunek upływu czasu jako fakt, a~obie godziny były za późne.
     \item[Jak to wykryto] Polecenie uptime przed pełnym pomiarem pokazało wcześniejszą godzinę, a~git log podał czasy commitów.
     \item[Jak naprawiono] Oba wpisy podają teraz czasy commitów z~adnotacją o~poprawce, a~każda późniejsza godzina pochodzi z~polecenia date albo z~commita.
   \end{description}
+  \end{cblock}
 \end{frame}

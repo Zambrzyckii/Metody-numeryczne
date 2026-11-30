@@ -1,36 +1,49 @@
-\newcommand{\tightdisplays}{\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{2pt}}
-\newcommand{\eqtop}{\vspace{-\baselineskip}}
-
-\begin{frame}{Rozwiązujemy układ z~modelu ciepła, a~dokładność mierzymy względnym residuum}
-  \tightdisplays\eqtop
-  \[ \mathbf{A}\mathbf{x} = \mathbf{b}, \qquad \eta_j = \frac{\|\mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}\|_2}{\|\mathbf{b}\|_2} \le \varepsilon = 10^{-8} \]
-  {\footnotesize
-  $\mathbf{A}$ - rzadka macierz SPD z~MES, $N$ - liczba niewiadomych, $\mathbf{x}^{(j)}$ - przybliżenie po $j$ iteracjach\par}
+\begin{frame}[c]{Rozwiązujemy układ z~modelu ciepła, a~dokładność mierzymy względnym residuum}
+  \begingroup\huge
+  \[ \mathbf{A}\mathbf{x} = \mathbf{b}, \qquad \eta_j = \frac{\|\mathbf{b} - \mathbf{A}\mathbf{x}^{(j)}\|_2}{\|\mathbf{b}\|_2} \le \varepsilon = 10^{-8} \]\endgroup
+  \vspace{6mm}
+  \begin{center}
+    \large
+    $\mathbf{A}$ - rzadka macierz SPD z~MES, $N$ - liczba niewiadomych, $\mathbf{x}^{(j)}$ - przybliżenie po $j$ iteracjach
+  \end{center}
 \end{frame}
 
-\begin{frame}{Rozkład LU liczy się raz, a~potem układ rozwiązują dwa tanie podstawienia}
-  \tightdisplays\eqtop
-  \[ \mathbf{A} = \mathbf{L}\mathbf{U}, \qquad \mathbf{L}\mathbf{y} = \mathbf{b}, \qquad \mathbf{U}\mathbf{x} = \mathbf{y} \]
-  {\footnotesize
-  $\mathbf{L}$, $\mathbf{U}$ - macierze trójkątne dolna i~górna, $\mathbf{y}$ - wektor pomocniczy\par}
-  \vspace{2mm}
-  SuperLU w~SciPy przestawia kolumny, żeby ograniczyć wypełnienie rzadkiej macierzy.
+\begin{frame}[c]{Rozkład LU liczy się raz, a~potem układ rozwiązują dwa tanie podstawienia}
+  \begingroup\huge
+  \[ \mathbf{A} = \mathbf{L}\mathbf{U}, \qquad \mathbf{L}\mathbf{y} = \mathbf{b}, \qquad \mathbf{U}\mathbf{x} = \mathbf{y} \]\endgroup
+  \vspace{6mm}
+  \begin{center}
+    \large
+    $\mathbf{L}$, $\mathbf{U}$ - macierze trójkątne dolna i~górna, $\mathbf{y}$ - wektor pomocniczy
+  \end{center}
 \end{frame}
 
-\begin{frame}{Jacobi liczy nowe przybliżenie tylko z~wartości poprzedniej iteracji}
-  \tightdisplays\eqtop
-  \[ \mathbf{x}^{(j+1)} = \mathbf{D}^{-1}\bigl(\mathbf{b} + (\mathbf{E} + \mathbf{F})\,\mathbf{x}^{(j)}\bigr) \]
-  {\footnotesize
-  $\mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F}$, $\mathbf{D}$ - przekątna, $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~górna część $\mathbf{A}$\par}
-  \vspace{2mm}
-  Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{JA}) < 1$ dla $\mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1}\mathbf{A}$, a~błąd maleje asymptotycznie o~czynnik $\rho(\mathbf{G}_{JA})$ na iterację.
+\begin{frame}[c]{Jacobi liczy nowe przybliżenie tylko z~wartości poprzedniej iteracji}
+  \begingroup\huge
+  \[ \mathbf{x}^{(j+1)} = \mathbf{D}^{-1}\bigl(\mathbf{b} + (\mathbf{E} + \mathbf{F})\,\mathbf{x}^{(j)}\bigr) \]\endgroup
+  \vspace{6mm}
+  \begin{center}
+    \large
+    $\mathbf{A} = \mathbf{D} - \mathbf{E} - \mathbf{F}$, $\mathbf{D}$ - przekątna, $-\mathbf{E}$, $-\mathbf{F}$ - ściśle dolna i~górna część $\mathbf{A}$, $\mathbf{G}_{JA} = \mathbf{I} - \mathbf{D}^{-1}\mathbf{A}$ - macierz iteracji, $\rho$ - promień spektralny
+  \end{center}
+  \vspace{6mm}
+  \begin{center}
+    \large
+    Błąd w~każdej iteracji mnoży się mniej więcej przez $\rho(\mathbf{G}_{JA})$, więc metoda zbiega, gdy $\rho(\mathbf{G}_{JA}) < 1$, i~tym wolniej, im $\rho$ jest bliżej 1.
+  \end{center}
 \end{frame}
 
-\begin{frame}{Gauss-Seidel od razu używa nowo obliczonych składowych}
-  \tightdisplays\eqtop
-  \[ (\mathbf{D} - \mathbf{E})\,\mathbf{x}^{(j+1)} = \mathbf{b} + \mathbf{F}\,\mathbf{x}^{(j)} \]
-  {\footnotesize
-  $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak u~Jacobiego, lewa strona to podstawienie w~przód, $\mathbf{G}_{GS}$ - macierz iteracji\par}
-  \vspace{2mm}
-  Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$, a~dla $\mathbf{A}$ SPD zbiega zawsze (w~arytmetyce dokładnej).
+\begin{frame}[c]{Gauss-Seidel od razu używa nowo obliczonych składowych}
+  \begingroup\huge
+  \[ (\mathbf{D} - \mathbf{E})\,\mathbf{x}^{(j+1)} = \mathbf{b} + \mathbf{F}\,\mathbf{x}^{(j)} \]\endgroup
+  \vspace{6mm}
+  \begin{center}
+    \large
+    $\mathbf{D}$, $\mathbf{E}$, $\mathbf{F}$ - jak u~Jacobiego, lewa strona to podstawienie w~przód, $\mathbf{G}_{GS}$ - macierz iteracji
+  \end{center}
+  \vspace{6mm}
+  \begin{center}
+    \large
+    Zbiega wtedy i~tylko wtedy, gdy $\rho(\mathbf{G}_{GS}) < 1$, a~dla $\mathbf{A}$ SPD zbiega zawsze.
+  \end{center}
 \end{frame}

@@ -1,18 +1,24 @@
-\begin{frame}{CG idzie wzdłuż kierunków sprzężonych i~wymaga macierzy SPD}
-  \tightdisplays\eqtop
-  \[ \mathbf{x}^{(j+1)} = \mathbf{x}^{(j)} + \alpha_j \mathbf{p}^{(j)}, \qquad \mathbf{p}^{(j+1)} = \mathbf{r}^{(j+1)} + \beta_j \mathbf{p}^{(j)} \]
-  {\footnotesize
-  $\mathbf{p}^{(j)}$ - kierunek, $\mathbf{r}^{(j)}$ - residuum, $\alpha_j$, $\beta_j$ - współczynniki z~iloczynów skalarnych\par}
+\begin{frame}[c]{CG idzie wzdłuż kierunków sprzężonych i~wymaga macierzy SPD}
+  \begingroup\LARGE
+  \[ \mathbf{x}^{(j+1)} = \mathbf{x}^{(j)} + \alpha_j \mathbf{p}^{(j)}, \qquad \mathbf{p}^{(j+1)} = \mathbf{r}^{(j+1)} + \beta_j \mathbf{p}^{(j)} \]\endgroup
+  \vspace{6mm}
+  \begin{center}
+    \large
+    $\mathbf{p}^{(j)}$ - kierunek, $\mathbf{r}^{(j)}$ - residuum, $\alpha_j$, $\beta_j$ - współczynniki z~iloczynów skalarnych, $\kappa$ - uwarunkowanie $\mathbf{A}$
+  \end{center}
+  \vspace{6mm}
+  \large
+  \begin{cblock}
   \begin{itemize}
     \item Każdy krok minimalizuje błąd w~normie $\mathbf{A}$ na coraz większej przestrzeni Kryłowa.
-    \item Oszacowanie błędu zależy od $\sqrt{\kappa}$, a~nie od $\kappa$ ($\kappa$ - wskaźnik uwarunkowania $\mathbf{A}$).
-    \item Bez preconditionera, scipy.sparse.linalg.cg z~tymi samymi progami co Jacobi.
+    \item Oszacowanie błędu zależy od $\sqrt{\kappa}$, a~nie od $\kappa$.
   \end{itemize}
+  \end{cblock}
 \end{frame}
 
-\begin{frame}{CG spełnił kryterium na każdej siatce po \resItersCgA{} do \resItersCgD{} iteracjach}
+\begin{frame}[c]{CG spełnił kryterium na każdej siatce po \resItersCgA{} do \resItersCgD{} iteracjach}
   \begin{center}
-    \footnotesize
+    \large
     \begin{tabular}{@{}rrrrl@{}}
       \toprule
       $N$ & iteracje & $t_{\mathrm{total}}$ & końcowe $\eta$ & status \\
@@ -24,18 +30,26 @@
       \bottomrule
     \end{tabular}
   \end{center}
-  {\footnotesize Czasy w~sekundach, warunki jak w~tabeli B1, licznik iteracji w~mierzonym czasie.\par}
+  \vspace{6mm}
+  \begin{center}
+    \large
+    Czasy w~sekundach, warunki jak w~tabeli B1, licznik iteracji w~mierzonym czasie.
+  \end{center}
 \end{frame}
 
-\begin{frame}{CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi}
+\begin{frame}[c]{Przy $N = \resNMeshD$ CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi}
+  \begingroup\centering
   \includegraphics{D1_CG.pdf}\par
-  Oś iteracji jest logarytmiczna, a~residuum CG nie maleje monotonicznie, ale najszybciej schodzi do progu.
+  Residuum CG nie maleje monotonicznie, ale najszybciej schodzi do progu.\par\endgroup
 \end{frame}
 
-\begin{frame}{CG był najszybszą metodą iteracyjną, ale na tych siatkach przegrał z~LU}
-  \begin{itemize}
+\begin{frame}[c]{CG był najszybszą metodą iteracyjną, ale na tych siatkach przegrał z~LU}
+  \large
+  \begin{cblock}
+  \begin{itemize}\setlength{\itemsep}{5mm}
     \item Przy $N = \resNMeshD$ CG był \resCgTimeVsJacD{} razy szybszy od Jacobiego i~\resCgTimeVsGsD{} razy od Gaussa-Seidla.
-    \item Jego iteracje rosną z~$N$ dużo wolniej (\resRatioItersCgDA{} razy wobec \resRatioItersJacDA{} u~Jacobiego), zgodnie z~$\sqrt{\kappa}$ w~oszacowaniu ze slajdu 13.
-    \item Bez preconditionera wciąż przegrywa z~LU (przyspieszenie \resSpeedupCgD{} przy $N = \resNMeshD$) i~działa tylko dla macierzy SPD.
+    \item Jego iteracje rosną z~$N$ dużo wolniej, zgodnie z~$\sqrt{\kappa}$ w~oszacowaniu ze slajdu 13.
+    \item Bez preconditionera wciąż przegrywa z~LU i~działa tylko dla macierzy SPD.
   \end{itemize}
+  \end{cblock}
 \end{frame}
