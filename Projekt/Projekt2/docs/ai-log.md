@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na drugim przystanku. Talia skrócona do 23 slajdów na prośbę autora, oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
+Status: etap 10 na trzecim przystanku. Talia ma 23 slajdy bez linii ze źródłami, oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -665,7 +665,22 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Drugi przystanek o 17:46 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Drugi przystanek o 17:46 (polecenie `date`). Autor nie odpowiedział „tak”, tylko polecił usunąć linie ze źródłami (niżej).
+
+**Usunięcie linii ze źródłami (decyzja użytkownika)**
+
+- Decyzja użytkownika, podjęta na drugim przystanku 2026-11-30.
+  Pytanie: czy slajdy mają pokazywać linie ze źródłami.
+  Opcje: zostawić sześć linii `\src` albo usunąć je wszystkie. Orkiestrator sprawdził, że prowadzący ich nie wymaga (`zasady` każą wskazać źródła szablonów i materiałów w `zrodla.md`, a `Projekt_2.pdf` tylko poleca literaturę), a brief 3.5 nazywa linię źródła opcjonalną, więc brief nie wymaga zmiany.
+  Wybór i powód: usunąć, polecenie autora.
+  Źródło: polecenie autora na przystanku, `zasady` s. 3, brief 3.5.
+- Karta L9 dla `latex-assistant`, commit `56cbbb6` („Remove source lines from final deck”). Usunięte sześć wywołań `\src` i definicja makra, poza tym bez zmian (7 usuniętych linii). Weryfikacja orkiestratora. `make clean && make` kod 0, 0 ostrzeżeń, 23 strony ze stopką n / 23, czcionki osadzone, brak obrazów, w tekście PDF-u nie ma słowa „Źródło”, kontrola liczb i cytatów przechodzi, wszystkie 23 strony obejrzane.
+- Ponowne pakowanie. Poprzednie ZIP-y przeniesione `mv -n` do `~/Downloads/MN-Projekt2/przed_usunieciem_zrodel_1745/`. `zambrzycki_projekt2_koncowa.zip`, 620 214 B, 20 plików, SHA-256 `91f678f4d80dd55dc3f96a5fdb13c6e976d42337efd1d35db638e3ece2633c84`. `zambrzycki_projekt2_kod.zip` bajtowo identyczny z przetestowanym (SHA-256 `cfb976b74ed023907731f4a2a7bdf72209946868728c67839275c11010dad438`). Test ZIP-a ze slajdami w nowym pustym katalogu przechodzi (PDF i 19 plików identyczne z repozytorium, `make -B` kod 0 i 0 ostrzeżeń, tekst identyczny, 23 rendery w 50 dpi bez różnic).
+- Plan wystąpienia uzupełniony zdaniem o usuniętych liniach ze źródłami. Wywołanie `save_assignment_submission` bez `confirm` z nowymi plikami niczego nie zapisało i zwróciło ten sam opis („Nothing saved yet. [...] This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”).
+
+**Status**
+
+- Trzeci przystanek o 17:57 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3388,5 +3403,40 @@ Report format: what changed · compile status (clean, or warnings with the list)
 
 - Result: slajdy 2 do 5, 6, 7, 9, 12, 13, 14 i 16 według karty, slajd z tabelą końcowego η usunięty, odsyłacze do slajdów przenumerowane. Bez odstępstw od karty poza łamaniem linii.
 - Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `4159e86`.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Remove source lines (user decision)
+
+- Goal: żaden slajd nie pokazuje linii ze źródłem.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L9, dosłownie</summary>
+
+```text
+## Task card: Remove source lines from the final deck (user decision)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: no slide shows a source line. The user asked for it, and docs/presentation-style.md 3.5 lists the source line as optional.
+Requirements slice (with refs):
+  - Remove every \src{...} call in slides/final/*.tex. Today there are six: intro.tex lines 10, 20, 30 and 40, results.tex line 68, cg.tex line 11.
+  - Remove the now unused \newcommand{\src} definition in intro.tex. Keep \tightdisplays and \eqtop if they are still used, otherwise remove them too.
+  - Change nothing else. No wording change, no layout change beyond what the removal causes.
+Files to touch: slides/final/intro.tex, results.tex, cg.tex.
+Files NOT to touch: everything else (review.tex, main.tex, ai-*.tex, slides/common/, code/, docs/).
+Acceptance checklist:
+  - [ ] grep -n 'src' slides/final/*.tex prints nothing.
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 23 pages with the footline n / 23.
+  - [ ] Pages 2 to 5, 12 and 13 rendered and looked at.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: sześć wywołań `\src` i definicja makra usunięte w `intro.tex`, `results.tex` i `cg.tex`, nic poza tym.
+- Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `56cbbb6`.
 - AI errors detected: none.
 - Slide candidate: -
