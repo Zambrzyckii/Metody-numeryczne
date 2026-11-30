@@ -1,1 +1,60 @@
-% Filled by a later card.
+\begin{frame}{Pogrubienie izolacji przed wieńcem z~\resAParamStart{} do \resAParamOwn{} m zmniejszyło stratę ciepła o~\resAGainHeatLossPct{}\,\%}
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      wielkość & start & własny & zmiana \\
+      \midrule
+      grubość izolacji przed wieńcem [m] & \resAParamStart & \resAParamOwn & \\
+      strata ciepła na metr ściany $q'$ [W/m] & \resAHeatLossStart & \resAHeatLossOwn & \textminus\resAGainHeatLoss{} (\textminus\resAGainHeatLossPct\,\%) \\
+      minimalna temperatura powierzchni wewnętrznej [°C] & \resAMinTempStart & \resAMinTempOwn & +\resAGainMinTemp{} K \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Struktura bridge\_1, ściana z~wieńcem (Projekt\_2.pdf, dodatek B.6), zmieniono tylko grubość izolacji przed wieńcem, a~przewodności, współczynniki wymiany i~temperatury otoczenia są te same.
+    \item Zamierzony efekt to słabszy mostek cieplny, miary liczy program startowy (objective\_metrics).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Grubsza izolacja usuwa zimną strefę przy wieńcu po stronie wnętrza}
+  \begin{columns}[T]
+    \begin{column}{102mm}
+      \includegraphics{A1_A2.pdf}
+    \end{column}
+    \begin{column}{38mm}
+      Mapy A1 i~A2 mają wspólną skalę kolorów. Siatki mają $N = \resANMapStart$ i~$N = \resANMapOwn$, rozwiązanie metodą LU.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{LU było najszybsze, a~czasy metod iteracyjnych rosły szybciej niż $N$}
+  \includegraphics{B1.pdf}\par
+  Przy $N$ większym \resRatioNDA{} razy czas LU wzrósł \resRatioTimeLuDA{} razy, Jacobiego \resRatioTimeJacDA{} razy, a~Gaussa-Seidla \resRatioTimeGsDA{} razy.
+\end{frame}
+
+\begin{frame}{Przyspieszenie obu metod iteracyjnych względem LU było mniejsze od 1 i~spadło do \resSpeedupGsD{}}
+  \begin{center}
+    \input{../../code/out/results/table_b1.tex}
+  \end{center}
+  {\footnotesize Czasy w~sekundach, mediana z~\resRepeatsRegular{} powtórzeń (\resRepeatsLargest{} dla $N = \resNMeshD$) po wywołaniu rozgrzewającym, bez zapisu historii. $\varepsilon = \mathrm{rtol} = \text{\resRtol}$, atol $= \text{\resAtol}$, limit \resMaxIter{} iteracji, SciPy \resVersionScipy{} (LU przez splu, krok Gaussa-Seidla przez splu trójkąta dolnego).\par}
+\end{frame}
+
+\begin{frame}{Gauss-Seidel potrzebował \resRatioItersJacGsD{} razy mniej iteracji niż Jacobi}
+  \includegraphics{C1.pdf}\par
+  Przy $N$ większym \resRatioNDA{} razy liczba iteracji wzrosła \resRatioItersJacDA{} razy (Jacobi) i~\resRatioItersGsDA{} razy (Gauss-Seidel), poniżej limitu \resMaxIter.
+\end{frame}
+
+\begin{frame}{Gauss-Seidel spełnił kryterium po \resDIterGsD{} iteracjach, a~Jacobi po \resDIterJacD}
+  \includegraphics{D1.pdf}\par
+  Obie krzywe są prostymi w~skali logarytmicznej, a~Gauss-Seidel, który od razu używa nowych składowych, dochodzi do progu po \resRatioItersJacGsD{} razy mniejszej liczbie iteracji.
+\end{frame}
+
+\begin{frame}{W~badanych warunkach najkorzystniejszy był rozkład LU, a~jego przewaga rosła z~$N$}
+  \begin{itemize}
+    \item LU było najszybsze na każdej siatce. Przy $N = \resNMeshD$ trwało \resTimeTotalLuD{} s, Jacobi \resTimeTotalJacD{} s, a~Gauss-Seidel \resTimeTotalGsD{} s.
+    \item Gauss-Seidel wykonał \resRatioItersJacGsD{} razy mniej iteracji, ale trwał dłużej (czas Jacobiego to \resRatioTimeJacGsD{} jego czasu), bo jego krok jest podstawieniem trójkątnym. To dotyczy tej implementacji.
+    \item Przy $N$ większym \resRatioNDA{} razy iteracje rosły \resRatioItersJacDA{} i~\resRatioItersGsDA{} razy, czasy \resRatioTimeJacDA{} i~\resRatioTimeGsDA{} razy, a~czas LU \resRatioTimeLuDA{} razy.
+    \item Ograniczenia. LU kończy z~$\eta = \text{\resFinalEtaLuD}$, metody iteracyjne z~$\eta \le \varepsilon$. Wyniki z~jednej maszyny, mediany z~\resRepeatsRegular{} lub \resRepeatsLargest{} powtórzeń, jeden wariant struktury i~$N \le \resNMeshD$.
+  \end{itemize}
+\end{frame}
