@@ -1,1 +1,23 @@
-% Filled by a later card.
+\begin{frame}{Kod badania mierzył pierwszą metodę na zimno i~zawyżał czas LU na najmniejszej siatce}
+  \begin{description}[Jak naprawiono]
+    \item[Co się stało] Program mierzył rozkład LU jako pierwszy w~świeżym procesie, więc czas LU i~przyspieszenia na najmniejszej siatce wyszły zawyżone.
+    \item[Jak to wykryto] Wbudowana kontrola krzyżowa dwóch pomiarów LU wyszła poza dopuszczalny zakres w~dwóch pełnych przebiegach. Test w~świeżych procesach pokazał, że odwrócenie kolejności odwraca wynik.
+    \item[Jak naprawiono] Jedno niemierzone wywołanie wszystkich metod przed pierwszą siatką i~nowy pełny przebieg, w~którym stosunek pomiarów na tej siatce wynosi \resSplitRatioLuA.
+  \end{description}
+\end{frame}
+
+\begin{frame}{Generator makr wypisywał udane residuum tak, jakby było równe progowi $\varepsilon$}
+  \begin{description}[Jak naprawiono]
+    \item[Co się stało] Funkcja formatująca zaokrąglała mantysę bliską jedności i~wypisywała samą potęgę dziesięciu, więc udane biegi wyglądały na równe progowi.
+    \item[Jak to wykryto] Recenzent kodu porównał makra w~basic.tex z~wartościami w~basic.json.
+    \item[Jak naprawiono] Nowa funkcja obcina mantysę w~dół i~zawsze ją wypisuje. Cały pomiar powtórzono z~poprawionym kodem.
+  \end{description}
+\end{frame}
+
+\begin{frame}{Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara}
+  \begin{description}[Jak naprawiono]
+    \item[Co się stało] Wpisy dwóch etapów podawały szacunek upływu czasu jako fakt, a~obie godziny były za późne.
+    \item[Jak to wykryto] Polecenie uptime przed pełnym pomiarem pokazało wcześniejszą godzinę, a~git log podał czasy commitów.
+    \item[Jak naprawiono] Oba wpisy podają teraz czasy commitów z~adnotacją o~poprawce, a~każda późniejsza godzina pochodzi z~polecenia date albo z~commita.
+  \end{description}
+\end{frame}

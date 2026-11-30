@@ -1,1 +1,27 @@
-% Filled by a later card.
+\begin{frame}{Orkiestrator z~czterema rolami pracował według kart zadań, a~autor zatwierdza wynik w~jednym punkcie}
+  \begin{itemize}
+    \item Narzędzie to Claude Code. Sesja główna (orkiestrator) deleguje pracę kartami zadań, sama uruchamia pełny pomiar i~polecenia sprawdzające i~zapisuje decyzje w~dzienniku.
+    \item Role coder i~code-reviewer pisały i~recenzowały kod, a~latex-assistant i~presentation-reviewer slajdy. Fragmenty briefu do docs/ przetłumaczył dodatkowy agent ogólnego przeznaczenia.
+    \item Pliki ról istniały przed startem sesji, więc role działały jako załadowane typy agentów i~ich listę narzędzi wymusza narzędzie. Recenzenci mają tylko odczyt plików, a~zakres katalogów jest umową w~instrukcji.
+    \item Źródła prawdy to PDF-y prowadzącego, brief (plan projektu przygotowany z~AI w~osobnej sesji), docs/ i~instrukcje agentów. Autor zatwierdza wynik na jedynym przystanku przed wysłaniem.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Karta zadania kazała zmierzyć krok Gaussa-Seidla przed napisaniem reszty kodu}
+\begin{Verbatim}[commandchars=\\\{\},fontsize=\footnotesize]
+## Task card: Three basic solvers and their verification [...]
+Goal: solvers/lu.py, jacobi.py and gauss_seidel.py return correct SolverResult
+objects, and study/verify_solvers.py proves it on a small FEM system. [...]
+Acceptance checklist:
+  - [ ] One Gauss-Seidel sweep timed on the smallest mesh and reported in ms.
+  [...]
+  - [ ] Their x match numpy.linalg.solve on A.toarray() within 1e-6 relative
+        (dense only in this script).
+  - [ ] Vectorised Jacobi update equals the componentwise formula within 1e-12.
+\end{Verbatim}
+  \medskip
+
+  Wynik. Trzy solvery i~skrypt kontrolny. Pomiar kroku przed resztą kodu pokazał, że spsolve\_triangular jest wielokrotnie wolniejszy od jednorazowego splu, i~orkiestrator zmienił sposób liczenia kroku.
+
+  Ocena. Listę kontrolną sprawdziły polecenia orkiestratora, a~recenzent kodu znalazł błędne uzasadnienie kryterium stagnacji.
+\end{frame}

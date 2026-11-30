@@ -25,6 +25,6 @@
 
 \begin{frame}{CG spełnił kryterium po \resDIterCgD{} iteracjach, \resCgItersVsJacD{} razy mniej niż Jacobi}
   \includegraphics{D1_CG.pdf}\par\nointerlineskip
-  {\footnotesize Zaleta. Dla $N = \resNMeshD$ czas był \resCgTimeVsJacD{} razy krótszy niż Jacobiego i~\resCgTimeVsGsD{} razy krótszy niż Gaussa-Seidla, a~iteracje wzrosły tylko \resRatioItersCgDA{} razy przy $N$ większym \resRatioNDA{} razy.\\
-  Ograniczenia. CG wymaga macierzy SPD i~nadal był wolniejszy od LU (przyspieszenie $s = \text{\resSpeedupCgD}$).\par}
+  Zaleta. Czas \resCgTimeVsJacD{} razy krótszy niż Jacobiego, a~iteracje rosły wolniej niż $N$.\\
+  Ograniczenia. CG wymaga macierzy SPD i~był wolniejszy od LU ($s = \text{\resSpeedupCgD}$).
 \end{frame}
