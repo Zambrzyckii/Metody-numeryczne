@@ -6,14 +6,6 @@
   \end{description}
 \end{frame}
 
-\begin{frame}{Generator makr wypisywał udane residuum tak, jakby było równe progowi $\varepsilon$}
-  \begin{description}[Jak naprawiono]
-    \item[Co się stało] Funkcja formatująca napisana przez agenta coder zaokrąglała mantysę bliską jedności i~wypisywała samą potęgę dziesięciu, więc udane biegi wyglądały na równe progowi.
-    \item[Jak to wykryto] Recenzent kodu porównał makra w~basic.tex z~wartościami w~basic.json.
-    \item[Jak naprawiono] Nowa funkcja obcina mantysę w~dół i~zawsze ją wypisuje. Cały pomiar powtórzono z~poprawionym kodem.
-  \end{description}
-\end{frame}
-
 \begin{frame}{Orkiestrator wpisał do dziennika godziny zakończenia etapów, których nie odczytał z~zegara}
   \begin{description}[Jak naprawiono]
     \item[Co się stało] Wpisy dwóch etapów podawały szacunek upływu czasu jako fakt, a~obie godziny były za późne.
