@@ -1,6 +1,6 @@
 # Requirements: charts, maps and tables (P2K)
 
-> Part 1 is section 3.6 of `PROJECT_BRIEF.md` v2.3 verbatim. Part 2 lists the chart, map and table requirements of `Projekt_2.pdf` pp. 2-5 and `zasady` p. 5, translated to English. The method colours, line styles and markers are in section 3.2 of `docs/presentation-style.md`. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2).
+> Part 1 is section 3.6 of `PROJECT_BRIEF.md` v2.4 verbatim. Part 2 lists the chart, map and table requirements of `Projekt_2.pdf` pp. 2-5 and `zasady` p. 5, translated to English. The method colours, line styles and markers are in section 3.2 of `docs/presentation-style.md`. The PDFs win on conflict. Edit the brief first, then regenerate this file (brief 5.2).
 
 ## Part 1. Chart style (brief 3.6, verbatim)
 
@@ -23,7 +23,7 @@ Charts are written by `code/study/charts.py` using `code/study/style.py`. They a
 - **Failed runs everywhere.** One shared marker and label convention, defined once in `style.py`.
 - **Shared x-range.** Stacked pairs use `sharex` with an identical x range.
 
-**Table layout (B1 table and CG table).** `booktabs`, `\footnotesize`, written by the program as `\input` fragments (`code/out/results/table_b1.tex`, `table_cg.tex`), decimal comma, times in seconds and speed-ups to three significant digits (v2.2, the measured speed-ups lie between 0,001 and 0,1, where two decimals would print 0,00 or 0,01). One row per mesh, with the real N and nnz. Columns for the B1 table, N, then LU `t_setup`, `t_solve`, `t_total`, then Jacobi `t_total`, `s`, status, then Gauss-Seidel the same three. `s` is „nie dotyczy" for failed runs, and the status column shows the status of the run (`converged`, `max_iter`, `stagnated`, `diverged`, `breakdown`). Times of failed runs are footnoted as time to abort.
+**Table layout (B1 table and CG table).** `booktabs`, `\footnotesize`, written by the program as `\input` fragments (`code/out/results/table_b1.tex`, `table_cg.tex`), decimal comma, times in seconds and speed-ups to three significant digits (v2.2, the measured speed-ups lie between 0,001 and 0,1, where two decimals would print 0,00 or 0,01). One row per mesh, with the real N and nnz. Columns for the B1 table, N, then LU `t_setup`, `t_solve`, `t_total`, then Jacobi `t_total`, `s`, status, then Gauss-Seidel the same three. `s` is „nie dotyczy" for failed runs, and the status column shows the status of the run (`converged`, `max_iter`, `stagnated`, `diverged`, `breakdown`). Times of failed runs are footnoted as time to abort. **Compact tables (v2.4, user decision of 2026-11-30).** On the final deck the B1 table shows N, LU `t_setup`, `t_solve`, `t_total`, then `t_total` and `s` for Jacobi and Gauss-Seidel, without the nnz and status columns, and the slide states once that every run converged. The CG table shows N, iterations, `t_total`, the final η and the status. The slides build both tables from the per-cell macros of `basic.tex` and `cg.tex`, so no number is typed by hand and the program stays unchanged. `table_b1.tex` and `table_cg.tex` are still written by the program and shipped.
 
 ## Part 2. Requirements from the lecturer's PDFs
 
