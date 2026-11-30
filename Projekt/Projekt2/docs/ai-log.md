@@ -1,6 +1,6 @@
 # Dziennik pracy z AI, Projekt 2 (układy równań liniowych)
 
-Status: etap 10 na trzecim przystanku. Talia ma 23 slajdy bez linii ze źródłami, oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
+Status: etap 10 na czwartym przystanku. Talia ma 21 slajdów, bez slajdu z drugim błędem AI i bez slajdu z opisem recenzenta i promptem. Oba ZIP-y zbudowane i przetestowane, wywołanie bez `confirm` powtórzone, czekam na „tak” autora.
 
 Dziennik ma dwie warstwy.
 
@@ -680,7 +680,24 @@ Archive:  zambrzycki_projekt2_koncowa.zip
 
 **Status**
 
-- Trzeci przystanek o 17:57 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
+- Trzeci przystanek o 17:57 (polecenie `date`). Autor nie odpowiedział „tak”, tylko polecił usunąć slajdy 20 i 22 (niżej).
+
+**Usunięcie slajdów 20 i 22 (decyzja użytkownika)**
+
+- Decyzja użytkownika, podjęta na trzecim przystanku 2026-11-30.
+  Pytanie: co zrobić ze slajdem 22 (opis recenzenta, jego kryteria i fragment promptu recenzji), skoro autor polecił usunąć slajdy 20 i 22.
+  Opcje: scalić opis recenzenta i trzy linie promptu ze slajdem oceny (rekomendacja orkiestratora), skrócić slajd 22 zamiast go usuwać albo usunąć go bez scalania. Przed decyzją orkiestrator powiedział autorowi, że `zasady` s. 5, p. 6.3 wymagają slajdów z opisem recenzenta i jego kryteriów oraz z promptem lub jego fragmentami, a warunek obowiązkowy 7 (s. 2, p. 4) odsyła do p. 6.3. Slajd 20 (drugi błąd AI) znika w każdym wariancie, więc raport o błędach ma dwa slajdy wobec „około trzech” z p. 5.3.
+  Wybór i powód: usunąć bez scalania, wybór autora.
+  Źródło: polecenie autora na przystanku i jego odpowiedź na pytanie orkiestratora, `zasady` s. 2, p. 4, s. 4, p. 5.3 i s. 5, p. 6.3.
+  Ryzyko: talia nie ma opisu recenzenta ani promptu recenzji. Slajd 17 nadal mówi, że presentation-reviewer recenzował slajdy i że recenzenci tylko czytają pliki. Plan wystąpienia każe powiedzieć przy slajdzie oceny jednym zdaniem, kim był recenzent.
+- Brief 2.5, commit `4258a9f` („Add AI slide removal to brief”). Akapit „AI part trimmed” w 3.1 i wiersz 2.5 w historii zmian. Wyciąg w `docs/presentation-style.md` jest identyczny z briefem (sprawdzone `diff`), a nagłówki czterech plików `docs/` mówią v2.5.
+- Karta L10 dla `latex-assistant`, commit `a9f5ede` („Remove two AI slides from final deck”). Usunięto ramkę „Generator makr [...]” w `ai-errors.tex` i ramkę z opisem recenzenta i promptem w `ai-review.tex`, 24 usunięte linie, nic poza tym. Weryfikacja orkiestratora. `make -B` kod 0, 0 ostrzeżeń, 21 stron ze stopką n / 21, czcionki osadzone, brak obrazów, w tekście PDF-u nie ma tytułów usuniętych slajdów. Kontrola cytatów przechodzi (5 fragmentów dosłownie). Kontrola liczb zgłasza 33 pozycje bez makra wobec 37 przy 23 slajdach, bo ubyły pozycje z usuniętych stron, a reszta to definicje, numery slajdów i cytat karty. Wszystkie 21 stron obejrzane.
+- Ponowne pakowanie. Poprzednie ZIP-y i plan przeniesione `mv -n` do `~/Downloads/MN-Projekt2/przed_usunieciem_slajdow_1804/`. `zambrzycki_projekt2_koncowa.zip`, 615 297 B, 20 plików, SHA-256 `a876a838d5b29b65918a699c0daaf1d139d93f75069a49e12c63f4a80e254754`. `zambrzycki_projekt2_kod.zip` bajtowo identyczny z przetestowanym (SHA-256 `cfb976b74ed023907731f4a2a7bdf72209946868728c67839275c11010dad438`). Test ZIP-a ze slajdami w nowym pustym katalogu przechodzi (20 plików identycznych z repozytorium, `make -B` kod 0 i 0 ostrzeżeń, 21 stron, tekst identyczny, 21 renderów w 50 dpi bez różnic).
+- Plan wystąpienia na 21 slajdów, łącznie 420 s. Wiersz slajdu 21 każe powiedzieć, kim był recenzent, a akapit o zmianach po recenzji wymienia usunięte slajdy. Wywołanie `save_assignment_submission` bez `confirm` z nowymi plikami niczego nie zapisało i zwróciło ten sam opis („Nothing saved yet. [...] This assignment has no draft stage: saving hands it in for grading and the teacher sees it at once”).
+
+**Status**
+
+- Czwarty przystanek o 18:05 (polecenie `date`). Nic nie zostało wysłane. Czekam na „tak” autora.
 
 ---
 
@@ -3438,5 +3455,41 @@ Report format: what changed · compile status (clean, or warnings with the list)
 
 - Result: sześć wywołań `\src` i definicja makra usunięte w `intro.tex`, `results.tex` i `cg.tex`, nic poza tym.
 - Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `56cbbb6`.
+- AI errors detected: none.
+- Slide candidate: -
+
+### 2026-11-30 · latex-assistant · Remove two AI slides (user decision)
+
+- Goal: talia ma 21 slajdów, bez slajdu z drugim błędem AI i bez slajdu z opisem recenzenta i promptem.
+- Launch: ten sam agent wznowiony wiadomością, sonnet / high.
+- Prompt / brief:
+
+<details>
+<summary>Karta zadania L10, dosłownie</summary>
+
+```text
+## Task card: Remove two AI slides from the final deck (user decision)
+Role: latex-assistant (read .claude/agents/latex-assistant.md first)
+Launch: sonnet / high
+Goal: the final deck has 21 slides and builds clean. Slide 20 (second AI error) and slide 22 (reviewer definition and prompt) are gone.
+Requirements slice (with refs):
+  - Brief v2.5, docs/presentation-style.md 3.1 ("AI part trimmed"). It wins over older wording in your role file.
+  - ai-errors.tex: delete the whole second frame, the one titled "Generator makr wypisywał udane residuum tak, jakby było równe progowi $\varepsilon$". Keep the other two frames byte-identical.
+  - ai-review.tex: delete the whole frame titled "Recenzent AI ocenia talię według trzech źródeł kryteriów z~tym samym rdzeniem promptu w~każdej iteracji" (the [fragile] frame with the Verbatim block). Keep the \input{review.tex} line and the grade frame byte-identical.
+  - Change nothing else. No wording change. The remaining "slajd N" references (10, 12, 13) point to slides before the removed ones and stay as they are.
+Files to touch: slides/final/ai-errors.tex, slides/final/ai-review.tex.
+Files NOT to touch: everything else (review.tex, main.tex, intro.tex, results.tex, cg.tex, ai-work.tex, slides/common/, code/, docs/).
+Acceptance checklist:
+  - [ ] grep -c 'begin{frame}' gives 2 for ai-errors.tex and 1 for ai-review.tex.
+  - [ ] make ends with exit 0 and 0 Overfull, 0 Underfull, 0 Warning in main.log.
+  - [ ] The PDF has 21 pages with the footline n / 21.
+  - [ ] Pages 19 to 21 rendered and looked at.
+Report format: what changed · compile status (clean, or warnings with the list) · open questions
+```
+
+</details>
+
+- Result: druga ramka `ai-errors.tex` i ramka z opisem recenzenta w `ai-review.tex` usunięte, pozostałe ramki bez zmian (agent sprawdził `diff` z kopią).
+- Evaluation: weryfikacja orkiestratora jak w rejestrze etapu 10, commit `a9f5ede`.
 - AI errors detected: none.
 - Slide candidate: -
